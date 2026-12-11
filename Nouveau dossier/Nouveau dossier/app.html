@@ -317,6 +317,19 @@
 
         <!-- Views Container -->
         <div class="p-8 space-y-6" id="main-content-area">
+            <div id="app-loading-banner" class="hidden no-print rounded-2xl border border-indigo-200 bg-indigo-50/90 px-4 py-3 text-sm font-medium text-indigo-800 flex items-center gap-3 shadow-sm">
+                <i data-lucide="loader-2" class="w-4 h-4 animate-spin shrink-0"></i>
+                <span>Syncing saved records from Supabase...</span>
+            </div>
+            <div id="app-notification" class="hidden no-print rounded-2xl border px-4 py-3 text-sm font-medium flex items-start justify-between gap-4 shadow-sm">
+                <div class="flex items-start gap-2.5">
+                    <i id="app-notification-icon" data-lucide="alert-circle" class="w-4 h-4 mt-0.5 shrink-0"></i>
+                    <span id="app-notification-text" class="leading-relaxed"></span>
+                </div>
+                <button type="button" onclick="hideAppNotification()" class="text-current/70 hover:text-current shrink-0" aria-label="Dismiss message">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
             
             <!-- Inventory View -->
             <div id="view-inventory" class="view-section space-y-6">
@@ -643,7 +656,7 @@
                             <label for="setting-currency" class="block text-xs font-semibold text-slate-500 mb-1">Currency Symbol</label>
                             <input id="setting-currency" type="text" autocomplete="off" value="DH (Moroccan Dirham)" class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-indigo-600">
                         </div>
-                        <button onclick="alert('Settings saved successfully!')" class="ios-liquid-btn ios-liquid-primary px-5 py-2.5 text-sm font-semibold">Save Settings</button>
+                        <button onclick="showAppNotification('Settings preferences applied for this session.', 'success')" class="ios-liquid-btn ios-liquid-primary px-5 py-2.5 text-sm font-semibold">Save Settings</button>
                     </div>
 
                     <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
@@ -674,16 +687,36 @@
     </main>
 
     <!-- Professional Edit/Add Modal Overlay -->
-    <div id="app-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm hidden flex items-center justify-center z-50">
-        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md p-6 space-y-6 border border-slate-100">
+    <div id="app-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm hidden flex items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md p-6 space-y-5 border border-slate-100">
             <div class="flex justify-between items-center border-b border-slate-100 pb-4">
                 <h3 id="modal-title" class="text-lg font-bold text-slate-800">Edit Entry</h3>
-                <button onclick="closeModal()" class="text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-5 h-5"></i></button>
+                <button type="button" onclick="closeModal()" class="text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-5 h-5"></i></button>
             </div>
+            <div id="modal-error" class="hidden rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-medium text-rose-700"></div>
             <div class="space-y-4" id="modal-form-fields"></div>
             <div class="flex justify-end gap-3 pt-4 border-t border-slate-100">
-                <button onclick="closeModal()" class="ios-liquid-btn ios-liquid-glass px-4 py-2 text-sm font-semibold">Cancel</button>
-                <button onclick="saveModalData()" class="ios-liquid-btn ios-liquid-primary px-5 py-2 text-sm font-semibold">Save Changes</button>
+                <button type="button" onclick="closeModal()" class="ios-liquid-btn ios-liquid-glass px-4 py-2 text-sm font-semibold">Cancel</button>
+                <button id="modal-save-btn" type="button" onclick="saveModalData()" class="ios-liquid-btn ios-liquid-primary px-5 py-2 text-sm font-semibold disabled:opacity-60 disabled:cursor-not-allowed">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- In-App Confirmation Modal -->
+    <div id="confirm-modal" onclick="if (event.target === this) resolveConfirmModal(false)" class="fixed inset-0 bg-slate-900/55 backdrop-blur-sm hidden flex items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-sm p-6 space-y-5 border border-slate-100">
+            <div class="flex items-start gap-3">
+                <div class="p-2 rounded-xl bg-rose-50 text-rose-600 shrink-0">
+                    <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+                </div>
+                <div class="space-y-1">
+                    <h3 id="confirm-modal-title" class="text-base font-bold text-slate-800">Confirm Action</h3>
+                    <p id="confirm-modal-message" class="text-sm text-slate-600 leading-relaxed"></p>
+                </div>
+            </div>
+            <div class="flex justify-end gap-3 pt-2">
+                <button type="button" onclick="resolveConfirmModal(false)" class="ios-liquid-btn ios-liquid-glass px-4 py-2 text-sm font-semibold">Cancel</button>
+                <button id="confirm-modal-ok" type="button" onclick="resolveConfirmModal(true)" class="ios-liquid-btn ios-liquid-primary px-5 py-2 text-sm font-semibold">Confirm</button>
             </div>
         </div>
     </div>
@@ -734,49 +767,215 @@
 
         let currentEditContext = { section: null, index: null, mode: 'edit' };
         let editingExpenseId = null;
+        let confirmResolver = null;
+        let notificationTimer = null;
+
+        function formatDatabaseError(error, action) {
+            const rawMsg = error && error.message ? error.message : String(error || 'Unknown error');
+            const details = error && error.details ? ` (${error.details})` : '';
+            const hint = error && error.hint ? ` — ${error.hint}` : '';
+            if (/failed to fetch|networkerror|load failed|err_name_not_resolved/i.test(rawMsg)) {
+                return `Unable to ${action}: Cannot reach Supabase at ${SUPABASE_URL}. Check your Supabase URL, publishable key, and network connection.`;
+            }
+            return `Unable to ${action}: ${rawMsg}${details}${hint}`;
+        }
+
+        function showAppNotification(message, type = 'error') {
+            const banner = document.getElementById('app-notification');
+            const textEl = document.getElementById('app-notification-text');
+            const iconEl = document.getElementById('app-notification-icon');
+            if (!banner || !textEl) return;
+
+            if (notificationTimer) {
+                clearTimeout(notificationTimer);
+                notificationTimer = null;
+            }
+
+            const styles = {
+                error: 'no-print rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-medium text-rose-800 flex items-start justify-between gap-4 shadow-sm',
+                success: 'no-print rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800 flex items-start justify-between gap-4 shadow-sm',
+                info: 'no-print rounded-2xl border border-indigo-200 bg-indigo-50 px-4 py-3 text-sm font-medium text-indigo-800 flex items-start justify-between gap-4 shadow-sm'
+            };
+            const icons = {
+                error: 'alert-circle',
+                success: 'check-circle-2',
+                info: 'info'
+            };
+
+            banner.className = styles[type] || styles.info;
+            textEl.textContent = message;
+            if (iconEl) iconEl.setAttribute('data-lucide', icons[type] || 'info');
+            lucide.createIcons();
+
+            if (type === 'success') {
+                notificationTimer = setTimeout(hideAppNotification, 5000);
+            }
+        }
+
+        function hideAppNotification() {
+            const banner = document.getElementById('app-notification');
+            if (banner) banner.classList.add('hidden');
+        }
+
+        function setLoadingBanner(visible) {
+            const loader = document.getElementById('app-loading-banner');
+            if (loader) loader.classList.toggle('hidden', !visible);
+        }
+
+        function setModalError(message) {
+            const errorEl = document.getElementById('modal-error');
+            if (!errorEl) return;
+            if (!message) {
+                errorEl.classList.add('hidden');
+                errorEl.textContent = '';
+                return;
+            }
+            errorEl.textContent = message;
+            errorEl.classList.remove('hidden');
+        }
+
+        function askConfirmation(message, title = 'Confirm Action', confirmLabel = 'Confirm') {
+            return new Promise((resolve) => {
+                confirmResolver = resolve;
+                document.getElementById('confirm-modal-title').textContent = title;
+                document.getElementById('confirm-modal-message').textContent = message;
+                document.getElementById('confirm-modal-ok').textContent = confirmLabel;
+                document.getElementById('confirm-modal').classList.remove('hidden');
+            });
+        }
+
+        function resolveConfirmModal(confirmed) {
+            document.getElementById('confirm-modal').classList.add('hidden');
+            if (confirmResolver) {
+                const resolver = confirmResolver;
+                confirmResolver = null;
+                resolver(confirmed);
+            }
+        }
 
         function attachDatabaseId(record, id) {
             Object.defineProperty(record, '_databaseId', { value: id, writable: true, configurable: true });
         }
 
-        async function loadData() {
+        function ensureSupabaseReady() {
+            if (!window._supabase) {
+                throw new Error('Supabase client is not initialized. Check your network connection and refresh.');
+            }
             if (!currentUserId) {
-                throw new Error('Cannot load records without an authenticated user.');
-            }
-
-            const pageSize = 500;
-            const rows = [];
-            for (let from = 0; ; from += pageSize) {
-                const { data, error } = await window._supabase
-                    .from('erp_records')
-                    .select('*')
-                    .eq('user_id', currentUserId)
-                    .order('id', { ascending: true })
-                    .range(from, from + pageSize - 1);
-                if (error) throw error;
-                rows.push(...data);
-                if (data.length < pageSize) break;
-            }
-
-            for (const module of dataModules) {
-                appData[module] = [];
-                loadedRecordIds[module].clear();
-            }
-
-            for (const row of rows) {
-                if (!dataModules.includes(row.module) || !row.record || typeof row.record !== 'object' || Array.isArray(row.record)) {
-                    continue;
-                }
-                attachDatabaseId(row.record, row.id);
-                appData[row.module].push(row.record);
-                loadedRecordIds[row.module].add(row.id);
+                throw new Error('Cannot access records without an authenticated user.');
             }
         }
 
-        async function saveData() {
-            if (!currentUserId) {
-                throw new Error('Cannot save records without an authenticated user.');
+        async function loadData() {
+            ensureSupabaseReady();
+            setLoadingBanner(true);
+
+            try {
+                const pageSize = 500;
+                const rows = [];
+                for (let from = 0; ; from += pageSize) {
+                    const { data, error } = await window._supabase
+                        .from('erp_records')
+                        .select('*')
+                        .eq('user_id', currentUserId)
+                        .order('created_at', { ascending: true })
+                        .order('id', { ascending: true })
+                        .range(from, from + pageSize - 1);
+                    if (error) throw error;
+                    rows.push(...data);
+                    if (data.length < pageSize) break;
+                }
+
+                for (const module of dataModules) {
+                    appData[module] = [];
+                    loadedRecordIds[module].clear();
+                }
+
+                for (const row of rows) {
+                    if (!dataModules.includes(row.module) || !row.record || typeof row.record !== 'object' || Array.isArray(row.record)) {
+                        continue;
+                    }
+                    attachDatabaseId(row.record, row.id);
+                    appData[row.module].push(row.record);
+                    loadedRecordIds[row.module].add(row.id);
+                }
+            } finally {
+                setLoadingBanner(false);
             }
+        }
+
+        async function createRecord(module, item) {
+            ensureSupabaseReady();
+            const cleanRecord = JSON.parse(JSON.stringify(item));
+            const { data, error } = await window._supabase
+                .from('erp_records')
+                .insert({ user_id: currentUserId, module, record: cleanRecord })
+                .select('id')
+                .single();
+            if (error) throw error;
+            if (!data?.id) throw new Error(`Supabase did not return an ID for the new ${module} record.`);
+            attachDatabaseId(cleanRecord, data.id);
+            appData[module].push(cleanRecord);
+            loadedRecordIds[module].add(data.id);
+            return cleanRecord;
+        }
+
+        async function updateRecord(module, index, updatedFields) {
+            ensureSupabaseReady();
+            const existing = appData[module][index];
+            if (!existing) {
+                throw new Error(`The selected ${module} record was not found.`);
+            }
+            const nextRecord = { ...JSON.parse(JSON.stringify(existing)), ...updatedFields };
+
+            if (!existing._databaseId) {
+                const { data, error } = await window._supabase
+                    .from('erp_records')
+                    .insert({ user_id: currentUserId, module, record: nextRecord })
+                    .select('id')
+                    .single();
+                if (error) throw error;
+                if (!data?.id) throw new Error(`Supabase did not return an ID for the ${module} record.`);
+                attachDatabaseId(nextRecord, data.id);
+                appData[module][index] = nextRecord;
+                loadedRecordIds[module].add(data.id);
+                return nextRecord;
+            }
+
+            const { data, error } = await window._supabase
+                .from('erp_records')
+                .update({ record: nextRecord })
+                .eq('id', existing._databaseId)
+                .eq('user_id', currentUserId)
+                .select('id')
+                .single();
+            if (error) throw error;
+            if (!data?.id) throw new Error(`Supabase could not verify update for the ${module} record.`);
+            attachDatabaseId(nextRecord, data.id);
+            appData[module][index] = nextRecord;
+            return nextRecord;
+        }
+
+        async function deleteRecord(module, index) {
+            ensureSupabaseReady();
+            const existing = appData[module][index];
+            if (!existing) {
+                throw new Error(`The selected ${module} record was not found.`);
+            }
+            if (existing._databaseId) {
+                const { error } = await window._supabase
+                    .from('erp_records')
+                    .delete()
+                    .eq('id', existing._databaseId)
+                    .eq('user_id', currentUserId);
+                if (error) throw error;
+                loadedRecordIds[module].delete(existing._databaseId);
+            }
+            appData[module].splice(index, 1);
+        }
+
+        async function saveData() {
+            ensureSupabaseReady();
 
             for (const module of dataModules) {
                 const rows = appData[module].map(item => ({
@@ -829,13 +1028,13 @@
                 return true;
             } catch (error) {
                 console.error(`Unable to ${action}:`, error);
-                alert(`Unable to ${action}: ${error.message}`);
+                showAppNotification(formatDatabaseError(error, action), 'error');
                 try {
                     await loadData();
                     renderTables();
                 } catch (reloadError) {
                     console.error('Unable to reload Supabase data:', reloadError);
-                    alert(`Unable to reload data: ${reloadError.message}`);
+                    showAppNotification(formatDatabaseError(reloadError, 'reload data'), 'error');
                 }
                 return false;
             }
@@ -872,9 +1071,9 @@
         function renderTables() {
             document.getElementById('inventory-table-body').innerHTML = appData.inventory.map((item, idx) => `
                 <tr class="hover:bg-slate-50/80 transition">
-                    <td class="p-5 font-semibold text-slate-800">${item.name}</td>
-                    <td class="p-5 text-slate-600 font-medium">${item.qty} units</td>
-                    <td class="p-5 text-emerald-600 font-bold">${item.price}</td>
+                    <td class="p-5 font-semibold text-slate-800">${escapeExpenseText(item.name)}</td>
+                    <td class="p-5 text-slate-600 font-medium">${escapeExpenseText(item.qty)} units</td>
+                    <td class="p-5 text-emerald-600 font-bold">${escapeExpenseText(item.price)}</td>
                     <td class="p-5 text-right space-x-2">
                         <button onclick="openEditModal('inventory', ${idx})" class="ios-liquid-btn ios-liquid-chip-primary font-semibold text-xs px-3.5 py-1.5">Edit</button>
                         <button onclick="deleteRow('inventory', ${idx})" class="ios-liquid-btn ios-liquid-chip-danger font-semibold text-xs px-3.5 py-1.5 ml-1">Delete</button>
@@ -884,9 +1083,9 @@
 
             document.getElementById('sales-table-body').innerHTML = appData.sales.map((item, idx) => `
                 <tr class="hover:bg-slate-50/80 transition">
-                    <td class="p-5 font-semibold text-slate-800">${item.id}</td>
-                    <td class="p-5 text-slate-600">${item.date}</td>
-                    <td class="p-5 text-emerald-600 font-bold">${item.amount}</td>
+                    <td class="p-5 font-semibold text-slate-800">${escapeExpenseText(item.id)}</td>
+                    <td class="p-5 text-slate-600">${escapeExpenseText(item.date)}</td>
+                    <td class="p-5 text-emerald-600 font-bold">${escapeExpenseText(item.amount)}</td>
                     <td class="p-5 text-right space-x-2">
                         <button onclick="openEditModal('sales', ${idx})" class="ios-liquid-btn ios-liquid-chip-primary font-semibold text-xs px-3.5 py-1.5">Edit</button>
                         <button onclick="deleteRow('sales', ${idx})" class="ios-liquid-btn ios-liquid-chip-danger font-semibold text-xs px-3.5 py-1.5 ml-1">Delete</button>
@@ -896,9 +1095,9 @@
 
             document.getElementById('orders-table-body').innerHTML = appData.orders.map((item, idx) => `
                 <tr class="hover:bg-slate-50/80 transition">
-                    <td class="p-5 font-semibold text-slate-800">${item.id}</td>
-                    <td class="p-5 text-slate-600 font-medium">${item.client}</td>
-                    <td class="p-5 text-emerald-600 font-bold">${item.total}</td>
+                    <td class="p-5 font-semibold text-slate-800">${escapeExpenseText(item.id)}</td>
+                    <td class="p-5 text-slate-600 font-medium">${escapeExpenseText(item.client)}</td>
+                    <td class="p-5 text-emerald-600 font-bold">${escapeExpenseText(item.total)}</td>
                     <td class="p-5 text-right space-x-2">
                         <button onclick="openEditModal('orders', ${idx})" class="ios-liquid-btn ios-liquid-chip-primary font-semibold text-xs px-3.5 py-1.5">Edit</button>
                         <button onclick="deleteRow('orders', ${idx})" class="ios-liquid-btn ios-liquid-chip-danger font-semibold text-xs px-3.5 py-1.5 ml-1">Delete</button>
@@ -908,9 +1107,9 @@
 
             document.getElementById('branches-table-body').innerHTML = appData.branches.map((item, idx) => `
                 <tr class="hover:bg-slate-50/80 transition">
-                    <td class="p-5 font-semibold text-slate-800">${item.name}</td>
-                    <td class="p-5 text-slate-600">${item.location}</td>
-                    <td class="p-5"><span class="bg-emerald-100 text-emerald-700 px-3 py-1 rounded-full text-xs font-bold">${item.status}</span></td>
+                    <td class="p-5 font-semibold text-slate-800">${escapeExpenseText(item.name)}</td>
+                    <td class="p-5 text-slate-600">${escapeExpenseText(item.location)}</td>
+                    <td class="p-5"><span class="bg-emerald-100 text-emerald-700 px-3 py-1 rounded-full text-xs font-bold">${escapeExpenseText(item.status)}</span></td>
                     <td class="p-5 text-right space-x-2">
                         <button onclick="openEditModal('branches', ${idx})" class="ios-liquid-btn ios-liquid-chip-primary font-semibold text-xs px-3.5 py-1.5">Edit</button>
                         <button onclick="deleteRow('branches', ${idx})" class="ios-liquid-btn ios-liquid-chip-danger font-semibold text-xs px-3.5 py-1.5 ml-1">Delete</button>
@@ -920,7 +1119,7 @@
 
             let totalRev = 0;
             appData.sales.forEach(s => {
-                const cleanNum = parseFloat(s.amount.replace(/[^0-9.-]+/g,"")) || 0;
+                const cleanNum = parseFloat(String(s.amount ?? '').replace(/[^0-9.-]+/g, '')) || 0;
                 totalRev += cleanNum;
             });
             let netProfit = totalRev * 0.35;
@@ -1050,17 +1249,18 @@
             const paymentMethod = document.getElementById('expense-payment-method').value;
             const description = document.getElementById('expense-description').value.trim();
             const parsedDate = new Date(`${date}T12:00:00`);
+            const submitBtn = document.getElementById('expense-submit');
 
             if (!Number.isFinite(amount) || amount <= 0) {
-                alert('Enter an expense amount greater than zero.');
+                showAppNotification('Enter an expense amount greater than zero.', 'error');
                 return;
             }
             if (!expenseCategories.includes(category) || !expensePaymentMethods.includes(paymentMethod)) {
-                alert('Select a valid expense category and payment method.');
+                showAppNotification('Select a valid expense category and payment method.', 'error');
                 return;
             }
             if (!date || Number.isNaN(parsedDate.getTime()) || localDateString(parsedDate) !== date) {
-                alert('Enter a valid expense date.');
+                showAppNotification('Enter a valid expense date.', 'error');
                 return;
             }
 
@@ -1071,21 +1271,39 @@
                 description,
                 paymentMethod
             };
-            if (editingExpenseId !== null) {
-                const expense = appData.expenses.find(item => item.id === editingExpenseId);
-                if (!expense) {
-                    alert('This expense could not be found. Refresh the page and try again.');
-                    cancelExpenseEdit();
-                    return;
-                }
-                Object.assign(expense, expenseData);
-            } else {
-                appData.expenses.push({ id: `expense-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`, ...expenseData });
-            }
 
-            if (!await saveChanges('save the expense')) return;
-            cancelExpenseEdit();
-            renderTables();
+            submitBtn.disabled = true;
+            const previousLabel = submitBtn.textContent;
+            submitBtn.textContent = 'Saving...';
+
+            try {
+                if (editingExpenseId !== null) {
+                    const expenseIndex = appData.expenses.findIndex(item => item.id === editingExpenseId);
+                    if (expenseIndex === -1) {
+                        showAppNotification('This expense could not be found. Refresh the page and try again.', 'error');
+                        cancelExpenseEdit();
+                        return;
+                    }
+                    await updateRecord('expenses', expenseIndex, expenseData);
+                    showAppNotification('Expense updated in Supabase.', 'success');
+                } else {
+                    await createRecord('expenses', {
+                        id: `expense-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+                        ...expenseData
+                    });
+                    showAppNotification('Expense saved to Supabase.', 'success');
+                }
+                cancelExpenseEdit();
+                renderTables();
+            } catch (error) {
+                console.error('Unable to save the expense:', error);
+                showAppNotification(formatDatabaseError(error, 'save the expense'), 'error');
+            } finally {
+                submitBtn.disabled = false;
+                if (submitBtn.textContent === 'Saving...') {
+                    submitBtn.textContent = editingExpenseId !== null ? 'Save Expense' : previousLabel;
+                }
+            }
         }
 
         function editExpense(index) {
@@ -1114,11 +1332,23 @@
 
         async function deleteExpense(index) {
             const expense = appData.expenses[index];
-            if (!expense || !confirm(`Permanently delete this ${formatExpenseAmount(expense.amount)} expense?`)) return;
-            appData.expenses.splice(index, 1);
-            if (editingExpenseId === expense.id) cancelExpenseEdit();
-            if (!await saveChanges('delete the expense')) return;
-            renderTables();
+            if (!expense) return;
+            const confirmed = await askConfirmation(
+                `Permanently delete this ${formatExpenseAmount(expense.amount)} expense?`,
+                'Delete Expense',
+                'Delete'
+            );
+            if (!confirmed) return;
+
+            try {
+                await deleteRecord('expenses', index);
+                if (editingExpenseId === expense.id) cancelExpenseEdit();
+                renderTables();
+                showAppNotification('Expense deleted from Supabase.', 'success');
+            } catch (error) {
+                console.error('Unable to delete the expense:', error);
+                showAppNotification(formatDatabaseError(error, 'delete the expense'), 'error');
+            }
         }
 
         function printReport() {
@@ -1208,7 +1438,7 @@
                         throw new Error('The backup contains invalid expenses data.');
                     }
 
-                    if (!confirm('Importing this backup will replace the current account data. Continue?')) {
+                    if (!await askConfirmation('Importing this backup will replace the current account data in Supabase. Continue?', 'Import Database Backup', 'Import')) {
                         return;
                     }
 
@@ -1219,7 +1449,7 @@
                     appData.expenses = expenses;
                     if (!await saveChanges('import the backup')) return;
                     renderTables();
-                    alert('Database imported successfully to Supabase.');
+                    showAppNotification('Database imported successfully to Supabase.', 'success');
                 } catch (error) {
                     try {
                         await loadData();
@@ -1227,62 +1457,68 @@
                     } catch (reloadError) {
                         console.error('Unable to reload Supabase data after import failure:', reloadError);
                     }
-                    alert(`Unable to import backup: ${error.message}`);
+                    showAppNotification(formatDatabaseError(error, 'import backup'), 'error');
                 } finally {
                     fileInput.value = '';
                 }
             };
             reader.onerror = () => {
                 fileInput.value = '';
-                alert('Unable to read the selected backup file.');
+                showAppNotification('Unable to read the selected backup file.', 'error');
             };
             reader.readAsText(file);
         }
 
         async function changePassword() {
             const newPass = document.getElementById('new-password').value;
-            if (!newPass) {
-                alert('Please enter a valid new password.');
+            if (!newPass || newPass.length < 6) {
+                showAppNotification('Please enter a valid new password (minimum 6 characters).', 'error');
                 return;
             }
-            const { error } = await window._supabase.auth.updateUser({ password: newPass });
-            if (error) {
-                alert(`Unable to update password: ${error.message}`);
-                return;
+            try {
+                ensureSupabaseReady();
+                const { error } = await window._supabase.auth.updateUser({ password: newPass });
+                if (error) {
+                    showAppNotification(formatDatabaseError(error, 'update password'), 'error');
+                    return;
+                }
+                document.getElementById('new-password').value = '';
+                showAppNotification('Password updated successfully.', 'success');
+            } catch (error) {
+                showAppNotification(formatDatabaseError(error, 'update password'), 'error');
             }
-            alert('Password updated successfully.');
-            document.getElementById('new-password').value = '';
         }
 
         function openEditModal(section, index) {
             currentEditContext = { section, index, mode: 'edit' };
             const item = appData[section][index];
             document.getElementById('modal-title').innerText = `Edit ${section.slice(0, -1).toUpperCase()}`;
+            setModalError('');
             
             let html = '';
             if (section === 'inventory') {
                 html = `
-                    <div><label for="m-field1" class="block text-xs font-semibold text-slate-500 mb-1">Product Name</label><input id="m-field1" type="text" autocomplete="off" value="${item.name}" class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-indigo-600"></div>
-                    <div><label for="m-field2" class="block text-xs font-semibold text-slate-500 mb-1">Quantity</label><input id="m-field2" type="number" autocomplete="off" value="${item.qty}" class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-indigo-600"></div>
-                    <div><label for="m-field3" class="block text-xs font-semibold text-slate-500 mb-1">Price (DH)</label><input id="m-field3" type="text" autocomplete="off" value="${item.price}" class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-indigo-600"></div>
+                    <div><label for="m-field1" class="block text-xs font-semibold text-slate-500 mb-1">Product Name</label><input id="m-field1" type="text" autocomplete="off" value="${escapeExpenseText(item.name)}" class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-indigo-600"></div>
+                    <div><label for="m-field2" class="block text-xs font-semibold text-slate-500 mb-1">Quantity</label><input id="m-field2" type="number" autocomplete="off" value="${escapeExpenseText(item.qty)}" class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-indigo-600"></div>
+                    <div><label for="m-field3" class="block text-xs font-semibold text-slate-500 mb-1">Price (DH)</label><input id="m-field3" type="text" autocomplete="off" value="${escapeExpenseText(item.price)}" class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-indigo-600"></div>
                 `;
             } else if (section === 'sales') {
                 html = `
-                    <div><label for="m-field1" class="block text-xs font-semibold text-slate-500 mb-1">Sale ID</label><input id="m-field1" type="text" autocomplete="off" value="${item.id}" class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-indigo-600"></div>
-                    <div><label for="m-field2" class="block text-xs font-semibold text-slate-500 mb-1">Date</label><input id="m-field2" type="date" autocomplete="off" value="${item.date}" class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-indigo-600"></div>
-                    <div><label for="m-field3" class="block text-xs font-semibold text-slate-500 mb-1">Amount (DH)</label><input id="m-field3" type="text" autocomplete="off" value="${item.amount}" class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-indigo-600"></div>
+                    <div><label for="m-field1" class="block text-xs font-semibold text-slate-500 mb-1">Sale ID</label><input id="m-field1" type="text" autocomplete="off" value="${escapeExpenseText(item.id)}" class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-indigo-600"></div>
+                    <div><label for="m-field2" class="block text-xs font-semibold text-slate-500 mb-1">Date</label><input id="m-field2" type="date" autocomplete="off" value="${escapeExpenseText(item.date)}" class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-indigo-600"></div>
+                    <div><label for="m-field3" class="block text-xs font-semibold text-slate-500 mb-1">Amount (DH)</label><input id="m-field3" type="text" autocomplete="off" value="${escapeExpenseText(item.amount)}" class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-indigo-600"></div>
                 `;
             } else if (section === 'orders') {
                 html = `
-                    <div><label for="m-field1" class="block text-xs font-semibold text-slate-500 mb-1">Order ID</label><input id="m-field1" type="text" autocomplete="off" value="${item.id}" class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-indigo-600"></div>
-                    <div><label for="m-field2" class="block text-xs font-semibold text-slate-500 mb-1">Client Name</label><input id="m-field2" type="text" autocomplete="off" value="${item.client}" class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-indigo-600"></div>
-                    <div><label for="m-field3" class="block text-xs font-semibold text-slate-500 mb-1">Total (DH)</label><input id="m-field3" type="text" autocomplete="off" value="${item.total}" class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-indigo-600"></div>
+                    <div><label for="m-field1" class="block text-xs font-semibold text-slate-500 mb-1">Order ID</label><input id="m-field1" type="text" autocomplete="off" value="${escapeExpenseText(item.id)}" class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-indigo-600"></div>
+                    <div><label for="m-field2" class="block text-xs font-semibold text-slate-500 mb-1">Client Name</label><input id="m-field2" type="text" autocomplete="off" value="${escapeExpenseText(item.client)}" class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-indigo-600"></div>
+                    <div><label for="m-field3" class="block text-xs font-semibold text-slate-500 mb-1">Total (DH)</label><input id="m-field3" type="text" autocomplete="off" value="${escapeExpenseText(item.total)}" class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-indigo-600"></div>
                 `;
             } else if (section === 'branches') {
                 html = `
-                    <div><label for="m-field1" class="block text-xs font-semibold text-slate-500 mb-1">Branch Name</label><input id="m-field1" type="text" autocomplete="off" value="${item.name}" class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-indigo-600"></div>
-                    <div><label for="m-field2" class="block text-xs font-semibold text-slate-500 mb-1">Location</label><input id="m-field2" type="text" autocomplete="off" value="${item.location}" class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-indigo-600"></div>
-                    <div><label for="m-field3" class="block text-xs font-semibold text-slate-500 mb-1">Status</label><input id="m-field3" type="text" autocomplete="off" value="${item.status}" class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-indigo-600"></div>
+                    <div><label for="m-field1" class="block text-xs font-semibold text-slate-500 mb-1">Branch Name</label><input id="m-field1" type="text" autocomplete="off" value="${escapeExpenseText(item.name)}" class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-indigo-600"></div>
+                    <div><label for="m-field2" class="block text-xs font-semibold text-slate-500 mb-1">Location</label><input id="m-field2" type="text" autocomplete="off" value="${escapeExpenseText(item.location)}" class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-indigo-600"></div>
+                    <div><label for="m-field3" class="block text-xs font-semibold text-slate-500 mb-1">Status</label><input id="m-field3" type="text" autocomplete="off" value="${escapeExpenseText(item.status)}" class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-indigo-600"></div>
                 `;
             }
             document.getElementById('modal-form-fields').innerHTML = html;
@@ -1292,6 +1528,7 @@
         function openAddModal(section) {
             currentEditContext = { section, index: null, mode: 'add' };
             document.getElementById('modal-title').innerText = `Add New ${section.slice(0, -1).toUpperCase()}`;
+            setModalError('');
             
             let html = '';
             if (section === 'inventory') {
@@ -1303,7 +1540,7 @@
             } else if (section === 'sales') {
                 html = `
                     <div><label for="m-field1" class="block text-xs font-semibold text-slate-500 mb-1">Sale Reference</label><input id="m-field1" type="text" autocomplete="off" value="INV-${Math.floor(Math.random()*9000+1000)}" class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-indigo-600"></div>
-                    <div><label for="m-field2" class="block text-xs font-semibold text-slate-500 mb-1">Date</label><input id="m-field2" type="date" autocomplete="off" value="2026-09-28" class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-indigo-600"></div>
+                    <div><label for="m-field2" class="block text-xs font-semibold text-slate-500 mb-1">Date</label><input id="m-field2" type="date" autocomplete="off" value="${localDateString()}" class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-indigo-600"></div>
                     <div><label for="m-field3" class="block text-xs font-semibold text-slate-500 mb-1">Amount (DH)</label><input id="m-field3" type="text" autocomplete="off" placeholder="1,200 DH" class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-indigo-600"></div>
                 `;
             } else if (section === 'orders') {
@@ -1324,65 +1561,122 @@
         }
 
         function closeModal() {
+            setModalError('');
             document.getElementById('app-modal').classList.add('hidden');
         }
 
         async function saveModalData() {
             const { section, index, mode } = currentEditContext;
-            const f1 = document.getElementById('m-field1').value;
-            const f2 = document.getElementById('m-field2').value;
-            const f3 = document.getElementById('m-field3').value;
+            const f1 = document.getElementById('m-field1').value.trim();
+            const f2 = document.getElementById('m-field2').value.trim();
+            const f3 = document.getElementById('m-field3').value.trim();
+            const saveBtn = document.getElementById('modal-save-btn');
 
-            if (mode === 'edit') {
-                const item = appData[section][index];
-                if (section === 'inventory') { item.name = f1; item.qty = f2; item.price = f3; }
-                else if (section === 'sales') { item.id = f1; item.date = f2; item.amount = f3; }
-                else if (section === 'orders') { item.id = f1; item.client = f2; item.total = f3; }
-                else if (section === 'branches') { item.name = f1; item.location = f2; item.status = f3; }
-            } else {
-                if (section === 'inventory') { appData.inventory.push({ id: Date.now(), name: f1, qty: f2, price: f3 }); }
-                else if (section === 'sales') { appData.sales.push({ id: f1, date: f2, amount: f3 }); }
-                else if (section === 'orders') { appData.orders.push({ id: f1, client: f2, total: f3 }); }
-                else if (section === 'branches') { appData.branches.push({ name: f1, location: f2, status: f3 }); }
+            if (!f1 || !f2 || !f3) {
+                setModalError('Please fill in all fields before saving.');
+                return;
             }
 
-            if (!await saveChanges('save the record')) return;
-            renderTables();
-            closeModal();
+            let payload = {};
+            if (section === 'inventory') payload = { name: f1, qty: f2, price: f3 };
+            else if (section === 'sales') payload = { id: f1, date: f2, amount: f3 };
+            else if (section === 'orders') payload = { id: f1, client: f2, total: f3 };
+            else if (section === 'branches') payload = { name: f1, location: f2, status: f3 };
+
+            saveBtn.disabled = true;
+            saveBtn.textContent = 'Saving...';
+            setModalError('');
+
+            try {
+                if (mode === 'edit') {
+                    await updateRecord(section, index, payload);
+                    showAppNotification('Record updated in Supabase.', 'success');
+                } else {
+                    if (section === 'inventory') payload = { id: Date.now(), ...payload };
+                    await createRecord(section, payload);
+                    showAppNotification('Record saved to Supabase.', 'success');
+                }
+                renderTables();
+                closeModal();
+            } catch (error) {
+                console.error('Unable to save the record:', error);
+                const msg = formatDatabaseError(error, 'save the record');
+                setModalError(msg);
+                showAppNotification(msg, 'error');
+            } finally {
+                saveBtn.disabled = false;
+                saveBtn.textContent = 'Save Changes';
+            }
         }
 
         async function deleteRow(section, index) {
-            if (confirm("Are you sure you want to delete this record?")) {
-                appData[section].splice(index, 1);
-                if (!await saveChanges('delete the record')) return;
+            const confirmed = await askConfirmation(
+                'Are you sure you want to delete this record from Supabase?',
+                'Delete Record',
+                'Delete'
+            );
+            if (!confirmed) return;
+
+            try {
+                await deleteRecord(section, index);
                 renderTables();
+                showAppNotification('Record deleted from Supabase.', 'success');
+            } catch (error) {
+                console.error('Unable to delete the record:', error);
+                showAppNotification(formatDatabaseError(error, 'delete the record'), 'error');
             }
         }
 
         async function resetUserData() {
-            if (confirm("Are you sure you want to reset all data for this account?")) {
+            const confirmed = await askConfirmation(
+                'Are you sure you want to delete all saved records for this account from Supabase?',
+                'Reset Account Data',
+                'Reset All'
+            );
+            if (!confirmed) return;
+
+            try {
+                ensureSupabaseReady();
                 const { error } = await window._supabase
                     .from('erp_records')
                     .delete()
                     .eq('user_id', currentUserId);
-                if (error) {
-                    alert(`Unable to reset data: ${error.message}`);
-                    return;
-                }
-                location.reload();
+                if (error) throw error;
+                await loadData();
+                renderTables();
+                showAppNotification('All account records have been reset in Supabase.', 'success');
+            } catch (error) {
+                console.error('Unable to reset data:', error);
+                showAppNotification(formatDatabaseError(error, 'reset data'), 'error');
             }
         }
 
         async function logoutApp() {
-            const { error } = await window._supabase.auth.signOut();
-            if (error) {
-                alert(`Unable to sign out: ${error.message}`);
-                return;
+            try {
+                if (window._supabase) {
+                    const { error } = await window._supabase.auth.signOut();
+                    if (error) {
+                        showAppNotification(formatDatabaseError(error, 'sign out'), 'error');
+                        return;
+                    }
+                }
+                window.location.href = 'index.html';
+            } catch (error) {
+                showAppNotification(formatDatabaseError(error, 'sign out'), 'error');
             }
-            window.location.href = 'index.html';
         }
 
         async function initializeApp() {
+            if (!window._supabase) {
+                throw new Error('Authentication client failed to initialize. Check your connection and refresh.');
+            }
+
+            window._supabase.auth.onAuthStateChange((event) => {
+                if (event === 'SIGNED_OUT') {
+                    window.location.href = 'index.html';
+                }
+            });
+
             const { data: { session }, error: sessionError } = await window._supabase.auth.getSession();
             if (sessionError) throw sessionError;
             if (!session) {
@@ -1407,7 +1701,7 @@
 
         initializeApp().catch(error => {
             console.error('Unable to initialize the application:', error);
-            alert(`Unable to load application data: ${error.message}`);
+            showAppNotification(formatDatabaseError(error, 'load application data from Supabase'), 'error');
         });
     </script>
 </body>
