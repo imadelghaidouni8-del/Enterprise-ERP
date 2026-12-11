@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enterprise ERP - Login</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-slate-900 text-slate-100 flex items-center justify-center h-screen font-sans">
+
+    <div class="bg-slate-800 border border-slate-700 p-8 rounded-3xl shadow-2xl w-full max-w-md relative space-y-6">
+        
+        <!-- Secret Icon for Admin Only -->
+        <button id="secret-admin-btn" onclick="openAdminModal()" class="absolute top-6 right-6 text-slate-600 hover:text-indigo-400 transition hidden" title="Client Account Registration">
+            <i data-lucide="user-plus" class="w-5 h-5"></i>
+        </button>
+
+        <div class="text-center space-y-2">
+            <div class="inline-flex p-3 bg-indigo-600/10 text-indigo-400 rounded-2xl mb-2">
+                <i data-lucide="box" class="w-8 h-8"></i>
+            </div>
+            <!-- Click this title 12 times quickly to unlock admin icon -->
+            <h1 id="secret-title" class="text-2xl font-bold tracking-tight cursor-pointer select-none">Enterprise ERP</h1>
+            <p class="text-xs text-slate-400">Sign in to access your company dashboard</p>
+        </div>
+
+        <form id="login-form" onsubmit="handleLogin(event)" class="space-y-4">
+            <div>
+                <label for="login-email" class="block text-xs font-semibold text-slate-400 mb-1.5 uppercase tracking-wider">Company Email</label>
+                <input id="login-email" type="email" autocomplete="off" autocapitalize="none" required placeholder="company@domain.com" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-indigo-500 transition">
+            </div>
+            <div>
+                <label for="login-password" class="block text-xs font-semibold text-slate-400 mb-1.5 uppercase tracking-wider">Password</label>
+                <input id="login-password" type="password" autocomplete="off" required placeholder="••••••••" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-indigo-500 transition">
+            </div>
+            <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-semibold py-3 rounded-xl transition shadow-lg shadow-indigo-600/20 text-sm">
+                Sign In
+            </button>
+        </form>
+
+        <div class="text-center pt-2">
+            <span class="text-[11px] text-slate-500">Authorized enterprise access only.</span>
+        </div>
+    </div>
+
+    <!-- Admin Account Creation Modal -->
+    <div id="admin-modal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm hidden flex items-center justify-center z-50 p-4">
+        <div class="bg-slate-800 border border-slate-700 rounded-3xl shadow-2xl w-full max-w-md p-6 space-y-6">
+            <div class="flex justify-between items-center border-b border-slate-700 pb-4">
+                <h3 class="text-base font-bold text-white flex items-center gap-2">
+                    <i data-lucide="shield-alert" class="text-indigo-400 w-5 h-5"></i> Register Client Account
+                </h3>
+                <button onclick="closeAdminModal()" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <div class="space-y-4">
+                <div>
+                    <label for="new-client-email" class="block text-xs font-semibold text-slate-400 mb-1">Client Company Email</label>
+                    <input id="new-client-email" type="email" autocomplete="off" autocapitalize="none" placeholder="client@company.com" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-indigo-500">
+                </div>
+                <div>
+                    <label for="new-client-pass" class="block text-xs font-semibold text-slate-400 mb-1">Temporary Password</label>
+                    <input id="new-client-pass" type="password" autocomplete="off" placeholder="Temporary password" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-indigo-500">
+                </div>
+                <button onclick="createClientAccount()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-semibold py-3 rounded-xl transition shadow-lg text-sm">
+                    Register Client Account
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+        const SUPABASE_URL = 'https://vddlexiiyaktgbkcpjbu.supabase.co';
+        const SUPABASE_ANON_KEY = 'sb_publishable_ERHHRievlxVNKf2A7-aswA_O9tZebRS';
+        window._supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+            auth: {
+                persistSession: true,
+                autoRefreshToken: true,
+                detectSessionInUrl: true
+            }
+        });
+        const signupClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+            auth: {
+                persistSession: false,
+                autoRefreshToken: false,
+                detectSessionInUrl: false,
+                storageKey: 'erp-account-creation'
+            }
+        });
+
+        lucide.createIcons();
+
+        // Keep the account registration shortcut out of the normal sign-in flow.
+        let clickCount = 0;
+        document.getElementById('secret-title').addEventListener('click', () => {
+            clickCount++;
+            if (clickCount >= 12) {
+                document.getElementById('secret-admin-btn').classList.remove('hidden');
+                alert('Client account registration is available.');
+                clickCount = 0;
+            }
+        });
+
+        async function handleLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value.trim().toLowerCase();
+            const password = document.getElementById('login-password').value;
+            const { error } = await window._supabase.auth.signInWithPassword({ email, password });
+            if (error) {
+                alert(`Sign in failed: ${error.message}`);
+                return;
+            }
+            window.location.href = 'app.html';
+        }
+
+        function openAdminModal() {
+            document.getElementById('admin-modal').classList.remove('hidden');
+        }
+
+        function closeAdminModal() {
+            document.getElementById('admin-modal').classList.add('hidden');
+        }
+
+        async function createClientAccount() {
+            const email = document.getElementById('new-client-email').value.trim().toLowerCase();
+            const pass = document.getElementById('new-client-pass').value;
+
+            if (!email || !pass) {
+                alert('Please fill in both email and password.');
+                return;
+            }
+
+            const { error } = await signupClient.auth.signUp({ email, password: pass });
+            if (error) {
+                alert(`Unable to create account: ${error.message}`);
+                return;
+            }
+
+            alert(`Account registration started for ${email}. Follow the email confirmation instructions if enabled in Supabase.`);
+            closeAdminModal();
+            document.getElementById('new-client-email').value = '';
+            document.getElementById('new-client-pass').value = '';
+        }
+    </script>
+</body>
+</html>

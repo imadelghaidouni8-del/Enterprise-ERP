@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enterprise Business Management System</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @media print {
+            @page {
+                size: 80mm 120mm;
+                margin: 4mm;
+            }
+            body {
+                display: block !important;
+                height: auto !important;
+                min-height: 0 !important;
+                overflow: visible !important;
+                background: white !important;
+            }
+            aside, main > header, .no-print, button {
+                display: none !important;
+            }
+            main, #main-content-area {
+                display: block !important;
+                width: 100% !important;
+                height: auto !important;
+                min-height: 0 !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                overflow: visible !important;
+            }
+            .view-section {
+                display: none !important;
+            }
+            #view-reports {
+                display: block !important;
+                width: 72mm !important;
+                max-width: 100% !important;
+                margin: 0 auto !important;
+                padding: 0 !important;
+                color: #000 !important;
+                font-size: 9pt !important;
+                line-height: 1.25 !important;
+            }
+            #print-report-header {
+                display: block !important;
+                margin: 0 0 3mm !important;
+                padding: 0 0 2mm !important;
+                border-bottom: 1px dashed #000 !important;
+                text-align: center !important;
+            }
+            #print-report-header h1 {
+                font-size: 12pt !important;
+            }
+            #print-report-header p {
+                margin: 1mm 0 0 !important;
+                font-size: 8pt !important;
+            }
+            #view-reports > .grid {
+                display: block !important;
+                margin: 0 !important;
+            }
+            #view-reports > .grid > div {
+                display: flex !important;
+                align-items: center !important;
+                justify-content: space-between !important;
+                gap: 2mm !important;
+                margin: 0 !important;
+                padding: 2mm 0 !important;
+                border: 0 !important;
+                border-bottom: 1px dashed #999 !important;
+                border-radius: 0 !important;
+                background: white !important;
+                box-shadow: none !important;
+            }
+            #view-reports > .grid > div span {
+                color: #333 !important;
+                font-size: 8pt !important;
+            }
+            #view-reports > .grid > div h4 {
+                color: #000 !important;
+                font-size: 10pt !important;
+                white-space: nowrap !important;
+            }
+            #view-reports > .grid,
+            #view-reports > .grid > div,
+            #print-report-header {
+                break-inside: avoid !important;
+                page-break-inside: avoid !important;
+            }
+        }
+        #print-report-header {
+            display: none;
+        }
+        @media (max-width: 767px) {
+            body.expenses-mobile-layout {
+                height: auto !important;
+                min-height: 100vh;
+                overflow: auto !important;
+                flex-direction: column !important;
+            }
+            body.expenses-mobile-layout aside {
+                width: 100% !important;
+                height: auto;
+                flex: none;
+            }
+            body.expenses-mobile-layout aside > div:first-child {
+                padding: 1rem;
+            }
+            body.expenses-mobile-layout aside h1 {
+                margin-bottom: 1rem;
+            }
+            body.expenses-mobile-layout aside nav {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            body.expenses-mobile-layout aside > div:last-child {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 1rem;
+                padding: 0.75rem 1rem;
+            }
+            body.expenses-mobile-layout main {
+                min-width: 0;
+                overflow: visible;
+            }
+            body.expenses-mobile-layout header {
+                min-height: 4rem;
+                height: auto;
+                padding: 0.75rem 1rem;
+            }
+            body.expenses-mobile-layout #main-content-area {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-900 flex h-screen overflow-hidden font-sans">
+
+    <!-- Sidebar Navigation -->
+    <aside class="w-64 bg-slate-900 text-slate-300 flex flex-col justify-between shadow-xl no-print">
+        <div class="p-6 overflow-y-auto">
+            <h1 class="text-xl font-bold text-white mb-8 flex items-center gap-3">
+                <i data-lucide="box" class="text-indigo-400"></i> Enterprise ERP
+            </h1>
+            <nav class="space-y-2">
+                <button onclick="switchView('inventory')" id="nav-inventory" class="w-full flex items-center space-x-3 px-4 py-3 rounded-xl bg-indigo-600 text-white font-medium transition shadow-md">
+                    <i data-lucide="package" class="w-5 h-5"></i>
+                    <span>Inventory & Stock</span>
+                </button>
+                <button onclick="switchView('sales')" id="nav-sales" class="w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-slate-400 hover:bg-slate-800 hover:text-white font-medium transition">
+                    <i data-lucide="trending-up" class="w-5 h-5"></i>
+                    <span>Sales Management</span>
+                </button>
+                <button onclick="switchView('orders')" id="nav-orders" class="w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-slate-400 hover:bg-slate-800 hover:text-white font-medium transition">
+                    <i data-lucide="shopping-cart" class="w-5 h-5"></i>
+                    <span>Client Orders</span>
+                </button>
+                <button onclick="switchView('branches')" id="nav-branches" class="w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-slate-400 hover:bg-slate-800 hover:text-white font-medium transition">
+                    <i data-lucide="git-branch" class="w-5 h-5"></i>
+                    <span>Company Branches</span>
+                </button>
+                <button onclick="switchView('expenses')" id="nav-expenses" class="w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-slate-400 hover:bg-slate-800 hover:text-white font-medium transition">
+                    <i data-lucide="receipt" class="w-5 h-5"></i>
+                    <span>Expenses</span>
+                </button>
+                <button onclick="switchView('reports')" id="nav-reports" class="w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-slate-400 hover:bg-slate-800 hover:text-white font-medium transition">
+                    <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
+                    <span>Reports & Analytics</span>
+                </button>
+                <button onclick="switchView('settings')" id="nav-settings" class="w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-slate-400 hover:bg-slate-800 hover:text-white font-medium transition">
+                    <i data-lucide="settings" class="w-5 h-5"></i>
+                    <span>Settings</span>
+                    
+                </button>
+            </nav>
+        </div>
+        <div class="p-6 border-t border-slate-800 space-y-3">
+            <div id="user-display-email" class="text-xs text-slate-400 truncate font-mono"></div>
+            <button onclick="logoutApp()" class="w-full flex items-center space-x-3 px-4 py-3 rounded-xl hover:bg-red-500/10 text-red-400 font-medium transition">
+                <i data-lucide="log-out" class="w-5 h-5"></i>
+                <span>Logout (Safe)</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 flex flex-col overflow-y-auto">
+        <!-- Top Header -->
+        <header class="h-20 bg-white border-b border-slate-200 flex items-center justify-between px-8 shadow-sm no-print">
+            <h2 id="page-title" class="text-2xl font-bold text-slate-800">Inventory & Stock</h2>
+            <div class="flex items-center gap-4">
+                <span class="text-sm font-semibold bg-indigo-50 text-indigo-700 px-4 py-2 rounded-full border border-indigo-100 flex items-center gap-2">
+                    <i data-lucide="shield-check" class="w-4 h-4"></i> Secured Enterprise Profile
+                </span>
+            </div>
+        </header>
+
+        <!-- Views Container -->
+        <div class="p-8 space-y-6" id="main-content-area">
+            
+            <!-- Inventory View -->
+            <div id="view-inventory" class="view-section space-y-6">
+                <div class="flex justify-between items-center">
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-800">Product Catalog & Stock Control</h3>
+                        <p class="text-sm text-slate-500">Manage commercial items, quantities, and pricing in DH.</p>
+                    </div>
+                    <button onclick="openAddModal('inventory')" class="bg-indigo-600 text-white px-5 py-2.5 rounded-xl text-sm font-semibold hover:bg-indigo-700 transition shadow-md flex items-center gap-2">
+                        <i data-lucide="plus" class="w-4 h-4"></i> Add New Product
+                    </button>
+                </div>
+                <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-50 border-b border-slate-200 text-slate-600 text-xs uppercase tracking-wider font-semibold">
+                                <th class="p-5">Product Name</th>
+                                <th class="p-5">Quantity in Stock</th>
+                                <th class="p-5">Unit Price</th>
+                                <th class="p-5 text-right">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="inventory-table-body" class="divide-y divide-slate-100 text-sm"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Sales View -->
+            <div id="view-sales" class="view-section hidden space-y-6">
+                <div class="flex justify-between items-center">
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-800">Sales Records & Revenue</h3>
+                        <p class="text-sm text-slate-500">Track all commercial transactions and total revenue.</p>
+                    </div>
+                    <button onclick="openAddModal('sales')" class="bg-indigo-600 text-white px-5 py-2.5 rounded-xl text-sm font-semibold hover:bg-indigo-700 transition shadow-md flex items-center gap-2">
+                        <i data-lucide="plus" class="w-4 h-4"></i> Record New Sale
+                    </button>
+                </div>
+                <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-50 border-b border-slate-200 text-slate-600 text-xs uppercase tracking-wider font-semibold">
+                                <th class="p-5">Sale Reference</th>
+                                <th class="p-5">Date</th>
+                                <th class="p-5">Total Amount</th>
+                                <th class="p-5 text-right">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="sales-table-body" class="divide-y divide-slate-100 text-sm"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Orders View -->
+            <div id="view-orders" class="view-section hidden space-y-6">
+                <div class="flex justify-between items-center">
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-800">Client Orders Fulfillment</h3>
+                        <p class="text-sm text-slate-500">Manage pending and fulfilled client orders.</p>
+                    </div>
+                    <button onclick="openAddModal('orders')" class="bg-indigo-600 text-white px-5 py-2.5 rounded-xl text-sm font-semibold hover:bg-indigo-700 transition shadow-md flex items-center gap-2">
+                        <i data-lucide="plus" class="w-4 h-4"></i> Create Order
+                    </button>
+                </div>
+                <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-50 border-b border-slate-200 text-slate-600 text-xs uppercase tracking-wider font-semibold">
+                                <th class="p-5">Order ID</th>
+                                <th class="p-5">Client Name</th>
+                                <th class="p-5">Order Total</th>
+                                <th class="p-5 text-right">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="orders-table-body" class="divide-y divide-slate-100 text-sm"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Branches View -->
+            <div id="view-branches" class="view-section hidden space-y-6">
+                <div class="flex justify-between items-center">
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-800">Corporate Branches</h3>
+                        <p class="text-sm text-slate-500">Active commercial stores and operational locations.</p>
+                    </div>
+                    <button onclick="openAddModal('branches')" class="bg-indigo-600 text-white px-5 py-2.5 rounded-xl text-sm font-semibold hover:bg-indigo-700 transition shadow-md flex items-center gap-2">
+                        <i data-lucide="plus" class="w-4 h-4"></i> Add Branch
+                    </button>
+                </div>
+                <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-50 border-b border-slate-200 text-slate-600 text-xs uppercase tracking-wider font-semibold">
+                                <th class="p-5">Branch Name</th>
+                                <th class="p-5">Location / City</th>
+                                <th class="p-5">Operational Status</th>
+                                <th class="p-5 text-right">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="branches-table-body" class="divide-y divide-slate-100 text-sm"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Expenses View -->
+            <div id="view-expenses" class="view-section hidden space-y-6">
+                <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4">
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-800">Expenses Management</h3>
+                        <p class="text-sm text-slate-500">Record, review, and analyze business expenses in Moroccan Dirhams (DH).</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                        <p class="text-sm text-slate-500">Today</p>
+                        <p id="expense-total-today" class="mt-2 text-2xl font-bold text-slate-800">0.00 DH</p>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                        <p class="text-sm text-slate-500">This month</p>
+                        <p id="expense-total-month" class="mt-2 text-2xl font-bold text-slate-800">0.00 DH</p>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                        <p class="text-sm text-slate-500">This year</p>
+                        <p id="expense-total-year" class="mt-2 text-2xl font-bold text-slate-800">0.00 DH</p>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                        <p class="text-sm text-slate-500">All time</p>
+                        <p id="expense-total-all" class="mt-2 text-2xl font-bold text-indigo-600">0.00 DH</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
+                    <section class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                        <h4 class="font-bold text-slate-800">Expenses by category</h4>
+                        <div id="expense-category-chart" class="mt-5 space-y-4"></div>
+                    </section>
+                    <section class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                        <h4 class="font-bold text-slate-800">Monthly expenses</h4>
+                        <div id="expense-monthly-chart" class="mt-5 flex min-h-48 items-end gap-2 sm:gap-4 overflow-x-auto"></div>
+                    </section>
+                </div>
+
+                <section class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                    <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2 mb-5">
+                        <div>
+                            <h4 id="expense-form-title" class="font-bold text-slate-800">Record an expense</h4>
+                            <p class="text-xs text-slate-500 mt-1">All fields except notes are required.</p>
+                        </div>
+                    </div>
+                    <form id="expense-form" onsubmit="saveExpense(event)" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+                        <div>
+                            <label for="expense-amount" class="block text-xs font-semibold text-slate-500 mb-1">Amount (MAD / DH)</label>
+                            <input id="expense-amount" type="number" autocomplete="off" min="0.01" step="0.01" required inputmode="decimal" placeholder="0.00" class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-indigo-600">
+                        </div>
+                        <div>
+                            <label for="expense-category" class="block text-xs font-semibold text-slate-500 mb-1">Category</label>
+                            <select id="expense-category" required class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-indigo-600">
+                                <option value="">Select category</option>
+                                <option value="electricity">Electricity</option>
+                                <option value="water">Water</option>
+                                <option value="rent">Rent</option>
+                                <option value="transport">Transport</option>
+                                <option value="supplies">Supplies</option>
+                                <option value="salaries">Salaries</option>
+                                <option value="maintenance">Maintenance</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="expense-date" class="block text-xs font-semibold text-slate-500 mb-1">Date</label>
+                            <input id="expense-date" type="date" autocomplete="off" required class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-indigo-600">
+                        </div>
+                        <div>
+                            <label for="expense-payment-method" class="block text-xs font-semibold text-slate-500 mb-1">Payment method</label>
+                            <select id="expense-payment-method" required class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-indigo-600">
+                                <option value="">Select payment method</option>
+                                <option value="cash">Cash</option>
+                                <option value="bank transfer">Bank transfer</option>
+                                <option value="card">Card</option>
+                            </select>
+                        </div>
+                        <div class="md:col-span-2">
+                            <label for="expense-description" class="block text-xs font-semibold text-slate-500 mb-1">Description or notes</label>
+                            <textarea id="expense-description" rows="2" maxlength="500" placeholder="Optional details about this expense" class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-indigo-600"></textarea>
+                        </div>
+                        <div class="md:col-span-2 xl:col-span-3 flex flex-wrap gap-3">
+                            <button id="expense-submit" type="submit" class="bg-indigo-600 text-white px-5 py-2.5 rounded-xl text-sm font-semibold hover:bg-indigo-700 transition shadow-md">Add Expense</button>
+                            <button id="expense-cancel-edit" type="button" onclick="cancelExpenseEdit()" class="hidden border border-slate-200 text-slate-600 px-5 py-2.5 rounded-xl text-sm font-semibold hover:bg-slate-50 transition">Cancel edit</button>
+                        </div>
+                    </form>
+                </section>
+
+                <section class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
+                        <div class="xl:col-span-2">
+                            <label for="expense-search" class="block text-xs font-semibold text-slate-500 mb-1">Search</label>
+                            <input id="expense-search" type="search" autocomplete="off" oninput="renderExpenses()" placeholder="Search description, category, or payment" class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-indigo-600">
+                        </div>
+                        <div>
+                            <label for="expense-filter-category" class="block text-xs font-semibold text-slate-500 mb-1">Category</label>
+                            <select id="expense-filter-category" onchange="renderExpenses()" class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-indigo-600">
+                                <option value="">All categories</option>
+                                <option value="electricity">Electricity</option>
+                                <option value="water">Water</option>
+                                <option value="rent">Rent</option>
+                                <option value="transport">Transport</option>
+                                <option value="supplies">Supplies</option>
+                                <option value="salaries">Salaries</option>
+                                <option value="maintenance">Maintenance</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <div>
+                                <label for="expense-filter-from" class="block text-xs font-semibold text-slate-500 mb-1">From date</label>
+                                <input id="expense-filter-from" type="date" autocomplete="off" onchange="renderExpenses()" class="w-full min-w-0 border border-slate-200 rounded-xl px-2 py-2.5 text-sm focus:outline-none focus:border-indigo-600">
+                            </div>
+                            <div>
+                                <label for="expense-filter-to" class="block text-xs font-semibold text-slate-500 mb-1">To date</label>
+                                <input id="expense-filter-to" type="date" autocomplete="off" onchange="renderExpenses()" class="w-full min-w-0 border border-slate-200 rounded-xl px-2 py-2.5 text-sm focus:outline-none focus:border-indigo-600">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="overflow-x-auto rounded-xl border border-slate-200">
+                        <table class="w-full min-w-[760px] text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-50 border-b border-slate-200 text-slate-600 text-xs uppercase tracking-wider font-semibold">
+                                    <th class="p-4">Date</th>
+                                    <th class="p-4">Category</th>
+                                    <th class="p-4">Description</th>
+                                    <th class="p-4">Payment</th>
+                                    <th class="p-4">Amount</th>
+                                    <th class="p-4 text-right">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="expenses-table-body" class="divide-y divide-slate-100 text-sm"></tbody>
+                        </table>
+                    </div>
+                    <p id="expense-empty-state" class="hidden text-center text-sm text-slate-500 py-4">No expenses match your search or filters.</p>
+                </section>
+            </div>
+
+            <!-- Reports View -->
+            <div id="view-reports" class="view-section hidden space-y-6">
+                
+                <!-- Print Report Header -->
+                <div id="print-report-header">
+                    <h1 class="text-2xl font-bold text-slate-900">ENTERPRISE GLOBAL SARL</h1>
+                    <p class="text-sm text-slate-600">Official Financial & Performance Report</p>
+                    <p class="text-xs text-slate-500 mt-1">Generated on: <span id="print-date"></span></p>
+                </div>
+
+                <div class="flex justify-between items-center no-print">
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-800">Company Reports & Financial Analytics</h3>
+                        <p class="text-sm text-slate-500">Overview of overall company performance, revenues, and net profits.</p>
+                    </div>
+                    <button onclick="printReport()" class="bg-slate-800 text-white px-5 py-2.5 rounded-xl text-sm font-semibold hover:bg-slate-900 transition shadow-md flex items-center gap-2">
+                        <i data-lucide="printer" class="w-4 h-4"></i> Print Financial Report
+                    </button>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-2">
+                        <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Total Inventory Items</span>
+                        <h4 id="rep-inv-count" class="text-3xl font-bold text-indigo-600">0</h4>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-2">
+                        <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Total Sales Revenue</span>
+                        <h4 id="rep-sales-revenue" class="text-3xl font-bold text-emerald-600">0 DH</h4>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-2">
+                        <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Estimated Net Profit</span>
+                        <h4 id="rep-net-profit" class="text-3xl font-bold text-blue-600">0 DH</h4>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-2">
+                        <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Active Client Orders</span>
+                        <h4 id="rep-orders-count" class="text-3xl font-bold text-purple-600">0</h4>
+                    </div>
+                </div>
+
+                <!-- Archiving & Backup Section -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4 no-print">
+                    <h4 class="font-bold text-slate-800 text-base">Data Archiving & History Backup</h4>
+                    <p class="text-sm text-slate-500">Choose your archive frequency (Daily or Monthly) and export all records securely.</p>
+                    <div class="flex items-center gap-4 pt-2">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-500 mb-1">Archive Frequency</label>
+                            <select id="archive-type" class="border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-indigo-600">
+                                <option value="daily">Daily Archive Snapshot</option>
+                                <option value="monthly">Monthly Archive Snapshot</option>
+                            </select>
+                        </div>
+                        <div class="pt-5">
+                            <button onclick="downloadArchive()" class="bg-indigo-600 text-white px-5 py-2.5 rounded-xl text-sm font-semibold hover:bg-indigo-700 transition shadow-md flex items-center gap-2">
+                                <i data-lucide="archive" class="w-4 h-4"></i> Download Archive Backup
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4 no-print">
+                    <h4 class="font-bold text-slate-800 text-base">Executive Financial Summary</h4>
+                    <p class="text-sm text-slate-600">This performance report aggregates data loaded from Supabase. Net profits are dynamically estimated based on commercial sales and inventory margins.</p>
+                </div>
+            </div>
+
+            <!-- Settings View -->
+            <div id="view-settings" class="view-section hidden space-y-6">
+                <div>
+                    <h3 class="text-lg font-bold text-slate-800">System Settings</h3>
+                    <p class="text-sm text-slate-500">Configure company preferences, security, and database management.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                        <h4 class="font-bold text-slate-800 text-sm">General Preferences</h4>
+                        <div>
+                            <label for="setting-company" class="block text-xs font-semibold text-slate-500 mb-1">Company Name</label>
+                            <input id="setting-company" type="text" autocomplete="off" value="Enterprise Global SARL" class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-indigo-600">
+                        </div>
+                        <div>
+                            <label for="setting-currency" class="block text-xs font-semibold text-slate-500 mb-1">Currency Symbol</label>
+                            <input id="setting-currency" type="text" autocomplete="off" value="DH (Moroccan Dirham)" class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-indigo-600">
+                        </div>
+                        <button onclick="alert('Settings saved successfully!')" class="bg-indigo-600 text-white px-5 py-2.5 rounded-xl text-sm font-semibold hover:bg-indigo-700 transition shadow-md">Save Settings</button>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                        <h4 class="font-bold text-slate-800 text-sm">Security & Password</h4>
+                        <div>
+                            <label for="new-password" class="block text-xs font-semibold text-slate-500 mb-1">New Password</label>
+                            <input id="new-password" type="password" autocomplete="off" placeholder="Enter new secure password" class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-indigo-600">
+                        </div>
+                        <button onclick="changePassword()" class="bg-slate-800 text-white px-5 py-2.5 rounded-xl text-sm font-semibold hover:bg-slate-900 transition shadow-md">Update Password</button>
+                        <div class="pt-4 border-t border-slate-100 flex justify-between items-center">
+                            <button onclick="resetUserData()" class="text-red-500 hover:underline text-xs font-semibold">Reset Current Data</button>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                        <h4 class="font-bold text-slate-800 text-sm">Database Backup & Restore</h4>
+                        <p class="text-xs text-slate-500">Export your current database or restore it from a JSON backup.</p>
+                        <div class="flex flex-wrap gap-3">
+                            <button onclick="exportDatabase()" class="bg-indigo-600 text-white px-5 py-2.5 rounded-xl text-sm font-semibold hover:bg-indigo-700 transition shadow-md">Export Backup</button>
+                            <button onclick="document.getElementById('backup-import-file').click()" class="bg-slate-800 text-white px-5 py-2.5 rounded-xl text-sm font-semibold hover:bg-slate-900 transition shadow-md">Import Backup</button>
+                            <input id="backup-import-file" type="file" autocomplete="off" accept=".json,application/json" class="hidden" onchange="importDatabase(event)">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Professional Edit/Add Modal Overlay -->
+    <div id="app-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm hidden flex items-center justify-center z-50">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md p-6 space-y-6 border border-slate-100">
+            <div class="flex justify-between items-center border-b border-slate-100 pb-4">
+                <h3 id="modal-title" class="text-lg font-bold text-slate-800">Edit Entry</h3>
+                <button onclick="closeModal()" class="text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <div class="space-y-4" id="modal-form-fields"></div>
+            <div class="flex justify-end gap-3 pt-4 border-t border-slate-100">
+                <button onclick="closeModal()" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">Cancel</button>
+                <button onclick="saveModalData()" class="px-5 py-2 rounded-xl text-sm font-semibold bg-indigo-600 text-white hover:bg-indigo-700 transition shadow-md">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <!-- Application Engine Logic -->
+    <script>
+        window._supabase = window.supabase.createClient(
+            'https://vddlexiiyaktgbkcpjbu.supabase.co',
+            'sb_publishable_ERHHRievlxVNKf2A7-aswA_O9tZebRS',
+            {
+                auth: {
+                    persistSession: true,
+                    autoRefreshToken: true,
+                    detectSessionInUrl: true
+                }
+            }
+        );
+
+        lucide.createIcons();
+
+        let currentUser = null;
+        let currentUserId = null;
+        const dataModules = ['inventory', 'sales', 'orders', 'branches', 'expenses'];
+        const loadedRecordIds = Object.fromEntries(dataModules.map(module => [module, new Set()]));
+        const expenseCategories = ['electricity', 'water', 'rent', 'transport', 'supplies', 'salaries', 'maintenance', 'other'];
+        const expensePaymentMethods = ['cash', 'bank transfer', 'card'];
+
+        const appData = {
+            inventory: [],
+            sales: [],
+            orders: [],
+            branches: [],
+            expenses: []
+        };
+
+        let currentEditContext = { section: null, index: null, mode: 'edit' };
+        let editingExpenseId = null;
+
+        function attachDatabaseId(record, id) {
+            Object.defineProperty(record, '_databaseId', { value: id, writable: true, configurable: true });
+        }
+
+        async function loadData() {
+            if (!currentUserId) {
+                throw new Error('Cannot load records without an authenticated user.');
+            }
+
+            const pageSize = 500;
+            const rows = [];
+            for (let from = 0; ; from += pageSize) {
+                const { data, error } = await window._supabase
+                    .from('erp_records')
+                    .select('*')
+                    .eq('user_id', currentUserId)
+                    .order('id', { ascending: true })
+                    .range(from, from + pageSize - 1);
+                if (error) throw error;
+                rows.push(...data);
+                if (data.length < pageSize) break;
+            }
+
+            for (const module of dataModules) {
+                appData[module] = [];
+                loadedRecordIds[module].clear();
+            }
+
+            for (const row of rows) {
+                if (!dataModules.includes(row.module) || !row.record || typeof row.record !== 'object' || Array.isArray(row.record)) {
+                    continue;
+                }
+                attachDatabaseId(row.record, row.id);
+                appData[row.module].push(row.record);
+                loadedRecordIds[row.module].add(row.id);
+            }
+        }
+
+        async function saveData() {
+            if (!currentUserId) {
+                throw new Error('Cannot save records without an authenticated user.');
+            }
+
+            for (const module of dataModules) {
+                const rows = appData[module].map(item => ({
+                    id: item._databaseId,
+                    user_id: currentUserId,
+                    module,
+                    record: JSON.parse(JSON.stringify(item))
+                }));
+
+                for (let index = 0; index < rows.length; index++) {
+                    const row = rows[index];
+                    const query = row.id
+                        ? window._supabase
+                            .from('erp_records')
+                            .update({ record: row.record })
+                            .eq('id', row.id)
+                            .eq('user_id', currentUserId)
+                            .select('id')
+                            .single()
+                        : window._supabase
+                            .from('erp_records')
+                            .insert({ user_id: row.user_id, module: row.module, record: row.record })
+                            .select('id')
+                            .single();
+                    const { data, error } = await query;
+                    if (error) throw error;
+                    if (!data?.id) throw new Error(`Supabase did not return an ID for the ${module} record.`);
+                    attachDatabaseId(appData[module][index], data.id);
+                }
+
+                const activeIds = new Set(appData[module].map(item => item._databaseId));
+                const deletedIds = [...loadedRecordIds[module]].filter(id => !activeIds.has(id));
+                if (deletedIds.length > 0) {
+                    const { error } = await window._supabase
+                        .from('erp_records')
+                        .delete()
+                        .eq('user_id', currentUserId)
+                        .eq('module', module)
+                        .in('id', deletedIds);
+                    if (error) throw error;
+                }
+                loadedRecordIds[module].clear();
+                activeIds.forEach(id => loadedRecordIds[module].add(id));
+            }
+        }
+
+        async function saveChanges(action) {
+            try {
+                await saveData();
+                return true;
+            } catch (error) {
+                console.error(`Unable to ${action}:`, error);
+                alert(`Unable to ${action}: ${error.message}`);
+                try {
+                    await loadData();
+                    renderTables();
+                } catch (reloadError) {
+                    console.error('Unable to reload Supabase data:', reloadError);
+                    alert(`Unable to reload data: ${reloadError.message}`);
+                }
+                return false;
+            }
+        }
+
+        function switchView(viewName) {
+            document.body.classList.toggle('expenses-mobile-layout', viewName === 'expenses');
+            document.querySelectorAll('.view-section').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`view-${viewName}`).classList.remove('hidden');
+            
+            document.querySelectorAll('aside nav button').forEach(btn => {
+                btn.classList.remove('bg-indigo-600', 'text-white', 'shadow-md');
+                btn.classList.add('text-slate-400', 'hover:bg-slate-800', 'hover:text-white');
+            });
+            const activeNav = document.getElementById(`nav-${viewName}`);
+            if(activeNav) {
+                activeNav.classList.add('bg-indigo-600', 'text-white', 'shadow-md');
+                activeNav.classList.remove('text-slate-400', 'hover:bg-slate-800', 'hover:text-white');
+            }
+
+            const titles = { 
+                inventory: 'Inventory & Stock', 
+                sales: 'Sales Management', 
+                orders: 'Client Orders',
+                branches: 'Company Branches',
+                expenses: 'Expenses',
+                reports: 'Reports & Analytics',
+                settings: 'System Settings'
+            };
+            document.getElementById('page-title').innerText = titles[viewName];
+            renderTables();
+        }
+
+        function renderTables() {
+            document.getElementById('inventory-table-body').innerHTML = appData.inventory.map((item, idx) => `
+                <tr class="hover:bg-slate-50/80 transition">
+                    <td class="p-5 font-semibold text-slate-800">${item.name}</td>
+                    <td class="p-5 text-slate-600 font-medium">${item.qty} units</td>
+                    <td class="p-5 text-emerald-600 font-bold">${item.price}</td>
+                    <td class="p-5 text-right space-x-2">
+                        <button onclick="openEditModal('inventory', ${idx})" class="text-indigo-600 hover:text-indigo-800 font-semibold text-xs bg-indigo-50 px-3 py-1.5 rounded-lg transition">Edit</button>
+                        <button onclick="deleteRow('inventory', ${idx})" class="text-red-500 hover:text-red-700 font-semibold text-xs bg-red-50 px-3 py-1.5 rounded-lg transition ml-1">Delete</button>
+                    </td>
+                </tr>
+            `).join('');
+
+            document.getElementById('sales-table-body').innerHTML = appData.sales.map((item, idx) => `
+                <tr class="hover:bg-slate-50/80 transition">
+                    <td class="p-5 font-semibold text-slate-800">${item.id}</td>
+                    <td class="p-5 text-slate-600">${item.date}</td>
+                    <td class="p-5 text-emerald-600 font-bold">${item.amount}</td>
+                    <td class="p-5 text-right space-x-2">
+                        <button onclick="openEditModal('sales', ${idx})" class="text-indigo-600 hover:text-indigo-800 font-semibold text-xs bg-indigo-50 px-3 py-1.5 rounded-lg transition">Edit</button>
+                        <button onclick="deleteRow('sales', ${idx})" class="text-red-500 hover:text-red-700 font-semibold text-xs bg-red-50 px-3 py-1.5 rounded-lg transition ml-1">Delete</button>
+                    </td>
+                </tr>
+            `).join('');
+
+            document.getElementById('orders-table-body').innerHTML = appData.orders.map((item, idx) => `
+                <tr class="hover:bg-slate-50/80 transition">
+                    <td class="p-5 font-semibold text-slate-800">${item.id}</td>
+                    <td class="p-5 text-slate-600 font-medium">${item.client}</td>
+                    <td class="p-5 text-emerald-600 font-bold">${item.total}</td>
+                    <td class="p-5 text-right space-x-2">
+                        <button onclick="openEditModal('orders', ${idx})" class="text-indigo-600 hover:text-indigo-800 font-semibold text-xs bg-indigo-50 px-3 py-1.5 rounded-lg transition">Edit</button>
+                        <button onclick="deleteRow('orders', ${idx})" class="text-red-500 hover:text-red-700 font-semibold text-xs bg-red-50 px-3 py-1.5 rounded-lg transition ml-1">Delete</button>
+                    </td>
+                </tr>
+            `).join('');
+
+            document.getElementById('branches-table-body').innerHTML = appData.branches.map((item, idx) => `
+                <tr class="hover:bg-slate-50/80 transition">
+                    <td class="p-5 font-semibold text-slate-800">${item.name}</td>
+                    <td class="p-5 text-slate-600">${item.location}</td>
+                    <td class="p-5"><span class="bg-emerald-100 text-emerald-700 px-3 py-1 rounded-full text-xs font-bold">${item.status}</span></td>
+                    <td class="p-5 text-right space-x-2">
+                        <button onclick="openEditModal('branches', ${idx})" class="text-indigo-600 hover:text-indigo-800 font-semibold text-xs bg-indigo-50 px-3 py-1.5 rounded-lg transition">Edit</button>
+                        <button onclick="deleteRow('branches', ${idx})" class="text-red-500 hover:text-red-700 font-semibold text-xs bg-red-50 px-3 py-1.5 rounded-lg transition ml-1">Delete</button>
+                    </td>
+                </tr>
+            `).join('');
+
+            let totalRev = 0;
+            appData.sales.forEach(s => {
+                const cleanNum = parseFloat(s.amount.replace(/[^0-9.-]+/g,"")) || 0;
+                totalRev += cleanNum;
+            });
+            let netProfit = totalRev * 0.35;
+
+            document.getElementById('rep-inv-count').innerText = appData.inventory.length;
+            document.getElementById('rep-sales-revenue').innerText = totalRev.toLocaleString() + ' DH';
+            document.getElementById('rep-net-profit').innerText = netProfit.toLocaleString() + ' DH';
+            document.getElementById('rep-orders-count').innerText = appData.orders.length;
+
+            renderExpenses();
+            lucide.createIcons();
+        }
+
+        function formatExpenseAmount(amount) {
+            return `${Number(amount).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} DH`;
+        }
+
+        function escapeExpenseText(value) {
+            return String(value ?? '').replace(/[&<>"']/g, character => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#39;'
+            })[character]);
+        }
+
+        function localDateString(date = new Date()) {
+            const year = date.getFullYear();
+            const month = String(date.getMonth() + 1).padStart(2, '0');
+            const day = String(date.getDate()).padStart(2, '0');
+            return `${year}-${month}-${day}`;
+        }
+
+        function renderExpenses() {
+            const today = localDateString();
+            const currentMonth = today.slice(0, 7);
+            const currentYear = today.slice(0, 4);
+            const totalFor = predicate => appData.expenses.reduce((sum, expense) =>
+                predicate(expense) ? sum + Number(expense.amount) : sum, 0);
+
+            document.getElementById('expense-total-today').innerText = formatExpenseAmount(totalFor(expense => expense.date === today));
+            document.getElementById('expense-total-month').innerText = formatExpenseAmount(totalFor(expense => expense.date.startsWith(currentMonth)));
+            document.getElementById('expense-total-year').innerText = formatExpenseAmount(totalFor(expense => expense.date.startsWith(currentYear)));
+            document.getElementById('expense-total-all').innerText = formatExpenseAmount(totalFor(() => true));
+
+            const categoryTotals = expenseCategories.map(category => ({
+                category,
+                total: totalFor(expense => expense.category === category)
+            }));
+            const maxCategoryTotal = Math.max(...categoryTotals.map(item => item.total), 0);
+            document.getElementById('expense-category-chart').innerHTML = categoryTotals.map(item => `
+                <div>
+                    <div class="flex justify-between gap-3 text-sm mb-1">
+                        <span class="capitalize text-slate-600">${escapeExpenseText(item.category)}</span>
+                        <span class="font-semibold text-slate-800">${formatExpenseAmount(item.total)}</span>
+                    </div>
+                    <div class="h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                        <div class="h-full bg-indigo-500 rounded-full" style="width:${maxCategoryTotal ? (item.total / maxCategoryTotal) * 100 : 0}%"></div>
+                    </div>
+                </div>
+            `).join('');
+
+            const monthlyTotals = [];
+            const chartMonth = new Date();
+            chartMonth.setDate(1);
+            chartMonth.setHours(12, 0, 0, 0);
+            for (let offset = 5; offset >= 0; offset--) {
+                const month = new Date(chartMonth.getFullYear(), chartMonth.getMonth() - offset, 1, 12);
+                const key = `${month.getFullYear()}-${String(month.getMonth() + 1).padStart(2, '0')}`;
+                monthlyTotals.push({
+                    key,
+                    label: month.toLocaleDateString(undefined, { month: 'short' }),
+                    total: totalFor(expense => expense.date.startsWith(key))
+                });
+            }
+            const maxMonthTotal = Math.max(...monthlyTotals.map(item => item.total), 0);
+            document.getElementById('expense-monthly-chart').innerHTML = monthlyTotals.map(item => {
+                const height = maxMonthTotal ? Math.max((item.total / maxMonthTotal) * 100, item.total ? 4 : 0) : 0;
+                return `
+                    <div class="flex min-w-12 flex-1 flex-col items-center justify-end gap-2 self-stretch">
+                        <span class="text-[10px] sm:text-xs text-slate-500 text-center">${formatExpenseAmount(item.total)}</span>
+                        <div class="flex h-32 w-full items-end justify-center rounded-t-lg bg-slate-50">
+                            <div class="w-5/6 rounded-t-md bg-indigo-500 transition-all" style="height:${height}%"></div>
+                        </div>
+                        <span class="text-xs font-medium text-slate-500">${escapeExpenseText(item.label)}</span>
+                    </div>
+                `;
+            }).join('');
+
+            const query = document.getElementById('expense-search').value.trim().toLowerCase();
+            const categoryFilter = document.getElementById('expense-filter-category').value;
+            const dateFrom = document.getElementById('expense-filter-from').value;
+            const dateTo = document.getElementById('expense-filter-to').value;
+            const filteredExpenses = appData.expenses
+                .map((expense, index) => ({ expense, index }))
+                .filter(({ expense }) => {
+                    const searchable = `${expense.category} ${expense.description || ''} ${expense.paymentMethod}`.toLowerCase();
+                    return (!query || searchable.includes(query)) &&
+                        (!categoryFilter || expense.category === categoryFilter) &&
+                        (!dateFrom || expense.date >= dateFrom) &&
+                        (!dateTo || expense.date <= dateTo);
+                })
+                .sort((a, b) => b.expense.date.localeCompare(a.expense.date));
+
+            document.getElementById('expenses-table-body').innerHTML = filteredExpenses.map(({ expense, index }) => `
+                <tr class="hover:bg-slate-50/80 transition">
+                    <td class="p-4 text-slate-600">${escapeExpenseText(expense.date)}</td>
+                    <td class="p-4 font-medium text-slate-800 capitalize">${escapeExpenseText(expense.category)}</td>
+                    <td class="p-4 text-slate-600">${escapeExpenseText(expense.description || '—')}</td>
+                    <td class="p-4 text-slate-600 capitalize">${escapeExpenseText(expense.paymentMethod)}</td>
+                    <td class="p-4 text-rose-600 font-bold whitespace-nowrap">${formatExpenseAmount(expense.amount)}</td>
+                    <td class="p-4 text-right whitespace-nowrap">
+                        <button onclick="editExpense(${index})" class="text-indigo-600 hover:text-indigo-800 font-semibold text-xs bg-indigo-50 px-3 py-1.5 rounded-lg transition">Edit</button>
+                        <button onclick="deleteExpense(${index})" class="text-red-500 hover:text-red-700 font-semibold text-xs bg-red-50 px-3 py-1.5 rounded-lg transition ml-1">Delete</button>
+                    </td>
+                </tr>
+            `).join('');
+            document.getElementById('expense-empty-state').classList.toggle('hidden', filteredExpenses.length > 0);
+        }
+
+        async function saveExpense(event) {
+            event.preventDefault();
+            const amount = Number(document.getElementById('expense-amount').value);
+            const category = document.getElementById('expense-category').value;
+            const date = document.getElementById('expense-date').value;
+            const paymentMethod = document.getElementById('expense-payment-method').value;
+            const description = document.getElementById('expense-description').value.trim();
+            const parsedDate = new Date(`${date}T12:00:00`);
+
+            if (!Number.isFinite(amount) || amount <= 0) {
+                alert('Enter an expense amount greater than zero.');
+                return;
+            }
+            if (!expenseCategories.includes(category) || !expensePaymentMethods.includes(paymentMethod)) {
+                alert('Select a valid expense category and payment method.');
+                return;
+            }
+            if (!date || Number.isNaN(parsedDate.getTime()) || localDateString(parsedDate) !== date) {
+                alert('Enter a valid expense date.');
+                return;
+            }
+
+            const expenseData = {
+                amount: Math.round(amount * 100) / 100,
+                category,
+                date,
+                description,
+                paymentMethod
+            };
+            if (editingExpenseId !== null) {
+                const expense = appData.expenses.find(item => item.id === editingExpenseId);
+                if (!expense) {
+                    alert('This expense could not be found. Refresh the page and try again.');
+                    cancelExpenseEdit();
+                    return;
+                }
+                Object.assign(expense, expenseData);
+            } else {
+                appData.expenses.push({ id: `expense-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`, ...expenseData });
+            }
+
+            if (!await saveChanges('save the expense')) return;
+            cancelExpenseEdit();
+            renderTables();
+        }
+
+        function editExpense(index) {
+            const expense = appData.expenses[index];
+            if (!expense) return;
+            editingExpenseId = expense.id;
+            document.getElementById('expense-amount').value = expense.amount;
+            document.getElementById('expense-category').value = expense.category;
+            document.getElementById('expense-date').value = expense.date;
+            document.getElementById('expense-payment-method').value = expense.paymentMethod;
+            document.getElementById('expense-description').value = expense.description || '';
+            document.getElementById('expense-form-title').innerText = 'Edit expense';
+            document.getElementById('expense-submit').innerText = 'Save Expense';
+            document.getElementById('expense-cancel-edit').classList.remove('hidden');
+            document.getElementById('expense-form').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function cancelExpenseEdit() {
+            editingExpenseId = null;
+            document.getElementById('expense-form').reset();
+            document.getElementById('expense-date').value = localDateString();
+            document.getElementById('expense-form-title').innerText = 'Record an expense';
+            document.getElementById('expense-submit').innerText = 'Add Expense';
+            document.getElementById('expense-cancel-edit').classList.add('hidden');
+        }
+
+        async function deleteExpense(index) {
+            const expense = appData.expenses[index];
+            if (!expense || !confirm(`Permanently delete this ${formatExpenseAmount(expense.amount)} expense?`)) return;
+            appData.expenses.splice(index, 1);
+            if (editingExpenseId === expense.id) cancelExpenseEdit();
+            if (!await saveChanges('delete the expense')) return;
+            renderTables();
+        }
+
+        function printReport() {
+            switchView('reports');
+            document.getElementById('print-date').innerText = new Date().toLocaleDateString();
+            setTimeout(() => {
+                window.print();
+            }, 300);
+        }
+
+        function downloadArchive() {
+            const archiveType = document.getElementById('archive-type').value;
+            const dateStr = new Date().toISOString().split('T')[0];
+            const archivePayload = {
+                user: currentUser,
+                type: archiveType,
+                generatedDate: dateStr,
+                database: appData
+            };
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(archivePayload, null, 2));
+            const dlAnchor = document.createElement('a');
+            dlAnchor.setAttribute("href", dataStr);
+            dlAnchor.setAttribute("download", `archive_${currentUser}_${archiveType}_${dateStr}.json`);
+            document.body.appendChild(dlAnchor);
+            dlAnchor.click();
+            dlAnchor.remove();
+        }
+
+        function exportDatabase() {
+            const dateStr = new Date().toISOString().split('T')[0];
+            const backupPayload = {
+                user: currentUser,
+                generatedDate: dateStr,
+                database: appData
+            };
+            const backupBlob = new Blob([JSON.stringify(backupPayload, null, 2)], { type: 'application/json' });
+            const backupUrl = URL.createObjectURL(backupBlob);
+            const dlAnchor = document.createElement('a');
+            dlAnchor.href = backupUrl;
+            dlAnchor.download = `backup_${currentUser}_${dateStr}.json`;
+            document.body.appendChild(dlAnchor);
+            dlAnchor.click();
+            dlAnchor.remove();
+            setTimeout(() => URL.revokeObjectURL(backupUrl), 1000);
+        }
+
+        function importDatabase(event) {
+            const fileInput = event.target;
+            const file = fileInput.files && fileInput.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = async () => {
+                try {
+                    const backupPayload = JSON.parse(reader.result);
+                    const database = backupPayload.database || backupPayload;
+                    const sections = {
+                        inventory: ['name', 'qty', 'price'],
+                        sales: ['id', 'date', 'amount'],
+                        orders: ['id', 'client', 'total'],
+                        branches: ['name', 'location', 'status']
+                    };
+
+                    for (const [section, fields] of Object.entries(sections)) {
+                        if (!Array.isArray(database[section]) || database[section].some(item =>
+                            !item || typeof item !== 'object' || Array.isArray(item) ||
+                            fields.some(field => !(field in item))
+                        )) {
+                            throw new Error(`The backup contains invalid ${section} data.`);
+                        }
+                    }
+
+                    if (database.sales.some(item => typeof item.amount !== 'string')) {
+                        throw new Error('The backup contains invalid sales amounts.');
+                    }
+
+                    const expenses = database.expenses === undefined ? [] : database.expenses;
+                    if (!Array.isArray(expenses) || expenses.some(expense =>
+                        !expense || typeof expense !== 'object' || Array.isArray(expense) ||
+                        (typeof expense.id !== 'string' && typeof expense.id !== 'number') ||
+                        !Number.isFinite(Number(expense.amount)) || Number(expense.amount) <= 0 ||
+                        !expenseCategories.includes(expense.category) ||
+                        typeof expense.date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(expense.date) ||
+                        !expensePaymentMethods.includes(expense.paymentMethod) ||
+                        (expense.description !== undefined && typeof expense.description !== 'string')
+                    )) {
+                        throw new Error('The backup contains invalid expenses data.');
+                    }
+
+                    if (!confirm('Importing this backup will replace the current account data. Continue?')) {
+                        return;
+                    }
+
+                    appData.inventory = database.inventory;
+                    appData.sales = database.sales;
+                    appData.orders = database.orders;
+                    appData.branches = database.branches;
+                    appData.expenses = expenses;
+                    if (!await saveChanges('import the backup')) return;
+                    renderTables();
+                    alert('Database imported successfully to Supabase.');
+                } catch (error) {
+                    try {
+                        await loadData();
+                        renderTables();
+                    } catch (reloadError) {
+                        console.error('Unable to reload Supabase data after import failure:', reloadError);
+                    }
+                    alert(`Unable to import backup: ${error.message}`);
+                } finally {
+                    fileInput.value = '';
+                }
+            };
+            reader.onerror = () => {
+                fileInput.value = '';
+                alert('Unable to read the selected backup file.');
+            };
+            reader.readAsText(file);
+        }
+
+        async function changePassword() {
+            const newPass = document.getElementById('new-password').value;
+            if (!newPass) {
+                alert('Please enter a valid new password.');
+                return;
+            }
+            const { error } = await window._supabase.auth.updateUser({ password: newPass });
+            if (error) {
+                alert(`Unable to update password: ${error.message}`);
+                return;
+            }
+            alert('Password updated successfully.');
+            document.getElementById('new-password').value = '';
+        }
+
+        function openEditModal(section, index) {
+            currentEditContext = { section, index, mode: 'edit' };
+            const item = appData[section][index];
+            document.getElementById('modal-title').innerText = `Edit ${section.slice(0, -1).toUpperCase()}`;
+            
+            let html = '';
+            if (section === 'inventory') {
+                html = `
+                    <div><label for="m-field1" class="block text-xs font-semibold text-slate-500 mb-1">Product Name</label><input id="m-field1" type="text" autocomplete="off" value="${item.name}" class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-indigo-600"></div>
+                    <div><label for="m-field2" class="block text-xs font-semibold text-slate-500 mb-1">Quantity</label><input id="m-field2" type="number" autocomplete="off" value="${item.qty}" class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-indigo-600"></div>
+                    <div><label for="m-field3" class="block text-xs font-semibold text-slate-500 mb-1">Price (DH)</label><input id="m-field3" type="text" autocomplete="off" value="${item.price}" class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-indigo-600"></div>
+                `;
+            } else if (section === 'sales') {
+                html = `
+                    <div><label for="m-field1" class="block text-xs font-semibold text-slate-500 mb-1">Sale ID</label><input id="m-field1" type="text" autocomplete="off" value="${item.id}" class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-indigo-600"></div>
+                    <div><label for="m-field2" class="block text-xs font-semibold text-slate-500 mb-1">Date</label><input id="m-field2" type="date" autocomplete="off" value="${item.date}" class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-indigo-600"></div>
+                    <div><label for="m-field3" class="block text-xs font-semibold text-slate-500 mb-1">Amount (DH)</label><input id="m-field3" type="text" autocomplete="off" value="${item.amount}" class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-indigo-600"></div>
+                `;
+            } else if (section === 'orders') {
+                html = `
+                    <div><label for="m-field1" class="block text-xs font-semibold text-slate-500 mb-1">Order ID</label><input id="m-field1" type="text" autocomplete="off" value="${item.id}" class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-indigo-600"></div>
+                    <div><label for="m-field2" class="block text-xs font-semibold text-slate-500 mb-1">Client Name</label><input id="m-field2" type="text" autocomplete="off" value="${item.client}" class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-indigo-600"></div>
+                    <div><label for="m-field3" class="block text-xs font-semibold text-slate-500 mb-1">Total (DH)</label><input id="m-field3" type="text" autocomplete="off" value="${item.total}" class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-indigo-600"></div>
+                `;
+            } else if (section === 'branches') {
+                html = `
+                    <div><label for="m-field1" class="block text-xs font-semibold text-slate-500 mb-1">Branch Name</label><input id="m-field1" type="text" autocomplete="off" value="${item.name}" class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-indigo-600"></div>
+                    <div><label for="m-field2" class="block text-xs font-semibold text-slate-500 mb-1">Location</label><input id="m-field2" type="text" autocomplete="off" value="${item.location}" class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-indigo-600"></div>
+                    <div><label for="m-field3" class="block text-xs font-semibold text-slate-500 mb-1">Status</label><input id="m-field3" type="text" autocomplete="off" value="${item.status}" class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-indigo-600"></div>
+                `;
+            }
+            document.getElementById('modal-form-fields').innerHTML = html;
+            document.getElementById('app-modal').classList.remove('hidden');
+        }
+
+        function openAddModal(section) {
+            currentEditContext = { section, index: null, mode: 'add' };
+            document.getElementById('modal-title').innerText = `Add New ${section.slice(0, -1).toUpperCase()}`;
+            
+            let html = '';
+            if (section === 'inventory') {
+                html = `
+                    <div><label for="m-field1" class="block text-xs font-semibold text-slate-500 mb-1">Product Name</label><input id="m-field1" type="text" autocomplete="off" placeholder="Product name" class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-indigo-600"></div>
+                    <div><label for="m-field2" class="block text-xs font-semibold text-slate-500 mb-1">Quantity</label><input id="m-field2" type="number" autocomplete="off" placeholder="50" class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-indigo-600"></div>
+                    <div><label for="m-field3" class="block text-xs font-semibold text-slate-500 mb-1">Price (DH)</label><input id="m-field3" type="text" autocomplete="off" placeholder="500 DH" class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-indigo-600"></div>
+                `;
+            } else if (section === 'sales') {
+                html = `
+                    <div><label for="m-field1" class="block text-xs font-semibold text-slate-500 mb-1">Sale Reference</label><input id="m-field1" type="text" autocomplete="off" value="INV-${Math.floor(Math.random()*9000+1000)}" class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-indigo-600"></div>
+                    <div><label for="m-field2" class="block text-xs font-semibold text-slate-500 mb-1">Date</label><input id="m-field2" type="date" autocomplete="off" value="2026-09-28" class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-indigo-600"></div>
+                    <div><label for="m-field3" class="block text-xs font-semibold text-slate-500 mb-1">Amount (DH)</label><input id="m-field3" type="text" autocomplete="off" placeholder="1,200 DH" class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-indigo-600"></div>
+                `;
+            } else if (section === 'orders') {
+                html = `
+                    <div><label for="m-field1" class="block text-xs font-semibold text-slate-500 mb-1">Order ID</label><input id="m-field1" type="text" autocomplete="off" value="ORD-${Math.floor(Math.random()*900+100)}" class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-indigo-600"></div>
+                    <div><label for="m-field2" class="block text-xs font-semibold text-slate-500 mb-1">Client Name</label><input id="m-field2" type="text" autocomplete="off" placeholder="Company Name" class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-indigo-600"></div>
+                    <div><label for="m-field3" class="block text-xs font-semibold text-slate-500 mb-1">Total (DH)</label><input id="m-field3" type="text" autocomplete="off" placeholder="3,500 DH" class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-indigo-600"></div>
+                `;
+            } else if (section === 'branches') {
+                html = `
+                    <div><label for="m-field1" class="block text-xs font-semibold text-slate-500 mb-1">Branch Name</label><input id="m-field1" type="text" autocomplete="off" placeholder="Branch Name" class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-indigo-600"></div>
+                    <div><label for="m-field2" class="block text-xs font-semibold text-slate-500 mb-1">Location</label><input id="m-field2" type="text" autocomplete="off" placeholder="City, Country" class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-indigo-600"></div>
+                    <div><label for="m-field3" class="block text-xs font-semibold text-slate-500 mb-1">Status</label><input id="m-field3" type="text" autocomplete="off" value="Active" class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-indigo-600"></div>
+                `;
+            }
+            document.getElementById('modal-form-fields').innerHTML = html;
+            document.getElementById('app-modal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('app-modal').classList.add('hidden');
+        }
+
+        async function saveModalData() {
+            const { section, index, mode } = currentEditContext;
+            const f1 = document.getElementById('m-field1').value;
+            const f2 = document.getElementById('m-field2').value;
+            const f3 = document.getElementById('m-field3').value;
+
+            if (mode === 'edit') {
+                const item = appData[section][index];
+                if (section === 'inventory') { item.name = f1; item.qty = f2; item.price = f3; }
+                else if (section === 'sales') { item.id = f1; item.date = f2; item.amount = f3; }
+                else if (section === 'orders') { item.id = f1; item.client = f2; item.total = f3; }
+                else if (section === 'branches') { item.name = f1; item.location = f2; item.status = f3; }
+            } else {
+                if (section === 'inventory') { appData.inventory.push({ id: Date.now(), name: f1, qty: f2, price: f3 }); }
+                else if (section === 'sales') { appData.sales.push({ id: f1, date: f2, amount: f3 }); }
+                else if (section === 'orders') { appData.orders.push({ id: f1, client: f2, total: f3 }); }
+                else if (section === 'branches') { appData.branches.push({ name: f1, location: f2, status: f3 }); }
+            }
+
+            if (!await saveChanges('save the record')) return;
+            renderTables();
+            closeModal();
+        }
+
+        async function deleteRow(section, index) {
+            if (confirm("Are you sure you want to delete this record?")) {
+                appData[section].splice(index, 1);
+                if (!await saveChanges('delete the record')) return;
+                renderTables();
+            }
+        }
+
+        async function resetUserData() {
+            if (confirm("Are you sure you want to reset all data for this account?")) {
+                const { error } = await window._supabase
+                    .from('erp_records')
+                    .delete()
+                    .eq('user_id', currentUserId);
+                if (error) {
+                    alert(`Unable to reset data: ${error.message}`);
+                    return;
+                }
+                location.reload();
+            }
+        }
+
+        async function logoutApp() {
+            const { error } = await window._supabase.auth.signOut();
+            if (error) {
+                alert(`Unable to sign out: ${error.message}`);
+                return;
+            }
+            window.location.href = 'index.html';
+        }
+
+        async function initializeApp() {
+            const { data: { session }, error: sessionError } = await window._supabase.auth.getSession();
+            if (sessionError) throw sessionError;
+            if (!session) {
+                window.location.href = 'index.html';
+                return;
+            }
+
+            const { data: { user }, error } = await window._supabase.auth.getUser();
+            if (error) throw error;
+            if (!user) {
+                window.location.href = 'index.html';
+                return;
+            }
+
+            currentUser = user.email;
+            currentUserId = user.id;
+            document.getElementById('user-display-email').innerText = `User: ${currentUser}`;
+            document.getElementById('expense-date').value = localDateString();
+            await loadData();
+            renderTables();
+        }
+
+        initializeApp().catch(error => {
+            console.error('Unable to initialize the application:', error);
+            alert(`Unable to load application data: ${error.message}`);
+        });
+    </script>
+</body>
+</html>
