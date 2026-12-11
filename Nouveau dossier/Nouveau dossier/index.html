@@ -249,10 +249,22 @@
 
     <script src="/config.js" onerror="window.__ERP_CONFIG__ = window.__ERP_CONFIG__ || {}"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script>
+    <script type="module">
         const runtimeConfig = window.__ERP_CONFIG__ || {};
-        const SUPABASE_URL = runtimeConfig.supabaseUrl || 'https://vddlexiiyaktgbkcpjbu.supabase.co';
-        const SUPABASE_ANON_KEY = runtimeConfig.supabaseAnonKey || 'sb_publishable_ERHHRievlxVNKf2A7-aswA_O9tZebRS';
+        const SUPABASE_URL =
+            (typeof import.meta !== 'undefined' && import.meta.env && import.meta.env.VITE_SUPABASE_URL) ||
+            (typeof process !== 'undefined' && process.env && process.env.SUPABASE_URL) ||
+            runtimeConfig.VITE_SUPABASE_URL ||
+            runtimeConfig.SUPABASE_URL ||
+            runtimeConfig.supabaseUrl ||
+            'https://vddlexiiyaktgbkcpjbu.supabase.co';
+        const SUPABASE_ANON_KEY =
+            (typeof import.meta !== 'undefined' && import.meta.env && import.meta.env.VITE_SUPABASE_ANON_KEY) ||
+            (typeof process !== 'undefined' && process.env && process.env.SUPABASE_ANON_KEY) ||
+            runtimeConfig.VITE_SUPABASE_ANON_KEY ||
+            runtimeConfig.SUPABASE_ANON_KEY ||
+            runtimeConfig.supabaseAnonKey ||
+            'sb_publishable_ERHHRievlxVNKf2A7-aswA_O9tZebRS';
         window._supabase = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
             auth: {
                 persistSession: true,
@@ -522,6 +534,17 @@
                 renderStatusBanner('admin-status', formatSupabaseError(err, 'Unable to create account'), 'error');
             }
         }
+
+        Object.assign(window, {
+            openAdminModal,
+            closeAdminModal,
+            createClientAccount,
+            handleLogin,
+            openForgotPasswordModal,
+            closeForgotPasswordModal,
+            handlePasswordResetRequest,
+            handlePasswordUpdate
+        });
     </script>
 </body>
 </html>

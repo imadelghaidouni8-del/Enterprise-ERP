@@ -724,10 +724,22 @@
     <script src="/config.js" onerror="window.__ERP_CONFIG__ = window.__ERP_CONFIG__ || {}"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <!-- Application Engine Logic -->
-    <script>
+    <script type="module">
         const runtimeConfig = window.__ERP_CONFIG__ || {};
-        const SUPABASE_URL = runtimeConfig.supabaseUrl || 'https://vddlexiiyaktgbkcpjbu.supabase.co';
-        const SUPABASE_ANON_KEY = runtimeConfig.supabaseAnonKey || 'sb_publishable_ERHHRievlxVNKf2A7-aswA_O9tZebRS';
+        const SUPABASE_URL =
+            (typeof import.meta !== 'undefined' && import.meta.env && import.meta.env.VITE_SUPABASE_URL) ||
+            (typeof process !== 'undefined' && process.env && process.env.SUPABASE_URL) ||
+            runtimeConfig.VITE_SUPABASE_URL ||
+            runtimeConfig.SUPABASE_URL ||
+            runtimeConfig.supabaseUrl ||
+            'https://vddlexiiyaktgbkcpjbu.supabase.co';
+        const SUPABASE_ANON_KEY =
+            (typeof import.meta !== 'undefined' && import.meta.env && import.meta.env.VITE_SUPABASE_ANON_KEY) ||
+            (typeof process !== 'undefined' && process.env && process.env.SUPABASE_ANON_KEY) ||
+            runtimeConfig.VITE_SUPABASE_ANON_KEY ||
+            runtimeConfig.SUPABASE_ANON_KEY ||
+            runtimeConfig.supabaseAnonKey ||
+            'sb_publishable_ERHHRievlxVNKf2A7-aswA_O9tZebRS';
         window._supabase = window.supabase ? window.supabase.createClient(
             SUPABASE_URL,
             SUPABASE_ANON_KEY,
@@ -866,24 +878,60 @@
             }
         }
 
-        async function loadData() {
+        async function ensureAuthenticatedUser() {
+            if (!window._supabase) {
+                throw new Error('Supabase client is not initialized. Check your network connection and refresh.');
+            }
+            if (!currentUserId) {
+                const { data: { session }, error: sessionError } = await window._supabase.auth.getSession();
+                if (sessionError) throw sessionError;
+                if (session?.user) {
+                    currentUserId = session.user.id;
+                    currentUser = session.user.email || currentUser;
+                }
+            }
             ensureSupabaseReady();
+            return currentUserId;
+        }
+
+        async function fetchErpRecordsPage(from, pageSize, orderMode) {
+            let query = window._supabase
+                .from('erp_records')
+                .select('*')
+                .eq('user_id', currentUserId);
+
+            if (orderMode === 'created_and_id') {
+                query = query.order('created_at', { ascending: true }).order('id', { ascending: true });
+            } else if (orderMode === 'id_only') {
+                query = query.order('id', { ascending: true });
+            }
+
+            return query.range(from, from + pageSize - 1);
+        }
+
+        async function loadData() {
+            await ensureAuthenticatedUser();
             setLoadingBanner(true);
 
             try {
                 const pageSize = 500;
                 const rows = [];
+                let orderMode = 'created_and_id';
+
                 for (let from = 0; ; from += pageSize) {
-                    const { data, error } = await window._supabase
-                        .from('erp_records')
-                        .select('*')
-                        .eq('user_id', currentUserId)
-                        .order('created_at', { ascending: true })
-                        .order('id', { ascending: true })
-                        .range(from, from + pageSize - 1);
+                    let { data, error } = await fetchErpRecordsPage(from, pageSize, orderMode);
+                    if (error && orderMode === 'created_and_id' && (error.code === '42703' || /created_at/i.test(error.message || ''))) {
+                        orderMode = 'id_only';
+                        ({ data, error } = await fetchErpRecordsPage(from, pageSize, orderMode));
+                    }
+                    if (error && orderMode === 'id_only' && (error.code === '42703' || /column .*id/i.test(error.message || ''))) {
+                        orderMode = 'none';
+                        ({ data, error } = await fetchErpRecordsPage(from, pageSize, orderMode));
+                    }
                     if (error) throw error;
-                    rows.push(...data);
-                    if (data.length < pageSize) break;
+                    const batch = Array.isArray(data) ? data : [];
+                    rows.push(...batch);
+                    if (batch.length < pageSize) break;
                 }
 
                 for (const module of dataModules) {
@@ -892,12 +940,23 @@
                 }
 
                 for (const row of rows) {
-                    if (!dataModules.includes(row.module) || !row.record || typeof row.record !== 'object' || Array.isArray(row.record)) {
+                    const normalizedModule = String(row.module || '').trim().toLowerCase();
+                    let parsedRecord = row.record;
+                    if (typeof parsedRecord === 'string') {
+                        try {
+                            parsedRecord = JSON.parse(parsedRecord);
+                        } catch {
+                            parsedRecord = null;
+                        }
+                    }
+                    if (!dataModules.includes(normalizedModule) || !parsedRecord || typeof parsedRecord !== 'object' || Array.isArray(parsedRecord)) {
                         continue;
                     }
-                    attachDatabaseId(row.record, row.id);
-                    appData[row.module].push(row.record);
-                    loadedRecordIds[row.module].add(row.id);
+                    attachDatabaseId(parsedRecord, row.id);
+                    appData[normalizedModule].push(parsedRecord);
+                    if (row.id !== undefined && row.id !== null) {
+                        loadedRecordIds[normalizedModule].add(row.id);
+                    }
                 }
             } finally {
                 setLoadingBanner(false);
@@ -905,12 +964,16 @@
         }
 
         async function createRecord(module, item) {
-            ensureSupabaseReady();
+            await ensureAuthenticatedUser();
             const cleanRecord = JSON.parse(JSON.stringify(item));
             const { data, error } = await window._supabase
                 .from('erp_records')
-                .insert({ user_id: currentUserId, module, record: cleanRecord })
-                .select('id')
+                .insert({
+                    user_id: currentUserId,
+                    module,
+                    record: cleanRecord
+                })
+                .select('*')
                 .single();
             if (error) throw error;
             if (!data?.id) throw new Error(`Supabase did not return an ID for the new ${module} record.`);
@@ -921,7 +984,7 @@
         }
 
         async function updateRecord(module, index, updatedFields) {
-            ensureSupabaseReady();
+            await ensureAuthenticatedUser();
             const existing = appData[module][index];
             if (!existing) {
                 throw new Error(`The selected ${module} record was not found.`);
@@ -957,7 +1020,7 @@
         }
 
         async function deleteRecord(module, index) {
-            ensureSupabaseReady();
+            await ensureAuthenticatedUser();
             const existing = appData[module][index];
             if (!existing) {
                 throw new Error(`The selected ${module} record was not found.`);
@@ -975,7 +1038,7 @@
         }
 
         async function saveData() {
-            ensureSupabaseReady();
+            await ensureAuthenticatedUser();
 
             for (const module of dataModules) {
                 const rows = appData[module].map(item => ({
@@ -1666,43 +1729,131 @@
             }
         }
 
-        async function initializeApp() {
-            if (!window._supabase) {
-                throw new Error('Authentication client failed to initialize. Check your connection and refresh.');
-            }
+        let initializedUserId = null;
+        let initializePromise = null;
+        let authListenerRegistered = false;
 
-            window._supabase.auth.onAuthStateChange((event) => {
-                if (event === 'SIGNED_OUT') {
-                    window.location.href = 'index.html';
-                }
-            });
-
-            const { data: { session }, error: sessionError } = await window._supabase.auth.getSession();
-            if (sessionError) throw sessionError;
-            if (!session) {
+        async function hydrateSessionAndRecords(sessionUser) {
+            if (!sessionUser) {
                 window.location.href = 'index.html';
                 return;
             }
-
-            const { data: { user }, error } = await window._supabase.auth.getUser();
-            if (error) throw error;
-            if (!user) {
-                window.location.href = 'index.html';
+            if (initializedUserId === sessionUser.id) {
                 return;
             }
 
-            currentUser = user.email;
-            currentUserId = user.id;
-            document.getElementById('user-display-email').innerText = `User: ${currentUser}`;
-            document.getElementById('expense-date').value = localDateString();
+            currentUser = sessionUser.email || '';
+            currentUserId = sessionUser.id;
+            const emailEl = document.getElementById('user-display-email');
+            if (emailEl) {
+                emailEl.innerText = `User: ${currentUser}`;
+            }
+            const expenseDateEl = document.getElementById('expense-date');
+            if (expenseDateEl && !expenseDateEl.value) {
+                expenseDateEl.value = localDateString();
+            }
+
             await loadData();
+            initializedUserId = sessionUser.id;
             renderTables();
         }
 
-        initializeApp().catch(error => {
-            console.error('Unable to initialize the application:', error);
-            showAppNotification(formatDatabaseError(error, 'load application data from Supabase'), 'error');
+        async function initializeApp() {
+            if (initializePromise) {
+                return initializePromise;
+            }
+
+            initializePromise = (async () => {
+                if (!window._supabase) {
+                    throw new Error('Authentication client failed to initialize. Check your connection and refresh.');
+                }
+
+                if (!authListenerRegistered) {
+                    authListenerRegistered = true;
+                    window._supabase.auth.onAuthStateChange((event, session) => {
+                        if (event === 'SIGNED_OUT') {
+                            initializedUserId = null;
+                            window.location.href = 'index.html';
+                            return;
+                        }
+                        if ((event === 'INITIAL_SESSION' || event === 'SIGNED_IN') && session?.user && initializedUserId !== session.user.id) {
+                            hydrateSessionAndRecords(session.user).catch(error => {
+                                console.error('Unable to synchronize Supabase data on auth change:', error);
+                                showAppNotification(formatDatabaseError(error, 'load application data from Supabase'), 'error');
+                            });
+                        }
+                    });
+                }
+
+                const { data: { session }, error: sessionError } = await window._supabase.auth.getSession();
+                if (sessionError) throw sessionError;
+                if (!session) {
+                    window.location.href = 'index.html';
+                    return;
+                }
+
+                let activeUser = session.user;
+                const { data: { user }, error: userError } = await window._supabase.auth.getUser();
+                if (userError) {
+                    if (/jwt|token|session|expired|invalid|unauthorized/i.test(userError.message || '')) {
+                        throw userError;
+                    }
+                    if (!activeUser) throw userError;
+                } else if (user) {
+                    activeUser = user;
+                }
+
+                if (!activeUser) {
+                    window.location.href = 'index.html';
+                    return;
+                }
+
+                await hydrateSessionAndRecords(activeUser);
+            })();
+
+            try {
+                await initializePromise;
+            } finally {
+                initializePromise = null;
+            }
+        }
+
+        Object.assign(window, {
+            switchView,
+            logoutApp,
+            showAppNotification,
+            hideAppNotification,
+            openAddModal,
+            openEditModal,
+            deleteRow,
+            saveExpense,
+            cancelExpenseEdit,
+            renderExpenses,
+            printReport,
+            downloadArchive,
+            changePassword,
+            resetUserData,
+            exportDatabase,
+            importDatabase,
+            closeModal,
+            saveModalData,
+            resolveConfirmModal,
+            editExpense,
+            deleteExpense
         });
+
+        const startApp = () => {
+            initializeApp().catch(error => {
+                console.error('Unable to initialize the application:', error);
+                showAppNotification(formatDatabaseError(error, 'load application data from Supabase'), 'error');
+            });
+        };
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', startApp);
+        } else {
+            startApp();
+        }
     </script>
 </body>
 </html>

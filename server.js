@@ -11,9 +11,15 @@ const staticDir = path.join(__dirname, 'Nouveau dossier');
 
 app.get('/config.js', (_req, res) => {
   res.type('application/javascript');
+  const viteUrl = process.env.VITE_SUPABASE_URL || process.env.SUPABASE_URL || '';
+  const viteKey = process.env.VITE_SUPABASE_ANON_KEY || process.env.SUPABASE_ANON_KEY || '';
   const config = {
-    supabaseUrl: process.env.SUPABASE_URL || '',
-    supabaseAnonKey: process.env.SUPABASE_ANON_KEY || ''
+    VITE_SUPABASE_URL: viteUrl,
+    VITE_SUPABASE_ANON_KEY: viteKey,
+    SUPABASE_URL: process.env.SUPABASE_URL || viteUrl,
+    SUPABASE_ANON_KEY: process.env.SUPABASE_ANON_KEY || viteKey,
+    supabaseUrl: viteUrl,
+    supabaseAnonKey: viteKey
   };
   res.send(`window.__ERP_CONFIG__ = ${JSON.stringify(config)};`);
 });
