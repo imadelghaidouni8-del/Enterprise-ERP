@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Enterprise Business Management System</title>
+    <link rel="icon" type="image/jpeg" href="/assets/aistudio/WhatsApp_Image_2026-12-11_at_23.00.11_38322de4.jpeg">
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Lucide Icons -->
@@ -138,6 +139,105 @@
                 padding: 1rem;
             }
         }
+        .ios-liquid-btn {
+            position: relative;
+            overflow: hidden;
+            isolation: isolate;
+            border-radius: 9999px !important;
+            backdrop-filter: blur(18px) saturate(185%);
+            -webkit-backdrop-filter: blur(18px) saturate(185%);
+            transition: transform 0.28s cubic-bezier(0.22, 1.4, 0.36, 1), box-shadow 0.24s ease, filter 0.24s ease, background 0.24s ease, border-color 0.24s ease;
+            transform: translateZ(0);
+            will-change: transform;
+        }
+        .ios-liquid-btn::before {
+            content: "";
+            position: absolute;
+            inset: 1px 2px auto 2px;
+            height: 52%;
+            border-radius: 9999px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.44) 0%, rgba(255, 255, 255, 0.08) 65%, rgba(255, 255, 255, 0) 100%);
+            pointer-events: none;
+            z-index: -1;
+        }
+        .ios-liquid-btn::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            background: radial-gradient(110px circle at var(--lx, 50%) var(--ly, 25%), rgba(255, 255, 255, 0.38), transparent 68%);
+            opacity: 0;
+            pointer-events: none;
+            z-index: -1;
+            transition: opacity 0.22s ease;
+        }
+        .ios-liquid-btn:hover:not(:disabled) {
+            transform: translateY(-1px) scale(1.015);
+            filter: brightness(1.05);
+        }
+        .ios-liquid-btn:hover:not(:disabled)::after {
+            opacity: 1;
+        }
+        .ios-liquid-btn:active:not(:disabled) {
+            transform: scale(0.96);
+            filter: brightness(0.96);
+        }
+        .ios-liquid-primary {
+            background: linear-gradient(180deg, rgba(114, 118, 255, 0.9) 0%, rgba(79, 70, 229, 0.96) 100%) !important;
+            border: 1px solid rgba(255, 255, 255, 0.38) !important;
+            color: #ffffff !important;
+            box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.5), inset 0 -1px 0 rgba(15, 23, 42, 0.22), 0 10px 22px -8px rgba(79, 70, 229, 0.52), 0 2px 6px rgba(15, 23, 42, 0.12) !important;
+        }
+        .ios-liquid-dark {
+            background: linear-gradient(180deg, rgba(51, 65, 85, 0.86) 0%, rgba(15, 23, 42, 0.95) 100%) !important;
+            border: 1px solid rgba(255, 255, 255, 0.24) !important;
+            color: #ffffff !important;
+            box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.34), inset 0 -1px 0 rgba(0, 0, 0, 0.35), 0 10px 20px -8px rgba(15, 23, 42, 0.48) !important;
+        }
+        .ios-liquid-glass {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(241, 245, 249, 0.72) 100%) !important;
+            border: 1px solid rgba(148, 163, 184, 0.36) !important;
+            color: #334155 !important;
+            box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.92), inset 0 -1px 0 rgba(148, 163, 184, 0.16), 0 4px 12px -4px rgba(15, 23, 42, 0.1) !important;
+        }
+        .ios-liquid-chip-primary {
+            background: linear-gradient(180deg, rgba(238, 242, 255, 0.95) 0%, rgba(224, 231, 255, 0.8) 100%) !important;
+            border: 1px solid rgba(165, 180, 252, 0.55) !important;
+            color: #4338ca !important;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 3px 10px -4px rgba(79, 70, 229, 0.22) !important;
+        }
+        .ios-liquid-chip-danger {
+            background: linear-gradient(180deg, rgba(254, 242, 242, 0.95) 0%, rgba(254, 226, 226, 0.8) 100%) !important;
+            border: 1px solid rgba(252, 165, 165, 0.55) !important;
+            color: #dc2626 !important;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 3px 10px -4px rgba(239, 68, 68, 0.2) !important;
+        }
+        .ios-liquid-danger-dark {
+            background: linear-gradient(180deg, rgba(239, 68, 68, 0.22) 0%, rgba(239, 68, 68, 0.1) 100%) !important;
+            border: 1px solid rgba(248, 113, 113, 0.3) !important;
+            color: #fca5a5 !important;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 6px 14px -6px rgba(0, 0, 0, 0.35) !important;
+        }
+        .ios-liquid-nav {
+            background: transparent;
+            border: 1px solid transparent;
+        }
+        .ios-liquid-nav::before {
+            opacity: 0;
+        }
+        .ios-liquid-nav:hover {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.04) 100%);
+            border-color: rgba(255, 255, 255, 0.14);
+        }
+        .ios-liquid-nav.ios-liquid-nav-active {
+            background: linear-gradient(180deg, rgba(114, 118, 255, 0.9) 0%, rgba(79, 70, 229, 0.96) 100%) !important;
+            border: 1px solid rgba(255, 255, 255, 0.36) !important;
+            color: #ffffff !important;
+            box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.5), inset 0 -1px 0 rgba(15, 23, 42, 0.24), 0 10px 22px -8px rgba(79, 70, 229, 0.55) !important;
+        }
+        .ios-liquid-nav.ios-liquid-nav-active::before {
+            opacity: 1;
+        }
     </style>
 </head>
 <body class="bg-slate-100 text-slate-900 flex h-screen overflow-hidden font-sans">
@@ -145,35 +245,49 @@
     <!-- Sidebar Navigation -->
     <aside class="w-64 bg-slate-900 text-slate-300 flex flex-col justify-between shadow-xl no-print">
         <div class="p-6 overflow-y-auto">
-            <h1 class="text-xl font-bold text-white mb-8 flex items-center gap-3">
-                <i data-lucide="box" class="text-indigo-400"></i> Enterprise ERP
+            <h1 class="text-lg font-extrabold tracking-[0.14em] text-white mb-8 flex items-center gap-3 uppercase">
+                <svg viewBox="0 0 120 156" class="w-7 h-9 shrink-0 overflow-visible drop-shadow-[0_4px_10px_rgba(99,102,241,0.35)]" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="sidebar-tower-steel" x1="15%" y1="5%" x2="88%" y2="95%">
+                            <stop offset="0%" stop-color="#ffffff" />
+                            <stop offset="50%" stop-color="#e2e8f0" />
+                            <stop offset="100%" stop-color="#94a3b8" />
+                        </linearGradient>
+                    </defs>
+                    <path d="M18 142 V48 L58 13 V52.5" fill="none" stroke="url(#sidebar-tower-steel)" stroke-width="7" stroke-linecap="square" stroke-linejoin="miter" />
+                    <path d="M46 142 V63 L86 28 V67.5" fill="none" stroke="url(#sidebar-tower-steel)" stroke-width="7" stroke-linecap="square" stroke-linejoin="miter" />
+                    <path d="M74 142 V78 L102 53.5 V142" fill="none" stroke="url(#sidebar-tower-steel)" stroke-width="7" stroke-linecap="square" stroke-linejoin="miter" />
+                    <path d="M18 142 H102" fill="none" stroke="url(#sidebar-tower-steel)" stroke-width="7" stroke-linecap="square" />
+                    <polygon points="90,145.5 105.5,145.5 105.5,130" fill="#ffffff" />
+                </svg>
+                <span>Enterprise-ERP</span>
             </h1>
             <nav class="space-y-2">
-                <button onclick="switchView('inventory')" id="nav-inventory" class="w-full flex items-center space-x-3 px-4 py-3 rounded-xl bg-indigo-600 text-white font-medium transition shadow-md">
+                <button onclick="switchView('inventory')" id="nav-inventory" class="ios-liquid-btn ios-liquid-nav ios-liquid-nav-active w-full flex items-center space-x-3 px-4 py-3 text-white font-medium">
                     <i data-lucide="package" class="w-5 h-5"></i>
                     <span>Inventory & Stock</span>
                 </button>
-                <button onclick="switchView('sales')" id="nav-sales" class="w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-slate-400 hover:bg-slate-800 hover:text-white font-medium transition">
+                <button onclick="switchView('sales')" id="nav-sales" class="ios-liquid-btn ios-liquid-nav w-full flex items-center space-x-3 px-4 py-3 text-slate-400 hover:text-white font-medium">
                     <i data-lucide="trending-up" class="w-5 h-5"></i>
                     <span>Sales Management</span>
                 </button>
-                <button onclick="switchView('orders')" id="nav-orders" class="w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-slate-400 hover:bg-slate-800 hover:text-white font-medium transition">
+                <button onclick="switchView('orders')" id="nav-orders" class="ios-liquid-btn ios-liquid-nav w-full flex items-center space-x-3 px-4 py-3 text-slate-400 hover:text-white font-medium">
                     <i data-lucide="shopping-cart" class="w-5 h-5"></i>
                     <span>Client Orders</span>
                 </button>
-                <button onclick="switchView('branches')" id="nav-branches" class="w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-slate-400 hover:bg-slate-800 hover:text-white font-medium transition">
+                <button onclick="switchView('branches')" id="nav-branches" class="ios-liquid-btn ios-liquid-nav w-full flex items-center space-x-3 px-4 py-3 text-slate-400 hover:text-white font-medium">
                     <i data-lucide="git-branch" class="w-5 h-5"></i>
                     <span>Company Branches</span>
                 </button>
-                <button onclick="switchView('expenses')" id="nav-expenses" class="w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-slate-400 hover:bg-slate-800 hover:text-white font-medium transition">
+                <button onclick="switchView('expenses')" id="nav-expenses" class="ios-liquid-btn ios-liquid-nav w-full flex items-center space-x-3 px-4 py-3 text-slate-400 hover:text-white font-medium">
                     <i data-lucide="receipt" class="w-5 h-5"></i>
                     <span>Expenses</span>
                 </button>
-                <button onclick="switchView('reports')" id="nav-reports" class="w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-slate-400 hover:bg-slate-800 hover:text-white font-medium transition">
+                <button onclick="switchView('reports')" id="nav-reports" class="ios-liquid-btn ios-liquid-nav w-full flex items-center space-x-3 px-4 py-3 text-slate-400 hover:text-white font-medium">
                     <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
                     <span>Reports & Analytics</span>
                 </button>
-                <button onclick="switchView('settings')" id="nav-settings" class="w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-slate-400 hover:bg-slate-800 hover:text-white font-medium transition">
+                <button onclick="switchView('settings')" id="nav-settings" class="ios-liquid-btn ios-liquid-nav w-full flex items-center space-x-3 px-4 py-3 text-slate-400 hover:text-white font-medium">
                     <i data-lucide="settings" class="w-5 h-5"></i>
                     <span>Settings</span>
                     
@@ -182,7 +296,7 @@
         </div>
         <div class="p-6 border-t border-slate-800 space-y-3">
             <div id="user-display-email" class="text-xs text-slate-400 truncate font-mono"></div>
-            <button onclick="logoutApp()" class="w-full flex items-center space-x-3 px-4 py-3 rounded-xl hover:bg-red-500/10 text-red-400 font-medium transition">
+            <button onclick="logoutApp()" class="ios-liquid-btn ios-liquid-danger-dark w-full flex items-center space-x-3 px-4 py-3 font-medium">
                 <i data-lucide="log-out" class="w-5 h-5"></i>
                 <span>Logout (Safe)</span>
             </button>
@@ -211,7 +325,7 @@
                         <h3 class="text-lg font-bold text-slate-800">Product Catalog & Stock Control</h3>
                         <p class="text-sm text-slate-500">Manage commercial items, quantities, and pricing in DH.</p>
                     </div>
-                    <button onclick="openAddModal('inventory')" class="bg-indigo-600 text-white px-5 py-2.5 rounded-xl text-sm font-semibold hover:bg-indigo-700 transition shadow-md flex items-center gap-2">
+                    <button onclick="openAddModal('inventory')" class="ios-liquid-btn ios-liquid-primary px-5 py-2.5 text-sm font-semibold flex items-center gap-2">
                         <i data-lucide="plus" class="w-4 h-4"></i> Add New Product
                     </button>
                 </div>
@@ -237,7 +351,7 @@
                         <h3 class="text-lg font-bold text-slate-800">Sales Records & Revenue</h3>
                         <p class="text-sm text-slate-500">Track all commercial transactions and total revenue.</p>
                     </div>
-                    <button onclick="openAddModal('sales')" class="bg-indigo-600 text-white px-5 py-2.5 rounded-xl text-sm font-semibold hover:bg-indigo-700 transition shadow-md flex items-center gap-2">
+                    <button onclick="openAddModal('sales')" class="ios-liquid-btn ios-liquid-primary px-5 py-2.5 text-sm font-semibold flex items-center gap-2">
                         <i data-lucide="plus" class="w-4 h-4"></i> Record New Sale
                     </button>
                 </div>
@@ -263,7 +377,7 @@
                         <h3 class="text-lg font-bold text-slate-800">Client Orders Fulfillment</h3>
                         <p class="text-sm text-slate-500">Manage pending and fulfilled client orders.</p>
                     </div>
-                    <button onclick="openAddModal('orders')" class="bg-indigo-600 text-white px-5 py-2.5 rounded-xl text-sm font-semibold hover:bg-indigo-700 transition shadow-md flex items-center gap-2">
+                    <button onclick="openAddModal('orders')" class="ios-liquid-btn ios-liquid-primary px-5 py-2.5 text-sm font-semibold flex items-center gap-2">
                         <i data-lucide="plus" class="w-4 h-4"></i> Create Order
                     </button>
                 </div>
@@ -289,7 +403,7 @@
                         <h3 class="text-lg font-bold text-slate-800">Corporate Branches</h3>
                         <p class="text-sm text-slate-500">Active commercial stores and operational locations.</p>
                     </div>
-                    <button onclick="openAddModal('branches')" class="bg-indigo-600 text-white px-5 py-2.5 rounded-xl text-sm font-semibold hover:bg-indigo-700 transition shadow-md flex items-center gap-2">
+                    <button onclick="openAddModal('branches')" class="ios-liquid-btn ios-liquid-primary px-5 py-2.5 text-sm font-semibold flex items-center gap-2">
                         <i data-lucide="plus" class="w-4 h-4"></i> Add Branch
                     </button>
                 </div>
@@ -391,8 +505,8 @@
                             <textarea id="expense-description" rows="2" maxlength="500" placeholder="Optional details about this expense" class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-indigo-600"></textarea>
                         </div>
                         <div class="md:col-span-2 xl:col-span-3 flex flex-wrap gap-3">
-                            <button id="expense-submit" type="submit" class="bg-indigo-600 text-white px-5 py-2.5 rounded-xl text-sm font-semibold hover:bg-indigo-700 transition shadow-md">Add Expense</button>
-                            <button id="expense-cancel-edit" type="button" onclick="cancelExpenseEdit()" class="hidden border border-slate-200 text-slate-600 px-5 py-2.5 rounded-xl text-sm font-semibold hover:bg-slate-50 transition">Cancel edit</button>
+                            <button id="expense-submit" type="submit" class="ios-liquid-btn ios-liquid-primary px-5 py-2.5 text-sm font-semibold">Add Expense</button>
+                            <button id="expense-cancel-edit" type="button" onclick="cancelExpenseEdit()" class="ios-liquid-btn ios-liquid-glass hidden px-5 py-2.5 text-sm font-semibold">Cancel edit</button>
                         </div>
                     </form>
                 </section>
@@ -462,7 +576,7 @@
                         <h3 class="text-lg font-bold text-slate-800">Company Reports & Financial Analytics</h3>
                         <p class="text-sm text-slate-500">Overview of overall company performance, revenues, and net profits.</p>
                     </div>
-                    <button onclick="printReport()" class="bg-slate-800 text-white px-5 py-2.5 rounded-xl text-sm font-semibold hover:bg-slate-900 transition shadow-md flex items-center gap-2">
+                    <button onclick="printReport()" class="ios-liquid-btn ios-liquid-dark px-5 py-2.5 text-sm font-semibold flex items-center gap-2">
                         <i data-lucide="printer" class="w-4 h-4"></i> Print Financial Report
                     </button>
                 </div>
@@ -499,7 +613,7 @@
                             </select>
                         </div>
                         <div class="pt-5">
-                            <button onclick="downloadArchive()" class="bg-indigo-600 text-white px-5 py-2.5 rounded-xl text-sm font-semibold hover:bg-indigo-700 transition shadow-md flex items-center gap-2">
+                            <button onclick="downloadArchive()" class="ios-liquid-btn ios-liquid-primary px-5 py-2.5 text-sm font-semibold flex items-center gap-2">
                                 <i data-lucide="archive" class="w-4 h-4"></i> Download Archive Backup
                             </button>
                         </div>
@@ -529,7 +643,7 @@
                             <label for="setting-currency" class="block text-xs font-semibold text-slate-500 mb-1">Currency Symbol</label>
                             <input id="setting-currency" type="text" autocomplete="off" value="DH (Moroccan Dirham)" class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-indigo-600">
                         </div>
-                        <button onclick="alert('Settings saved successfully!')" class="bg-indigo-600 text-white px-5 py-2.5 rounded-xl text-sm font-semibold hover:bg-indigo-700 transition shadow-md">Save Settings</button>
+                        <button onclick="alert('Settings saved successfully!')" class="ios-liquid-btn ios-liquid-primary px-5 py-2.5 text-sm font-semibold">Save Settings</button>
                     </div>
 
                     <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
@@ -538,9 +652,9 @@
                             <label for="new-password" class="block text-xs font-semibold text-slate-500 mb-1">New Password</label>
                             <input id="new-password" type="password" autocomplete="off" placeholder="Enter new secure password" class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-indigo-600">
                         </div>
-                        <button onclick="changePassword()" class="bg-slate-800 text-white px-5 py-2.5 rounded-xl text-sm font-semibold hover:bg-slate-900 transition shadow-md">Update Password</button>
+                        <button onclick="changePassword()" class="ios-liquid-btn ios-liquid-dark px-5 py-2.5 text-sm font-semibold">Update Password</button>
                         <div class="pt-4 border-t border-slate-100 flex justify-between items-center">
-                            <button onclick="resetUserData()" class="text-red-500 hover:underline text-xs font-semibold">Reset Current Data</button>
+                            <button onclick="resetUserData()" class="ios-liquid-btn ios-liquid-chip-danger px-3.5 py-1.5 text-xs font-semibold">Reset Current Data</button>
                         </div>
                     </div>
 
@@ -548,8 +662,8 @@
                         <h4 class="font-bold text-slate-800 text-sm">Database Backup & Restore</h4>
                         <p class="text-xs text-slate-500">Export your current database or restore it from a JSON backup.</p>
                         <div class="flex flex-wrap gap-3">
-                            <button onclick="exportDatabase()" class="bg-indigo-600 text-white px-5 py-2.5 rounded-xl text-sm font-semibold hover:bg-indigo-700 transition shadow-md">Export Backup</button>
-                            <button onclick="document.getElementById('backup-import-file').click()" class="bg-slate-800 text-white px-5 py-2.5 rounded-xl text-sm font-semibold hover:bg-slate-900 transition shadow-md">Import Backup</button>
+                            <button onclick="exportDatabase()" class="ios-liquid-btn ios-liquid-primary px-5 py-2.5 text-sm font-semibold">Export Backup</button>
+                            <button onclick="document.getElementById('backup-import-file').click()" class="ios-liquid-btn ios-liquid-dark px-5 py-2.5 text-sm font-semibold">Import Backup</button>
                             <input id="backup-import-file" type="file" autocomplete="off" accept=".json,application/json" class="hidden" onchange="importDatabase(event)">
                         </div>
                     </div>
@@ -568,18 +682,22 @@
             </div>
             <div class="space-y-4" id="modal-form-fields"></div>
             <div class="flex justify-end gap-3 pt-4 border-t border-slate-100">
-                <button onclick="closeModal()" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">Cancel</button>
-                <button onclick="saveModalData()" class="px-5 py-2 rounded-xl text-sm font-semibold bg-indigo-600 text-white hover:bg-indigo-700 transition shadow-md">Save Changes</button>
+                <button onclick="closeModal()" class="ios-liquid-btn ios-liquid-glass px-4 py-2 text-sm font-semibold">Cancel</button>
+                <button onclick="saveModalData()" class="ios-liquid-btn ios-liquid-primary px-5 py-2 text-sm font-semibold">Save Changes</button>
             </div>
         </div>
     </div>
 
+    <script src="/config.js" onerror="window.__ERP_CONFIG__ = window.__ERP_CONFIG__ || {}"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <!-- Application Engine Logic -->
     <script>
-        window._supabase = window.supabase.createClient(
-            'https://vddlexiiyaktgbkcpjbu.supabase.co',
-            'sb_publishable_ERHHRievlxVNKf2A7-aswA_O9tZebRS',
+        const runtimeConfig = window.__ERP_CONFIG__ || {};
+        const SUPABASE_URL = runtimeConfig.supabaseUrl || 'https://vddlexiiyaktgbkcpjbu.supabase.co';
+        const SUPABASE_ANON_KEY = runtimeConfig.supabaseAnonKey || 'sb_publishable_ERHHRievlxVNKf2A7-aswA_O9tZebRS';
+        window._supabase = window.supabase ? window.supabase.createClient(
+            SUPABASE_URL,
+            SUPABASE_ANON_KEY,
             {
                 auth: {
                     persistSession: true,
@@ -587,9 +705,17 @@
                     detectSessionInUrl: true
                 }
             }
-        );
+        ) : null;
 
         lucide.createIcons();
+
+        document.addEventListener('pointermove', (event) => {
+            const btn = event.target.closest('.ios-liquid-btn');
+            if (!btn) return;
+            const rect = btn.getBoundingClientRect();
+            btn.style.setProperty('--lx', `${event.clientX - rect.left}px`);
+            btn.style.setProperty('--ly', `${event.clientY - rect.top}px`);
+        });
 
         let currentUser = null;
         let currentUserId = null;
@@ -721,13 +847,13 @@
             document.getElementById(`view-${viewName}`).classList.remove('hidden');
             
             document.querySelectorAll('aside nav button').forEach(btn => {
-                btn.classList.remove('bg-indigo-600', 'text-white', 'shadow-md');
-                btn.classList.add('text-slate-400', 'hover:bg-slate-800', 'hover:text-white');
+                btn.classList.remove('ios-liquid-nav-active', 'text-white');
+                btn.classList.add('text-slate-400', 'hover:text-white');
             });
             const activeNav = document.getElementById(`nav-${viewName}`);
             if(activeNav) {
-                activeNav.classList.add('bg-indigo-600', 'text-white', 'shadow-md');
-                activeNav.classList.remove('text-slate-400', 'hover:bg-slate-800', 'hover:text-white');
+                activeNav.classList.add('ios-liquid-nav-active', 'text-white');
+                activeNav.classList.remove('text-slate-400');
             }
 
             const titles = { 
@@ -750,8 +876,8 @@
                     <td class="p-5 text-slate-600 font-medium">${item.qty} units</td>
                     <td class="p-5 text-emerald-600 font-bold">${item.price}</td>
                     <td class="p-5 text-right space-x-2">
-                        <button onclick="openEditModal('inventory', ${idx})" class="text-indigo-600 hover:text-indigo-800 font-semibold text-xs bg-indigo-50 px-3 py-1.5 rounded-lg transition">Edit</button>
-                        <button onclick="deleteRow('inventory', ${idx})" class="text-red-500 hover:text-red-700 font-semibold text-xs bg-red-50 px-3 py-1.5 rounded-lg transition ml-1">Delete</button>
+                        <button onclick="openEditModal('inventory', ${idx})" class="ios-liquid-btn ios-liquid-chip-primary font-semibold text-xs px-3.5 py-1.5">Edit</button>
+                        <button onclick="deleteRow('inventory', ${idx})" class="ios-liquid-btn ios-liquid-chip-danger font-semibold text-xs px-3.5 py-1.5 ml-1">Delete</button>
                     </td>
                 </tr>
             `).join('');
@@ -762,8 +888,8 @@
                     <td class="p-5 text-slate-600">${item.date}</td>
                     <td class="p-5 text-emerald-600 font-bold">${item.amount}</td>
                     <td class="p-5 text-right space-x-2">
-                        <button onclick="openEditModal('sales', ${idx})" class="text-indigo-600 hover:text-indigo-800 font-semibold text-xs bg-indigo-50 px-3 py-1.5 rounded-lg transition">Edit</button>
-                        <button onclick="deleteRow('sales', ${idx})" class="text-red-500 hover:text-red-700 font-semibold text-xs bg-red-50 px-3 py-1.5 rounded-lg transition ml-1">Delete</button>
+                        <button onclick="openEditModal('sales', ${idx})" class="ios-liquid-btn ios-liquid-chip-primary font-semibold text-xs px-3.5 py-1.5">Edit</button>
+                        <button onclick="deleteRow('sales', ${idx})" class="ios-liquid-btn ios-liquid-chip-danger font-semibold text-xs px-3.5 py-1.5 ml-1">Delete</button>
                     </td>
                 </tr>
             `).join('');
@@ -774,8 +900,8 @@
                     <td class="p-5 text-slate-600 font-medium">${item.client}</td>
                     <td class="p-5 text-emerald-600 font-bold">${item.total}</td>
                     <td class="p-5 text-right space-x-2">
-                        <button onclick="openEditModal('orders', ${idx})" class="text-indigo-600 hover:text-indigo-800 font-semibold text-xs bg-indigo-50 px-3 py-1.5 rounded-lg transition">Edit</button>
-                        <button onclick="deleteRow('orders', ${idx})" class="text-red-500 hover:text-red-700 font-semibold text-xs bg-red-50 px-3 py-1.5 rounded-lg transition ml-1">Delete</button>
+                        <button onclick="openEditModal('orders', ${idx})" class="ios-liquid-btn ios-liquid-chip-primary font-semibold text-xs px-3.5 py-1.5">Edit</button>
+                        <button onclick="deleteRow('orders', ${idx})" class="ios-liquid-btn ios-liquid-chip-danger font-semibold text-xs px-3.5 py-1.5 ml-1">Delete</button>
                     </td>
                 </tr>
             `).join('');
@@ -786,8 +912,8 @@
                     <td class="p-5 text-slate-600">${item.location}</td>
                     <td class="p-5"><span class="bg-emerald-100 text-emerald-700 px-3 py-1 rounded-full text-xs font-bold">${item.status}</span></td>
                     <td class="p-5 text-right space-x-2">
-                        <button onclick="openEditModal('branches', ${idx})" class="text-indigo-600 hover:text-indigo-800 font-semibold text-xs bg-indigo-50 px-3 py-1.5 rounded-lg transition">Edit</button>
-                        <button onclick="deleteRow('branches', ${idx})" class="text-red-500 hover:text-red-700 font-semibold text-xs bg-red-50 px-3 py-1.5 rounded-lg transition ml-1">Delete</button>
+                        <button onclick="openEditModal('branches', ${idx})" class="ios-liquid-btn ios-liquid-chip-primary font-semibold text-xs px-3.5 py-1.5">Edit</button>
+                        <button onclick="deleteRow('branches', ${idx})" class="ios-liquid-btn ios-liquid-chip-danger font-semibold text-xs px-3.5 py-1.5 ml-1">Delete</button>
                     </td>
                 </tr>
             `).join('');
@@ -908,8 +1034,8 @@
                     <td class="p-4 text-slate-600 capitalize">${escapeExpenseText(expense.paymentMethod)}</td>
                     <td class="p-4 text-rose-600 font-bold whitespace-nowrap">${formatExpenseAmount(expense.amount)}</td>
                     <td class="p-4 text-right whitespace-nowrap">
-                        <button onclick="editExpense(${index})" class="text-indigo-600 hover:text-indigo-800 font-semibold text-xs bg-indigo-50 px-3 py-1.5 rounded-lg transition">Edit</button>
-                        <button onclick="deleteExpense(${index})" class="text-red-500 hover:text-red-700 font-semibold text-xs bg-red-50 px-3 py-1.5 rounded-lg transition ml-1">Delete</button>
+                        <button onclick="editExpense(${index})" class="ios-liquid-btn ios-liquid-chip-primary font-semibold text-xs px-3.5 py-1.5">Edit</button>
+                        <button onclick="deleteExpense(${index})" class="ios-liquid-btn ios-liquid-chip-danger font-semibold text-xs px-3.5 py-1.5 ml-1">Delete</button>
                     </td>
                 </tr>
             `).join('');

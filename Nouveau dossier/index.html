@@ -4,25 +4,133 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Enterprise ERP - Login</title>
+    <link rel="icon" type="image/jpeg" href="/assets/aistudio/WhatsApp_Image_2026-12-11_at_23.00.11_38322de4.jpeg">
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .ios-liquid-btn {
+            position: relative;
+            overflow: hidden;
+            isolation: isolate;
+            border-radius: 9999px !important;
+            backdrop-filter: blur(18px) saturate(185%);
+            -webkit-backdrop-filter: blur(18px) saturate(185%);
+            transition: transform 0.28s cubic-bezier(0.22, 1.4, 0.36, 1), box-shadow 0.24s ease, filter 0.24s ease, border-color 0.24s ease;
+            transform: translateZ(0);
+            will-change: transform;
+        }
+        .ios-liquid-btn::before {
+            content: "";
+            position: absolute;
+            inset: 1px 2px auto 2px;
+            height: 52%;
+            border-radius: 9999px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.44) 0%, rgba(255, 255, 255, 0.08) 65%, rgba(255, 255, 255, 0) 100%);
+            pointer-events: none;
+            z-index: -1;
+            transition: opacity 0.24s ease;
+        }
+        .ios-liquid-btn::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            background: radial-gradient(110px circle at var(--lx, 50%) var(--ly, 25%), rgba(255, 255, 255, 0.38), transparent 68%);
+            opacity: 0;
+            pointer-events: none;
+            z-index: -1;
+            transition: opacity 0.22s ease;
+        }
+        .ios-liquid-btn:hover:not(:disabled) {
+            transform: translateY(-1px) scale(1.012);
+            filter: brightness(1.06);
+        }
+        .ios-liquid-btn:hover:not(:disabled)::after {
+            opacity: 1;
+        }
+        .ios-liquid-btn:active:not(:disabled) {
+            transform: scale(0.965);
+            filter: brightness(0.96);
+        }
+        .ios-liquid-primary {
+            background: linear-gradient(180deg, rgba(114, 118, 255, 0.88) 0%, rgba(79, 70, 229, 0.96) 100%) !important;
+            border: 1px solid rgba(255, 255, 255, 0.36) !important;
+            color: #ffffff !important;
+            box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.5), inset 0 -1px 0 rgba(15, 23, 42, 0.24), 0 10px 24px -8px rgba(79, 70, 229, 0.6), 0 2px 8px rgba(2, 6, 23, 0.25) !important;
+        }
+        .ios-liquid-emerald {
+            background: linear-gradient(180deg, rgba(52, 211, 153, 0.88) 0%, rgba(5, 150, 105, 0.95) 100%) !important;
+            border: 1px solid rgba(255, 255, 255, 0.38) !important;
+            color: #ffffff !important;
+            box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.52), inset 0 -1px 0 rgba(6, 78, 59, 0.28), 0 10px 24px -8px rgba(16, 185, 129, 0.55), 0 2px 8px rgba(2, 6, 23, 0.25) !important;
+        }
+        .ios-liquid-glass-dark {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.06) 100%) !important;
+            border: 1px solid rgba(255, 255, 255, 0.22) !important;
+            color: #e2e8f0 !important;
+            box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.28), inset 0 -1px 0 rgba(0, 0, 0, 0.25), 0 8px 18px -6px rgba(2, 6, 23, 0.45) !important;
+        }
+        .ios-liquid-ghost-tint {
+            background: linear-gradient(180deg, rgba(99, 102, 241, 0.18) 0%, rgba(99, 102, 241, 0.08) 100%) !important;
+            border: 1px solid rgba(165, 180, 252, 0.26) !important;
+            color: #c7d2fe !important;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 4px 12px -4px rgba(2, 6, 23, 0.35) !important;
+        }
+        .login-glass-card {
+            background: linear-gradient(155deg, rgba(45, 63, 78, 0.72) 0%, rgba(21, 31, 46, 0.84) 55%, rgba(15, 23, 42, 0.92) 100%);
+            backdrop-filter: blur(26px) saturate(160%);
+            -webkit-backdrop-filter: blur(26px) saturate(160%);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 28px 64px -18px rgba(2, 6, 23, 0.85);
+        }
+    </style>
 </head>
-<body class="bg-slate-900 text-slate-100 flex items-center justify-center h-screen font-sans">
+<body class="bg-slate-950 text-slate-100 flex items-center justify-center min-h-screen font-sans relative overflow-hidden p-4">
 
-    <div class="bg-slate-800 border border-slate-700 p-8 rounded-3xl shadow-2xl w-full max-w-md relative space-y-6">
+    <div class="pointer-events-none fixed inset-0 overflow-hidden">
+        <div class="absolute -top-32 left-1/2 -translate-x-1/2 w-[38rem] h-[24rem] rounded-full bg-indigo-500/15 blur-3xl"></div>
+        <div class="absolute bottom-0 right-1/4 w-[28rem] h-[20rem] rounded-full bg-cyan-500/10 blur-3xl"></div>
+    </div>
+
+    <div class="login-glass-card p-8 rounded-3xl w-full max-w-md relative space-y-6">
         
         <!-- Secret Icon for Admin Only -->
-        <button id="secret-admin-btn" onclick="openAdminModal()" class="absolute top-6 right-6 text-slate-600 hover:text-indigo-400 transition hidden" title="Client Account Registration">
+        <button id="secret-admin-btn" onclick="openAdminModal()" class="absolute top-6 right-6 text-slate-400 hover:text-indigo-300 transition hidden" title="Client Account Registration">
             <i data-lucide="user-plus" class="w-5 h-5"></i>
         </button>
 
-        <div class="text-center space-y-2">
-            <div class="inline-flex p-3 bg-indigo-600/10 text-indigo-400 rounded-2xl mb-2">
-                <i data-lucide="box" class="w-8 h-8"></i>
+        <div class="text-center relative pt-1 pb-1">
+            <div class="relative flex justify-center items-center mb-4">
+                <div class="pointer-events-none absolute w-32 h-32 rounded-full bg-indigo-400/20 blur-2xl"></div>
+                <svg viewBox="0 0 120 156" class="relative w-24 h-28 overflow-visible drop-shadow-[0_10px_22px_rgba(99,102,241,0.3)]" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="tower-steel" x1="15%" y1="5%" x2="88%" y2="95%">
+                            <stop offset="0%" stop-color="#ffffff" />
+                            <stop offset="45%" stop-color="#e2e8f0" />
+                            <stop offset="78%" stop-color="#94a3b8" />
+                            <stop offset="100%" stop-color="#cbd5e1" />
+                        </linearGradient>
+                        <linearGradient id="tower-highlight" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#ffffff" stop-opacity="1" />
+                            <stop offset="100%" stop-color="#e0e7ff" stop-opacity="0.7" />
+                        </linearGradient>
+                    </defs>
+                    <!-- Left Tower -->
+                    <path d="M18 142 V48 L58 13 V52.5" fill="none" stroke="url(#tower-steel)" stroke-width="6.5" stroke-linecap="square" stroke-linejoin="miter" />
+                    <!-- Middle Tower -->
+                    <path d="M46 142 V63 L86 28 V67.5" fill="none" stroke="url(#tower-steel)" stroke-width="6.5" stroke-linecap="square" stroke-linejoin="miter" />
+                    <!-- Right Tower -->
+                    <path d="M74 142 V78 L102 53.5 V142" fill="none" stroke="url(#tower-steel)" stroke-width="6.5" stroke-linecap="square" stroke-linejoin="miter" />
+                    <!-- Base Foundation -->
+                    <path d="M18 142 H102" fill="none" stroke="url(#tower-steel)" stroke-width="6.5" stroke-linecap="square" />
+                    <!-- Crisp Top-Left Specular Edge & Bottom-Right Accent -->
+                    <path d="M18 76 V48 L58 13" fill="none" stroke="url(#tower-highlight)" stroke-width="6.5" stroke-linecap="square" stroke-linejoin="miter" />
+                    <polygon points="90,145.25 105.25,145.25 105.25,130" fill="#ffffff" />
+                </svg>
             </div>
             <!-- Click this title 12 times quickly to unlock admin icon -->
-            <h1 id="secret-title" class="text-2xl font-bold tracking-tight cursor-pointer select-none">Enterprise ERP</h1>
-            <p class="text-xs text-slate-400">Sign in to access your company dashboard</p>
+            <h1 id="secret-title" class="text-xl font-extrabold tracking-[0.22em] text-white uppercase cursor-pointer select-none drop-shadow-[0_2px_10px_rgba(255,255,255,0.18)]">ENTERPRISE-ERP</h1>
+            <p class="text-[11px] font-medium tracking-[0.34em] text-slate-300/85 uppercase mt-1.5">MANAGE AND GROW</p>
         </div>
 
         <form id="login-form" onsubmit="handleLogin(event)" class="space-y-4">
@@ -33,13 +141,14 @@
             <div>
                 <div class="flex items-center justify-between mb-1.5">
                     <label for="login-password" class="block text-xs font-semibold text-slate-400 uppercase tracking-wider">Password</label>
-                    <button type="button" onclick="openForgotPasswordModal()" class="text-xs font-medium text-indigo-400 hover:text-indigo-300 transition">
+                    <button type="button" onclick="openForgotPasswordModal()" class="ios-liquid-btn ios-liquid-ghost-tint px-3 py-1 text-[11px] font-semibold">
                         Forgot Password?
                     </button>
                 </div>
                 <input id="login-password" type="password" autocomplete="off" required placeholder="••••••••" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-indigo-500 transition">
             </div>
-            <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-semibold py-3 rounded-xl transition shadow-lg shadow-indigo-600/20 text-sm">
+            <div id="login-status" class="hidden rounded-xl px-4 py-3 text-xs font-medium border"></div>
+            <button id="login-submit-btn" type="submit" class="ios-liquid-btn ios-liquid-primary w-full disabled:opacity-60 disabled:cursor-not-allowed font-semibold py-3 text-sm">
                 Sign In
             </button>
         </form>
@@ -73,10 +182,10 @@
                     <input id="reset-email" type="email" autocomplete="email" autocapitalize="none" required placeholder="company@domain.com" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-indigo-500 transition">
                 </div>
                 <div class="flex gap-3 pt-1">
-                    <button type="button" onclick="closeForgotPasswordModal()" class="w-1/3 bg-slate-700/60 hover:bg-slate-700 text-slate-200 font-semibold py-2.5 rounded-xl transition text-sm">
+                    <button type="button" onclick="closeForgotPasswordModal()" class="ios-liquid-btn ios-liquid-glass-dark w-1/3 font-semibold py-2.5 text-sm">
                         Cancel
                     </button>
-                    <button id="reset-request-btn" type="submit" class="w-2/3 bg-indigo-600 hover:bg-indigo-500 disabled:opacity-60 disabled:cursor-not-allowed text-white font-semibold py-2.5 rounded-xl transition shadow-lg shadow-indigo-600/20 text-sm">
+                    <button id="reset-request-btn" type="submit" class="ios-liquid-btn ios-liquid-primary w-2/3 disabled:opacity-60 disabled:cursor-not-allowed font-semibold py-2.5 text-sm">
                         Send Recovery Link
                     </button>
                 </div>
@@ -95,17 +204,17 @@
                     <label for="reset-confirm-password" class="block text-xs font-semibold text-slate-400 mb-1.5 uppercase tracking-wider">Confirm Password</label>
                     <input id="reset-confirm-password" type="password" autocomplete="new-password" minlength="6" required placeholder="Re-enter new password" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-indigo-500 transition">
                 </div>
-                <button id="reset-update-btn" type="submit" class="w-full bg-emerald-600 hover:bg-emerald-500 disabled:opacity-60 disabled:cursor-not-allowed text-white font-semibold py-3 rounded-xl transition shadow-lg text-sm">
+                <button id="reset-update-btn" type="submit" class="ios-liquid-btn ios-liquid-emerald w-full disabled:opacity-60 disabled:cursor-not-allowed font-semibold py-3 text-sm">
                     Update Password
                 </button>
             </form>
 
             <!-- Step 3: Post-update actions -->
             <div id="forgot-complete-actions" class="hidden space-y-3">
-                <button type="button" onclick="window.location.href = 'app.html'" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-semibold py-3 rounded-xl transition shadow-lg shadow-indigo-600/20 text-sm">
+                <button type="button" onclick="window.location.href = 'app.html'" class="ios-liquid-btn ios-liquid-primary w-full font-semibold py-3 text-sm">
                     Continue to Dashboard
                 </button>
-                <button type="button" onclick="closeForgotPasswordModal()" class="w-full bg-slate-700/60 hover:bg-slate-700 text-slate-200 font-semibold py-2.5 rounded-xl transition text-sm">
+                <button type="button" onclick="closeForgotPasswordModal()" class="ios-liquid-btn ios-liquid-glass-dark w-full font-semibold py-2.5 text-sm">
                     Back to Sign In
                 </button>
             </div>
@@ -122,6 +231,7 @@
                 <button onclick="closeAdminModal()" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
             </div>
             <div class="space-y-4">
+                <div id="admin-status" class="hidden rounded-xl px-4 py-3 text-xs font-medium border"></div>
                 <div>
                     <label for="new-client-email" class="block text-xs font-semibold text-slate-400 mb-1">Client Company Email</label>
                     <input id="new-client-email" type="email" autocomplete="off" autocapitalize="none" placeholder="client@company.com" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-indigo-500">
@@ -130,37 +240,48 @@
                     <label for="new-client-pass" class="block text-xs font-semibold text-slate-400 mb-1">Temporary Password</label>
                     <input id="new-client-pass" type="password" autocomplete="off" placeholder="Temporary password" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-indigo-500">
                 </div>
-                <button onclick="createClientAccount()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-semibold py-3 rounded-xl transition shadow-lg text-sm">
+                <button onclick="createClientAccount()" class="ios-liquid-btn ios-liquid-emerald w-full font-semibold py-3 text-sm">
                     Register Client Account
                 </button>
             </div>
         </div>
     </div>
 
+    <script src="/config.js" onerror="window.__ERP_CONFIG__ = window.__ERP_CONFIG__ || {}"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script>
-        const SUPABASE_URL = 'https://vddlexiiyaktgbkcpjbu.supabase.co';
-        const SUPABASE_ANON_KEY = 'sb_publishable_ERHHRievlxVNKf2A7-aswA_O9tZebRS';
-        window._supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+        const runtimeConfig = window.__ERP_CONFIG__ || {};
+        const SUPABASE_URL = runtimeConfig.supabaseUrl || 'https://vddlexiiyaktgbkcpjbu.supabase.co';
+        const SUPABASE_ANON_KEY = runtimeConfig.supabaseAnonKey || 'sb_publishable_ERHHRievlxVNKf2A7-aswA_O9tZebRS';
+        window._supabase = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
             auth: {
                 persistSession: true,
                 autoRefreshToken: true,
                 detectSessionInUrl: true
             }
-        });
-        const signupClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+        }) : null;
+        const signupClient = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
             auth: {
                 persistSession: false,
                 autoRefreshToken: false,
                 detectSessionInUrl: false,
                 storageKey: 'erp-account-creation'
             }
-        });
+        }) : null;
 
         lucide.createIcons();
 
-        function setForgotStatus(message, type = 'info') {
-            const statusEl = document.getElementById('forgot-status');
+        document.addEventListener('pointermove', (event) => {
+            const btn = event.target.closest('.ios-liquid-btn');
+            if (!btn) return;
+            const rect = btn.getBoundingClientRect();
+            btn.style.setProperty('--lx', `${event.clientX - rect.left}px`);
+            btn.style.setProperty('--ly', `${event.clientY - rect.top}px`);
+        });
+
+        function renderStatusBanner(elementId, message, type = 'info') {
+            const statusEl = document.getElementById(elementId);
+            if (!statusEl) return;
             if (!message) {
                 statusEl.classList.add('hidden');
                 statusEl.textContent = '';
@@ -173,6 +294,18 @@
             };
             statusEl.className = `rounded-xl px-4 py-3 text-xs font-medium border ${styles[type] || styles.info}`;
             statusEl.textContent = message;
+        }
+
+        function setForgotStatus(message, type = 'info') {
+            renderStatusBanner('forgot-status', message, type);
+        }
+
+        function formatSupabaseError(error, actionLabel) {
+            const msg = error && error.message ? error.message : String(error || 'Unknown error');
+            if (/failed to fetch|networkerror|load failed|err_name_not_resolved/i.test(msg)) {
+                return `${actionLabel}: Cannot reach Supabase at ${SUPABASE_URL}. Verify that your Supabase project is active (not paused/deleted) and update SUPABASE_URL and SUPABASE_ANON_KEY to match your Supabase Project Settings.`;
+            }
+            return `${actionLabel}: ${msg}`;
         }
 
         function setForgotModalMode(mode) {
@@ -227,15 +360,19 @@
             setForgotStatus('');
 
             try {
+                if (!window._supabase) {
+                    setForgotStatus('Authentication service failed to initialize. Refresh the page and check your network connection.', 'error');
+                    return;
+                }
                 const redirectTo = window.location.href.split('#')[0].split('?')[0];
                 const { error } = await window._supabase.auth.resetPasswordForEmail(email, { redirectTo });
                 if (error) {
-                    setForgotStatus(`Unable to send recovery email: ${error.message}`, 'error');
+                    setForgotStatus(formatSupabaseError(error, 'Unable to send recovery email'), 'error');
                     return;
                 }
                 setForgotStatus(`Recovery link sent to ${email}. Check your inbox and open the link to set a new password.`, 'success');
             } catch (err) {
-                setForgotStatus(`Unable to send recovery email: ${err.message}`, 'error');
+                setForgotStatus(formatSupabaseError(err, 'Unable to send recovery email'), 'error');
             } finally {
                 submitBtn.disabled = false;
                 submitBtn.textContent = 'Send Recovery Link';
@@ -262,9 +399,13 @@
             setForgotStatus('');
 
             try {
+                if (!window._supabase) {
+                    setForgotStatus('Authentication service failed to initialize. Refresh the page and check your network connection.', 'error');
+                    return;
+                }
                 const { error } = await window._supabase.auth.updateUser({ password: newPassword });
                 if (error) {
-                    setForgotStatus(`Unable to update password: ${error.message}`, 'error');
+                    setForgotStatus(formatSupabaseError(error, 'Unable to update password'), 'error');
                     return;
                 }
                 document.getElementById('forgot-update-form').reset();
@@ -274,18 +415,20 @@
                 setForgotModalMode('complete');
                 setForgotStatus('Your password has been updated successfully.', 'success');
             } catch (err) {
-                setForgotStatus(`Unable to update password: ${err.message}`, 'error');
+                setForgotStatus(formatSupabaseError(err, 'Unable to update password'), 'error');
             } finally {
                 submitBtn.disabled = false;
                 submitBtn.textContent = 'Update Password';
             }
         }
 
-        window._supabase.auth.onAuthStateChange((event) => {
-            if (event === 'PASSWORD_RECOVERY') {
-                openForgotPasswordModal('update');
-            }
-        });
+        if (window._supabase) {
+            window._supabase.auth.onAuthStateChange((event) => {
+                if (event === 'PASSWORD_RECOVERY') {
+                    openForgotPasswordModal('update');
+                }
+            });
+        }
 
         const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ''));
         const searchParams = new URLSearchParams(window.location.search);
@@ -306,7 +449,7 @@
             clickCount++;
             if (clickCount >= 12) {
                 document.getElementById('secret-admin-btn').classList.remove('hidden');
-                alert('Client account registration is available.');
+                renderStatusBanner('login-status', 'Client account registration is available.', 'info');
                 clickCount = 0;
             }
         });
@@ -315,41 +458,69 @@
             e.preventDefault();
             const email = document.getElementById('login-email').value.trim().toLowerCase();
             const password = document.getElementById('login-password').value;
-            const { error } = await window._supabase.auth.signInWithPassword({ email, password });
-            if (error) {
-                alert(`Sign in failed: ${error.message}`);
+            const submitBtn = document.getElementById('login-submit-btn');
+
+            renderStatusBanner('login-status', '');
+            if (!window._supabase) {
+                renderStatusBanner('login-status', 'Authentication client failed to load. Check your network connection and refresh.', 'error');
                 return;
             }
-            window.location.href = 'app.html';
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Signing In...';
+
+            try {
+                const { error } = await window._supabase.auth.signInWithPassword({ email, password });
+                if (error) {
+                    renderStatusBanner('login-status', formatSupabaseError(error, 'Sign in failed'), 'error');
+                    return;
+                }
+                window.location.href = 'app.html';
+            } catch (err) {
+                renderStatusBanner('login-status', formatSupabaseError(err, 'Sign in failed'), 'error');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Sign In';
+            }
         }
 
         function openAdminModal() {
+            renderStatusBanner('admin-status', '');
             document.getElementById('admin-modal').classList.remove('hidden');
         }
 
         function closeAdminModal() {
             document.getElementById('admin-modal').classList.add('hidden');
+            renderStatusBanner('admin-status', '');
         }
 
         async function createClientAccount() {
             const email = document.getElementById('new-client-email').value.trim().toLowerCase();
             const pass = document.getElementById('new-client-pass').value;
 
+            renderStatusBanner('admin-status', '');
             if (!email || !pass) {
-                alert('Please fill in both email and password.');
+                renderStatusBanner('admin-status', 'Please fill in both email and password.', 'error');
+                return;
+            }
+            if (!signupClient) {
+                renderStatusBanner('admin-status', 'Authentication client failed to load. Refresh the page and try again.', 'error');
                 return;
             }
 
-            const { error } = await signupClient.auth.signUp({ email, password: pass });
-            if (error) {
-                alert(`Unable to create account: ${error.message}`);
-                return;
-            }
+            try {
+                const { error } = await signupClient.auth.signUp({ email, password: pass });
+                if (error) {
+                    renderStatusBanner('admin-status', formatSupabaseError(error, 'Unable to create account'), 'error');
+                    return;
+                }
 
-            alert(`Account registration started for ${email}. Follow the email confirmation instructions if enabled in Supabase.`);
-            closeAdminModal();
-            document.getElementById('new-client-email').value = '';
-            document.getElementById('new-client-pass').value = '';
+                renderStatusBanner('admin-status', `Account registration started for ${email}. Follow the email confirmation instructions if enabled in Supabase.`, 'success');
+                document.getElementById('new-client-email').value = '';
+                document.getElementById('new-client-pass').value = '';
+            } catch (err) {
+                renderStatusBanner('admin-status', formatSupabaseError(err, 'Unable to create account'), 'error');
+            }
         }
     </script>
 </body>

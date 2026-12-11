@@ -9,6 +9,17 @@ const app = express();
 const PORT = Number(process.env.PORT) || 3000;
 const staticDir = path.join(__dirname, 'Nouveau dossier');
 
+app.get('/config.js', (_req, res) => {
+  res.type('application/javascript');
+  const config = {
+    supabaseUrl: process.env.SUPABASE_URL || '',
+    supabaseAnonKey: process.env.SUPABASE_ANON_KEY || ''
+  };
+  res.send(`window.__ERP_CONFIG__ = ${JSON.stringify(config)};`);
+});
+
+app.use(express.static(path.join(__dirname, 'public')));
+
 app.use(express.static(staticDir, {
   extensions: ['html']
 }));
