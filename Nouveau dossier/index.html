@@ -31,7 +31,12 @@
                 <input id="login-email" type="email" autocomplete="off" autocapitalize="none" required placeholder="company@domain.com" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-indigo-500 transition">
             </div>
             <div>
-                <label for="login-password" class="block text-xs font-semibold text-slate-400 mb-1.5 uppercase tracking-wider">Password</label>
+                <div class="flex items-center justify-between mb-1.5">
+                    <label for="login-password" class="block text-xs font-semibold text-slate-400 uppercase tracking-wider">Password</label>
+                    <button type="button" onclick="openForgotPasswordModal()" class="text-xs font-medium text-indigo-400 hover:text-indigo-300 transition">
+                        Forgot Password?
+                    </button>
+                </div>
                 <input id="login-password" type="password" autocomplete="off" required placeholder="••••••••" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-indigo-500 transition">
             </div>
             <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-semibold py-3 rounded-xl transition shadow-lg shadow-indigo-600/20 text-sm">
@@ -41,6 +46,69 @@
 
         <div class="text-center pt-2">
             <span class="text-[11px] text-slate-500">Authorized enterprise access only.</span>
+        </div>
+    </div>
+
+    <!-- Forgot Password Recovery Modal -->
+    <div id="forgot-password-modal" onclick="if (event.target === this) closeForgotPasswordModal()" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm hidden flex items-center justify-center z-50 p-4">
+        <div class="bg-slate-800 border border-slate-700 rounded-3xl shadow-2xl w-full max-w-md p-6 space-y-5">
+            <div class="flex justify-between items-center border-b border-slate-700 pb-4">
+                <h3 id="forgot-modal-title" class="text-base font-bold text-white flex items-center gap-2">
+                    <i data-lucide="key-round" class="text-indigo-400 w-5 h-5"></i> Reset Password
+                </h3>
+                <button type="button" onclick="closeForgotPasswordModal()" class="text-slate-400 hover:text-white transition" aria-label="Close password recovery modal">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div id="forgot-status" class="hidden rounded-xl px-4 py-3 text-xs font-medium border"></div>
+
+            <!-- Step 1: Request recovery email -->
+            <form id="forgot-request-form" onsubmit="handlePasswordResetRequest(event)" class="space-y-4">
+                <p class="text-xs text-slate-400 leading-relaxed">
+                    Enter your company email address and we'll send a Supabase password recovery link to reset your credentials.
+                </p>
+                <div>
+                    <label for="reset-email" class="block text-xs font-semibold text-slate-400 mb-1.5 uppercase tracking-wider">Company Email</label>
+                    <input id="reset-email" type="email" autocomplete="email" autocapitalize="none" required placeholder="company@domain.com" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-indigo-500 transition">
+                </div>
+                <div class="flex gap-3 pt-1">
+                    <button type="button" onclick="closeForgotPasswordModal()" class="w-1/3 bg-slate-700/60 hover:bg-slate-700 text-slate-200 font-semibold py-2.5 rounded-xl transition text-sm">
+                        Cancel
+                    </button>
+                    <button id="reset-request-btn" type="submit" class="w-2/3 bg-indigo-600 hover:bg-indigo-500 disabled:opacity-60 disabled:cursor-not-allowed text-white font-semibold py-2.5 rounded-xl transition shadow-lg shadow-indigo-600/20 text-sm">
+                        Send Recovery Link
+                    </button>
+                </div>
+            </form>
+
+            <!-- Step 2: Set new password after clicking recovery link -->
+            <form id="forgot-update-form" onsubmit="handlePasswordUpdate(event)" class="space-y-4 hidden">
+                <p class="text-xs text-slate-400 leading-relaxed">
+                    Recovery link verified. Choose a new password (minimum 6 characters) for your account.
+                </p>
+                <div>
+                    <label for="reset-new-password" class="block text-xs font-semibold text-slate-400 mb-1.5 uppercase tracking-wider">New Password</label>
+                    <input id="reset-new-password" type="password" autocomplete="new-password" minlength="6" required placeholder="Minimum 6 characters" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-indigo-500 transition">
+                </div>
+                <div>
+                    <label for="reset-confirm-password" class="block text-xs font-semibold text-slate-400 mb-1.5 uppercase tracking-wider">Confirm Password</label>
+                    <input id="reset-confirm-password" type="password" autocomplete="new-password" minlength="6" required placeholder="Re-enter new password" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-indigo-500 transition">
+                </div>
+                <button id="reset-update-btn" type="submit" class="w-full bg-emerald-600 hover:bg-emerald-500 disabled:opacity-60 disabled:cursor-not-allowed text-white font-semibold py-3 rounded-xl transition shadow-lg text-sm">
+                    Update Password
+                </button>
+            </form>
+
+            <!-- Step 3: Post-update actions -->
+            <div id="forgot-complete-actions" class="hidden space-y-3">
+                <button type="button" onclick="window.location.href = 'app.html'" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-semibold py-3 rounded-xl transition shadow-lg shadow-indigo-600/20 text-sm">
+                    Continue to Dashboard
+                </button>
+                <button type="button" onclick="closeForgotPasswordModal()" class="w-full bg-slate-700/60 hover:bg-slate-700 text-slate-200 font-semibold py-2.5 rounded-xl transition text-sm">
+                    Back to Sign In
+                </button>
+            </div>
         </div>
     </div>
 
@@ -90,6 +158,147 @@
         });
 
         lucide.createIcons();
+
+        function setForgotStatus(message, type = 'info') {
+            const statusEl = document.getElementById('forgot-status');
+            if (!message) {
+                statusEl.classList.add('hidden');
+                statusEl.textContent = '';
+                return;
+            }
+            const styles = {
+                error: 'bg-rose-500/10 border-rose-500/30 text-rose-300',
+                success: 'bg-emerald-500/10 border-emerald-500/30 text-emerald-300',
+                info: 'bg-indigo-500/10 border-indigo-500/30 text-indigo-300'
+            };
+            statusEl.className = `rounded-xl px-4 py-3 text-xs font-medium border ${styles[type] || styles.info}`;
+            statusEl.textContent = message;
+        }
+
+        function setForgotModalMode(mode) {
+            const titleEl = document.getElementById('forgot-modal-title');
+            const requestForm = document.getElementById('forgot-request-form');
+            const updateForm = document.getElementById('forgot-update-form');
+            const completeActions = document.getElementById('forgot-complete-actions');
+
+            requestForm.classList.toggle('hidden', mode !== 'request');
+            updateForm.classList.toggle('hidden', mode !== 'update');
+            completeActions.classList.toggle('hidden', mode !== 'complete');
+
+            const titles = {
+                request: 'Reset Password',
+                update: 'Set New Password',
+                complete: 'Password Updated'
+            };
+            titleEl.innerHTML = `<i data-lucide="key-round" class="text-indigo-400 w-5 h-5"></i> ${titles[mode] || 'Reset Password'}`;
+            lucide.createIcons();
+        }
+
+        function openForgotPasswordModal(mode = 'request') {
+            setForgotStatus('');
+            setForgotModalMode(mode);
+            if (mode === 'request') {
+                const loginEmail = document.getElementById('login-email').value.trim().toLowerCase();
+                const resetEmailInput = document.getElementById('reset-email');
+                if (loginEmail && !resetEmailInput.value) {
+                    resetEmailInput.value = loginEmail;
+                }
+            }
+            document.getElementById('forgot-password-modal').classList.remove('hidden');
+        }
+
+        function closeForgotPasswordModal() {
+            document.getElementById('forgot-password-modal').classList.add('hidden');
+            setForgotStatus('');
+        }
+
+        async function handlePasswordResetRequest(event) {
+            event.preventDefault();
+            const email = document.getElementById('reset-email').value.trim().toLowerCase();
+            const submitBtn = document.getElementById('reset-request-btn');
+
+            if (!email) {
+                setForgotStatus('Please enter your company email address.', 'error');
+                return;
+            }
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Sending...';
+            setForgotStatus('');
+
+            try {
+                const redirectTo = window.location.href.split('#')[0].split('?')[0];
+                const { error } = await window._supabase.auth.resetPasswordForEmail(email, { redirectTo });
+                if (error) {
+                    setForgotStatus(`Unable to send recovery email: ${error.message}`, 'error');
+                    return;
+                }
+                setForgotStatus(`Recovery link sent to ${email}. Check your inbox and open the link to set a new password.`, 'success');
+            } catch (err) {
+                setForgotStatus(`Unable to send recovery email: ${err.message}`, 'error');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Send Recovery Link';
+            }
+        }
+
+        async function handlePasswordUpdate(event) {
+            event.preventDefault();
+            const newPassword = document.getElementById('reset-new-password').value;
+            const confirmPassword = document.getElementById('reset-confirm-password').value;
+            const submitBtn = document.getElementById('reset-update-btn');
+
+            if (newPassword.length < 6) {
+                setForgotStatus('Password must be at least 6 characters long.', 'error');
+                return;
+            }
+            if (newPassword !== confirmPassword) {
+                setForgotStatus('Passwords do not match. Please re-enter them.', 'error');
+                return;
+            }
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Updating...';
+            setForgotStatus('');
+
+            try {
+                const { error } = await window._supabase.auth.updateUser({ password: newPassword });
+                if (error) {
+                    setForgotStatus(`Unable to update password: ${error.message}`, 'error');
+                    return;
+                }
+                document.getElementById('forgot-update-form').reset();
+                if (window.location.hash || window.location.search.includes('type=recovery')) {
+                    window.history.replaceState(null, '', window.location.pathname);
+                }
+                setForgotModalMode('complete');
+                setForgotStatus('Your password has been updated successfully.', 'success');
+            } catch (err) {
+                setForgotStatus(`Unable to update password: ${err.message}`, 'error');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Update Password';
+            }
+        }
+
+        window._supabase.auth.onAuthStateChange((event) => {
+            if (event === 'PASSWORD_RECOVERY') {
+                openForgotPasswordModal('update');
+            }
+        });
+
+        const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ''));
+        const searchParams = new URLSearchParams(window.location.search);
+        if (hashParams.get('type') === 'recovery' || searchParams.get('type') === 'recovery') {
+            openForgotPasswordModal('update');
+        }
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') {
+                closeForgotPasswordModal();
+                closeAdminModal();
+            }
+        });
 
         // Keep the account registration shortcut out of the normal sign-in flow.
         let clickCount = 0;
