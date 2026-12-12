@@ -1001,10 +1001,14 @@
             const labelEl = document.getElementById('theme-toggle-label');
             const btnEl = document.getElementById('theme-toggle-btn');
             if (iconEl) {
-                iconEl.setAttribute('data-lucide', isDark ? 'sun' : 'moon');
-                iconEl.className = isDark
-                    ? 'w-4 h-4 text-amber-400 shrink-0'
-                    : 'w-4 h-4 text-indigo-600 shrink-0';
+                const freshIcon = document.createElement('i');
+                freshIcon.id = 'theme-toggle-icon';
+                freshIcon.setAttribute('data-lucide', isDark ? 'sun' : 'moon');
+                freshIcon.setAttribute(
+                    'class',
+                    isDark ? 'w-4 h-4 text-amber-400 shrink-0' : 'w-4 h-4 text-indigo-600 shrink-0'
+                );
+                iconEl.replaceWith(freshIcon);
             }
             if (labelEl) {
                 labelEl.textContent = isDark ? 'Light Mode' : 'Dark Mode';
@@ -1013,7 +1017,7 @@
                 btnEl.setAttribute('aria-pressed', isDark ? 'true' : 'false');
                 btnEl.setAttribute('title', isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode');
             }
-            lucide.createIcons();
+            if (window.lucide) lucide.createIcons();
         }
 
         function toggleTheme() {
@@ -1168,8 +1172,14 @@
 
             banner.className = styles[type] || styles.info;
             textEl.textContent = message;
-            if (iconEl) iconEl.setAttribute('data-lucide', icons[type] || 'info');
-            lucide.createIcons();
+            if (iconEl) {
+                const freshIcon = document.createElement('i');
+                freshIcon.id = 'app-notification-icon';
+                freshIcon.setAttribute('data-lucide', icons[type] || 'info');
+                freshIcon.setAttribute('class', 'w-4 h-4 mt-0.5 shrink-0');
+                iconEl.replaceWith(freshIcon);
+            }
+            if (window.lucide) lucide.createIcons();
 
             if (type === 'success') {
                 notificationTimer = setTimeout(hideAppNotification, 5000);
