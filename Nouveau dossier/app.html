@@ -292,29 +292,17 @@
                 </button>
             </div>
             <nav class="space-y-2">
-                <button onclick="switchView('inventory')" id="nav-inventory" class="erp-nav-item erp-nav-active w-full min-h-[44px] flex items-center gap-3 px-4 py-3 rounded-xl border font-medium text-sm whitespace-nowrap">
-                    <i data-lucide="package" class="w-4 h-4 shrink-0"></i>
-                    <span>Inventory & Stock</span>
-                </button>
-                <button onclick="switchView('movements')" id="nav-movements" class="erp-nav-item w-full min-h-[44px] flex items-center gap-3 px-4 py-3 rounded-xl border border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-slate-400 dark:hover:text-white dark:hover:bg-white/5 font-medium text-sm whitespace-nowrap">
-                    <i data-lucide="arrow-left-right" class="w-4 h-4 shrink-0"></i>
-                    <span>Stock Movements</span>
-                </button>
-                <button onclick="switchView('reports')" id="nav-reports" class="erp-nav-item w-full min-h-[44px] flex items-center gap-3 px-4 py-3 rounded-xl border border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-slate-400 dark:hover:text-white dark:hover:bg-white/5 font-medium text-sm whitespace-nowrap">
+                <button onclick="switchView('reports')" id="nav-reports" class="erp-nav-item erp-nav-active w-full min-h-[44px] flex items-center gap-3 px-4 py-3 rounded-xl border font-medium text-sm whitespace-nowrap">
                     <i data-lucide="bar-chart-3" class="w-4 h-4 shrink-0"></i>
                     <span>Profit Analytics</span>
                 </button>
-                <button onclick="switchView('sales')" id="nav-sales" class="erp-nav-item w-full min-h-[44px] flex items-center gap-3 px-4 py-3 rounded-xl border border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-slate-400 dark:hover:text-white dark:hover:bg-white/5 font-medium text-sm whitespace-nowrap">
-                    <i data-lucide="trending-up" class="w-4 h-4 shrink-0"></i>
-                    <span>Sales Management</span>
+                <button onclick="switchView('inventory')" id="nav-inventory" class="erp-nav-item w-full min-h-[44px] flex items-center gap-3 px-4 py-3 rounded-xl border border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-slate-400 dark:hover:text-white dark:hover:bg-white/5 font-medium text-sm whitespace-nowrap">
+                    <i data-lucide="package" class="w-4 h-4 shrink-0"></i>
+                    <span>Inventory & Products</span>
                 </button>
-                <button onclick="switchView('orders')" id="nav-orders" class="erp-nav-item w-full min-h-[44px] flex items-center gap-3 px-4 py-3 rounded-xl border border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-slate-400 dark:hover:text-white dark:hover:bg-white/5 font-medium text-sm whitespace-nowrap">
-                    <i data-lucide="shopping-cart" class="w-4 h-4 shrink-0"></i>
-                    <span>Client Orders</span>
-                </button>
-                <button onclick="switchView('branches')" id="nav-branches" class="erp-nav-item w-full min-h-[44px] flex items-center gap-3 px-4 py-3 rounded-xl border border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-slate-400 dark:hover:text-white dark:hover:bg-white/5 font-medium text-sm whitespace-nowrap">
-                    <i data-lucide="git-branch" class="w-4 h-4 shrink-0"></i>
-                    <span>Company Branches</span>
+                <button onclick="switchView('movements')" id="nav-movements" class="erp-nav-item w-full min-h-[44px] flex items-center gap-3 px-4 py-3 rounded-xl border border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-slate-400 dark:hover:text-white dark:hover:bg-white/5 font-medium text-sm whitespace-nowrap">
+                    <i data-lucide="arrow-left-right" class="w-4 h-4 shrink-0"></i>
+                    <span>Stock Movements & Orders</span>
                 </button>
                 <button onclick="switchView('expenses')" id="nav-expenses" class="erp-nav-item w-full min-h-[44px] flex items-center gap-3 px-4 py-3 rounded-xl border border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-slate-400 dark:hover:text-white dark:hover:bg-white/5 font-medium text-sm whitespace-nowrap">
                     <i data-lucide="receipt" class="w-4 h-4 shrink-0"></i>
@@ -322,7 +310,7 @@
                 </button>
                 <button onclick="switchView('settings')" id="nav-settings" class="erp-nav-item w-full min-h-[44px] flex items-center gap-3 px-4 py-3 rounded-xl border border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-slate-400 dark:hover:text-white dark:hover:bg-white/5 font-medium text-sm whitespace-nowrap">
                     <i data-lucide="settings" class="w-4 h-4 shrink-0"></i>
-                    <span>Settings</span>
+                    <span>Settings & Branches</span>
                 </button>
             </nav>
         </div>
@@ -345,25 +333,25 @@
         </div>
 
         <!-- Top Header -->
-        <header class="erp-enter erp-delay-1 sticky top-0 z-30 bg-white/85 dark:bg-slate-900/75 backdrop-blur-xl border-b border-slate-200/80 dark:border-slate-800/80 flex items-center justify-between gap-3 px-4 sm:px-6 lg:px-8 py-3.5 sm:py-4 shadow-sm no-print">
-            <div class="flex items-center gap-3 min-w-0">
+        <header class="erp-enter erp-delay-1 sticky top-0 z-30 bg-white/85 dark:bg-slate-900/75 backdrop-blur-xl border-b border-slate-200/80 dark:border-slate-800/80 flex items-center justify-between gap-3 px-4 sm:px-6 lg:px-8 py-3.5 shadow-sm no-print">
+            <div class="flex items-center gap-3 flex-1 min-w-0">
                 <button id="mobile-menu-btn" type="button" onclick="toggleMobileSidebar(true)" class="md:hidden p-2 -ml-1 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition-all duration-300 active:scale-95 shrink-0" aria-label="Open navigation menu" aria-expanded="false">
                     <i data-lucide="menu" class="w-5 h-5"></i>
                 </button>
-                <div class="min-w-0">
-                    <h2 id="page-title" class="text-lg sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white truncate">Inventory & Stock</h2>
-                    <p id="page-subtitle" class="hidden sm:block text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5">Manage product cost, selling price, profit margins, and warehouse stock in DH.</p>
+                <div class="min-w-0 flex-1">
+                    <h2 id="page-title" class="text-lg sm:text-xl lg:text-2xl font-bold tracking-tight text-slate-900 dark:text-white truncate">Profit Analytics</h2>
+                    <p id="page-subtitle" class="hidden md:block text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5">Executive financial KPIs, Sales vs. Net Profit trends, and warehouse alerts in DH.</p>
                 </div>
             </div>
-            <div class="flex items-center gap-2 sm:gap-3 shrink-0">
-                <button id="theme-toggle-btn" type="button" onclick="toggleTheme()" class="min-h-[40px] px-3 sm:px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-50 hover:bg-slate-100 dark:bg-slate-800/80 dark:hover:bg-slate-700/80 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-semibold inline-flex items-center gap-2 transition-all duration-300 hover:-translate-y-0.5 active:scale-95 whitespace-nowrap shrink-0 shadow-sm" aria-label="Switch color mode">
+            <div class="flex items-center gap-2 shrink-0">
+                <button id="theme-toggle-btn" type="button" onclick="toggleTheme()" class="min-h-[40px] px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-50 hover:bg-slate-100 dark:bg-slate-800/80 dark:hover:bg-slate-700/80 text-slate-700 dark:text-slate-200 text-xs font-semibold inline-flex items-center gap-2 transition-all duration-300 hover:-translate-y-0.5 active:scale-95 whitespace-nowrap shrink-0 shadow-sm" aria-label="Switch color mode">
                     <i id="theme-toggle-icon" data-lucide="sun" class="w-4 h-4 text-amber-500 dark:text-amber-400 shrink-0"></i>
-                    <span id="theme-toggle-label" class="hidden sm:inline">Light Mode</span>
+                    <span id="theme-toggle-label" class="hidden lg:inline">Light Mode</span>
                 </button>
-                <span class="min-h-[40px] text-xs sm:text-sm font-semibold bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 px-3 sm:px-4 py-2 rounded-xl border border-indigo-200/80 dark:border-indigo-400/25 inline-flex items-center gap-1.5 sm:gap-2 whitespace-nowrap shrink-0">
+                <span class="min-h-[40px] text-xs font-semibold bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 px-3 py-2 rounded-xl border border-indigo-200/80 dark:border-indigo-400/25 inline-flex items-center gap-1.5 whitespace-nowrap shrink-0">
                     <i data-lucide="shield-check" class="w-4 h-4 shrink-0"></i>
-                    <span class="sm:hidden">Secured</span>
-                    <span class="hidden sm:inline">Secured Enterprise Profile</span>
+                    <span class="xl:hidden">Secured</span>
+                    <span class="hidden xl:inline">Secured Enterprise Profile</span>
                 </span>
             </div>
         </header>
@@ -384,36 +372,135 @@
                 </button>
             </div>
             
-            <!-- Inventory View -->
-            <div id="view-inventory" class="view-section space-y-6">
-                <!-- Live Profit & Inventory KPI Summary Bar -->
-                <div class="erp-enter grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-                    <div class="bg-white dark:bg-slate-800/60 backdrop-blur-xl p-5 rounded-2xl border border-slate-200 dark:border-slate-700/60 shadow-sm dark:shadow-xl transition-all duration-300 hover:-translate-y-0.5">
+            <!-- 1. Profit Analytics & Financial Dashboard (Default Home) -->
+            <div id="view-reports" class="view-section space-y-6">
+                
+                <!-- Print Report Header -->
+                <div id="print-report-header">
+                    <h1 id="print-company-name" class="text-2xl font-bold text-slate-900">ENTERPRISE GLOBAL SARL</h1>
+                    <p class="text-sm text-slate-600">Official Financial & Profit Analytics Report</p>
+                    <p class="text-xs text-slate-500 mt-1">Generated on: <span id="print-date"></span></p>
+                </div>
+
+                <div class="erp-enter erp-delay-1 flex flex-col sm:flex-row sm:items-center justify-between gap-4 no-print">
+                    <div class="min-w-0">
+                        <h3 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-white">Profit Analytics & Financial Overview</h3>
+                        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Single source of truth combining Stock-Out sales revenue, cost of goods sold, and operating expenses in DH.</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+                        <button type="button" onclick="exportProfitAnalyticsCsv()" class="ios-liquid-btn ios-liquid-emerald w-full sm:w-auto min-h-[44px] px-4 py-2.5 rounded-xl text-sm font-semibold inline-flex items-center justify-center gap-2 whitespace-nowrap">
+                            <i data-lucide="file-spreadsheet" class="w-4 h-4"></i> Export Profit CSV
+                        </button>
+                        <button onclick="printReport()" class="ios-liquid-btn w-full sm:w-auto min-h-[44px] px-4 py-2.5 rounded-xl text-sm font-semibold inline-flex items-center justify-center gap-2 whitespace-nowrap bg-slate-900 hover:bg-slate-800 text-white dark:bg-white/10 dark:hover:bg-white/15 dark:border dark:border-white/15">
+                            <i data-lucide="printer" class="w-4 h-4"></i> Print Report
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- 4 Primary Financial KPI Cards -->
+                <div class="erp-enter erp-delay-2 kpi-print-grid grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5">
+                    <div class="bg-white dark:bg-slate-800/60 backdrop-blur-xl p-5 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-700/60 shadow-sm dark:shadow-xl space-y-1.5 transition-all duration-300 hover:-translate-y-0.5">
                         <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Total Revenue</span>
-                        <h4 id="inv-kpi-revenue" class="mt-2 text-2xl font-bold font-mono tabular-nums text-emerald-600 dark:text-emerald-400">0.00 DH</h4>
-                        <p id="inv-kpi-revenue-sub" class="mt-1 text-xs text-slate-500 dark:text-slate-400 tabular-nums">0 units sold</p>
+                        <h4 id="rep-sales-revenue" class="text-2xl sm:text-3xl font-bold font-mono tabular-nums text-emerald-600 dark:text-emerald-400">0.00 DH</h4>
+                        <p id="rep-sales-sub" class="text-xs text-slate-500 dark:text-slate-400 tabular-nums no-print">0 units sold</p>
                     </div>
-                    <div class="bg-white dark:bg-slate-800/60 backdrop-blur-xl p-5 rounded-2xl border border-slate-200 dark:border-slate-700/60 shadow-sm dark:shadow-xl transition-all duration-300 hover:-translate-y-0.5">
-                        <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Total Cost & Expenses</span>
-                        <h4 id="inv-kpi-cost" class="mt-2 text-2xl font-bold font-mono tabular-nums text-rose-600 dark:text-rose-400">0.00 DH</h4>
-                        <p id="inv-kpi-cost-sub" class="mt-1 text-xs text-slate-500 dark:text-slate-400 tabular-nums">COGS + Expenses</p>
+                    <div class="bg-white dark:bg-slate-800/60 backdrop-blur-xl p-5 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-700/60 shadow-sm dark:shadow-xl space-y-1.5 transition-all duration-300 hover:-translate-y-0.5">
+                        <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Gross Profit</span>
+                        <h4 id="rep-gross-profit" class="text-2xl sm:text-3xl font-bold font-mono tabular-nums text-indigo-600 dark:text-indigo-400">0.00 DH</h4>
+                        <p id="rep-gross-sub" class="text-xs text-slate-500 dark:text-slate-400 tabular-nums no-print">0.0% margin · COGS 0.00 DH</p>
                     </div>
-                    <div class="bg-white dark:bg-slate-800/60 backdrop-blur-xl p-5 rounded-2xl border border-slate-200 dark:border-slate-700/60 shadow-sm dark:shadow-xl transition-all duration-300 hover:-translate-y-0.5">
-                        <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Net Profit</span>
-                        <h4 id="inv-kpi-profit" class="mt-2 text-2xl font-bold font-mono tabular-nums text-cyan-600 dark:text-cyan-400">0.00 DH</h4>
-                        <p id="inv-kpi-profit-sub" class="mt-1 text-xs text-slate-500 dark:text-slate-400 tabular-nums">0.0% margin</p>
+                    <div class="bg-white dark:bg-slate-800/60 backdrop-blur-xl p-5 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-700/60 shadow-sm dark:shadow-xl space-y-1.5 transition-all duration-300 hover:-translate-y-0.5">
+                        <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Total Expenses</span>
+                        <h4 id="rep-total-expenses" class="text-2xl sm:text-3xl font-bold font-mono tabular-nums text-rose-600 dark:text-rose-400">0.00 DH</h4>
+                        <p id="rep-expenses-sub" class="text-xs text-slate-500 dark:text-slate-400 tabular-nums no-print">0 recorded expenses</p>
                     </div>
+                    <div class="bg-white dark:bg-slate-800/60 backdrop-blur-xl p-5 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-700/60 shadow-sm dark:shadow-xl space-y-1.5 transition-all duration-300 hover:-translate-y-0.5">
+                        <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">True Net Profit</span>
+                        <h4 id="rep-net-profit" class="text-2xl sm:text-3xl font-bold font-mono tabular-nums text-cyan-600 dark:text-cyan-400">0.00 DH</h4>
+                        <p id="rep-profit-sub" class="text-xs text-slate-500 dark:text-slate-400 tabular-nums no-print">Gross Profit − Expenses</p>
+                    </div>
+                </div>
+
+                <!-- Interactive Chart + Low Stock Alerts & Inventory Valuation -->
+                <div class="erp-enter erp-delay-3 grid grid-cols-1 xl:grid-cols-3 gap-6 no-print">
+                    <section class="xl:col-span-2 bg-white dark:bg-slate-800/60 backdrop-blur-xl p-5 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-700/60 shadow-sm dark:shadow-xl flex flex-col justify-between">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                            <div>
+                                <h4 class="font-bold text-slate-900 dark:text-white text-base">Sales Revenue vs. Net Profit</h4>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Realized Stock-Out sales revenue compared against Net Profit (Gross Profit − Expenses).</p>
+                            </div>
+                            <div class="inline-flex items-center gap-1 p-1 rounded-xl bg-slate-100 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-700/70 self-start sm:self-auto">
+                                <button id="analytics-period-daily" type="button" onclick="setAnalyticsPeriod('daily')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all duration-200 whitespace-nowrap">Daily</button>
+                                <button id="analytics-period-monthly" type="button" onclick="setAnalyticsPeriod('monthly')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all duration-200 whitespace-nowrap">Monthly</button>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-5 text-xs font-semibold text-slate-600 dark:text-slate-300 mb-4">
+                            <span class="inline-flex items-center gap-2"><span class="w-3 h-3 rounded-sm bg-indigo-500 dark:bg-indigo-400 inline-block"></span> Sales Revenue (DH)</span>
+                            <span class="inline-flex items-center gap-2"><span class="w-3 h-3 rounded-sm bg-emerald-500 dark:bg-emerald-400 inline-block"></span> Net Profit (DH)</span>
+                        </div>
+
+                        <div id="profit-comparison-chart" class="flex min-h-64 items-end gap-3 sm:gap-5 overflow-x-auto pb-2 pt-4"></div>
+                    </section>
+
+                    <div class="space-y-6">
+                        <!-- Low Stock Alerts & Inventory Value Widget -->
+                        <section class="bg-white dark:bg-slate-800/60 backdrop-blur-xl p-5 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-700/60 shadow-sm dark:shadow-xl space-y-4">
+                            <div class="flex items-start justify-between gap-3">
+                                <div>
+                                    <h4 class="font-bold text-slate-900 dark:text-white text-base">Low Stock Alerts</h4>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Products below 10 units in warehouse.</p>
+                                </div>
+                                <button type="button" onclick="switchView('inventory')" class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline whitespace-nowrap">View All</button>
+                            </div>
+                            <div class="flex items-center justify-between gap-3 py-3 border-y border-slate-200/80 dark:border-slate-700/60 text-xs">
+                                <span class="font-medium text-slate-500 dark:text-slate-400">Total Inventory Value (Cost)</span>
+                                <span id="rep-inventory-value" class="font-mono font-bold tabular-nums text-indigo-600 dark:text-indigo-400 text-sm">0.00 DH</span>
+                            </div>
+                            <div id="low-stock-alerts-list" class="space-y-2.5 max-h-56 overflow-y-auto pr-1"></div>
+                        </section>
+
+                        <!-- Top Profitable Products Widget -->
+                        <section class="bg-white dark:bg-slate-800/60 backdrop-blur-xl p-5 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-700/60 shadow-sm dark:shadow-xl">
+                            <div class="mb-4">
+                                <h4 class="font-bold text-slate-900 dark:text-white text-base">Top Profitable Products</h4>
+                                <p id="top-products-subtitle" class="text-xs text-slate-500 dark:text-slate-400 mt-1">Ranked by realized gross profit from Stock-Out sales.</p>
+                            </div>
+                            <div id="top-profitable-products" class="space-y-3.5"></div>
+                        </section>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. Inventory & Products View -->
+            <div id="view-inventory" class="view-section hidden space-y-6">
+                <div class="erp-enter grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
                     <div class="bg-white dark:bg-slate-800/60 backdrop-blur-xl p-5 rounded-2xl border border-slate-200 dark:border-slate-700/60 shadow-sm dark:shadow-xl transition-all duration-300 hover:-translate-y-0.5">
                         <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Total Inventory Value</span>
                         <h4 id="inv-kpi-value" class="mt-2 text-2xl font-bold font-mono tabular-nums text-indigo-600 dark:text-indigo-400">0.00 DH</h4>
-                        <p id="inv-kpi-value-sub" class="mt-1 text-xs text-slate-500 dark:text-slate-400 tabular-nums">0 low-stock alerts</p>
+                        <p id="inv-kpi-value-sub" class="mt-1 text-xs text-slate-500 dark:text-slate-400 tabular-nums">Retail: 0.00 DH</p>
+                    </div>
+                    <div class="bg-white dark:bg-slate-800/60 backdrop-blur-xl p-5 rounded-2xl border border-slate-200 dark:border-slate-700/60 shadow-sm dark:shadow-xl transition-all duration-300 hover:-translate-y-0.5">
+                        <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Active SKUs & Units</span>
+                        <h4 id="inv-kpi-skus" class="mt-2 text-2xl font-bold font-mono tabular-nums text-slate-900 dark:text-white">0 SKUs</h4>
+                        <p id="inv-kpi-units" class="mt-1 text-xs text-slate-500 dark:text-slate-400 tabular-nums">0 units in stock</p>
+                    </div>
+                    <div class="bg-white dark:bg-slate-800/60 backdrop-blur-xl p-5 rounded-2xl border border-slate-200 dark:border-slate-700/60 shadow-sm dark:shadow-xl transition-all duration-300 hover:-translate-y-0.5">
+                        <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Low Stock Alerts</span>
+                        <h4 id="inv-kpi-low-stock" class="mt-2 text-2xl font-bold font-mono tabular-nums text-amber-600 dark:text-amber-400">0</h4>
+                        <p id="inv-kpi-low-sub" class="mt-1 text-xs text-slate-500 dark:text-slate-400 tabular-nums">Threshold: &lt; 10 units</p>
+                    </div>
+                    <div class="bg-white dark:bg-slate-800/60 backdrop-blur-xl p-5 rounded-2xl border border-slate-200 dark:border-slate-700/60 shadow-sm dark:shadow-xl transition-all duration-300 hover:-translate-y-0.5">
+                        <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Gross Profit from Sales</span>
+                        <h4 id="inv-kpi-gross-profit" class="mt-2 text-2xl font-bold font-mono tabular-nums text-emerald-600 dark:text-emerald-400">0.00 DH</h4>
+                        <p id="inv-kpi-gross-sub" class="mt-1 text-xs text-slate-500 dark:text-slate-400 tabular-nums">0 units sold</p>
                     </div>
                 </div>
 
                 <div class="erp-enter erp-delay-1 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div class="min-w-0">
                         <h3 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-white">Product Catalog & Margin Engine</h3>
-                        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Track Cost Price, Selling Price, Unit Profit, Margin %, and rapid Stock-In / Stock-Out movements.</p>
+                        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Manage Cost Price, Selling Price, Unit Profit, Margin %, and rapid Stock-In / Stock-Out movements.</p>
                     </div>
                     <div class="flex flex-wrap items-center gap-2.5 shrink-0">
                         <button onclick="openMovementModal('in')" class="ios-liquid-btn ios-liquid-emerald w-full sm:w-auto min-h-[44px] px-4 py-2.5 rounded-xl text-sm font-semibold inline-flex items-center justify-center gap-2 whitespace-nowrap">
@@ -447,19 +534,19 @@
                 </div>
             </div>
 
-            <!-- Warehouse Stock Movements View -->
+            <!-- 3. Unified Stock Movements & Orders View -->
             <div id="view-movements" class="view-section hidden space-y-6">
                 <div class="erp-enter erp-delay-1 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div class="min-w-0">
-                        <h3 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-white">Warehouse Stock Movements</h3>
-                        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Complete audit trail of Stock-In restocks and Stock-Out sales with realized profit in DH.</p>
+                        <h3 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-white">Stock Movements & Client Orders</h3>
+                        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Unified ledger for Stock-In restocks and Stock-Out sales/client orders with invoice references and Gross Profit.</p>
                     </div>
                     <div class="flex flex-wrap items-center gap-2.5 shrink-0">
                         <button type="button" onclick="exportMovementsCsv()" class="ios-liquid-btn w-full sm:w-auto min-h-[44px] px-4 py-2.5 rounded-xl text-sm font-semibold inline-flex items-center justify-center gap-2 whitespace-nowrap bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 dark:bg-white/10 dark:hover:bg-white/15 dark:text-slate-100 dark:border-white/15">
                             <i data-lucide="download" class="w-4 h-4"></i> Export CSV
                         </button>
                         <button onclick="openMovementModal('in')" class="ios-liquid-btn ios-liquid-emerald w-full sm:w-auto min-h-[44px] px-4 py-2.5 rounded-xl text-sm font-semibold inline-flex items-center justify-center gap-2 whitespace-nowrap">
-                            <i data-lucide="arrow-down-left" class="w-4 h-4"></i> + Stock In (Restock)
+                            <i data-lucide="arrow-down-left" class="w-4 h-4"></i> + Stock In (Purchase)
                         </button>
                         <button onclick="openMovementModal('out')" class="ios-liquid-btn ios-liquid-amber w-full sm:w-auto min-h-[44px] px-4 py-2.5 rounded-xl text-sm font-semibold inline-flex items-center justify-center gap-2 whitespace-nowrap">
                             <i data-lucide="arrow-up-right" class="w-4 h-4"></i> - Stock Out (Sale)
@@ -474,29 +561,29 @@
                         <p id="mov-units-in" class="mt-1 text-xs text-slate-500 dark:text-slate-400 tabular-nums">0 units restocked</p>
                     </div>
                     <div class="bg-white dark:bg-slate-800/60 backdrop-blur-xl p-5 rounded-2xl border border-slate-200 dark:border-slate-700/60 shadow-sm dark:shadow-xl">
-                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Stock-Out Sales</span>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Stock-Out Sales Revenue</span>
                         <h4 id="mov-total-out" class="mt-2 text-2xl font-bold font-mono tabular-nums text-indigo-600 dark:text-indigo-400">0.00 DH</h4>
                         <p id="mov-units-out" class="mt-1 text-xs text-slate-500 dark:text-slate-400 tabular-nums">0 units sold</p>
                     </div>
                     <div class="bg-white dark:bg-slate-800/60 backdrop-blur-xl p-5 rounded-2xl border border-slate-200 dark:border-slate-700/60 shadow-sm dark:shadow-xl">
-                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Profit Earned from Sales</span>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Gross Profit from Sales</span>
                         <h4 id="mov-total-profit" class="mt-2 text-2xl font-bold font-mono tabular-nums text-emerald-600 dark:text-emerald-400">0.00 DH</h4>
-                        <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">Cumulative Stock-Out margin</p>
+                        <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">Realized ((Selling − Cost) × Qty)</p>
                     </div>
                 </div>
 
                 <div class="erp-enter erp-delay-3 bg-white dark:bg-slate-800/60 backdrop-blur-xl p-5 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-700/60 shadow-sm dark:shadow-xl space-y-5">
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                         <div class="sm:col-span-2">
-                            <label for="movement-search" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Search Movements</label>
-                            <input id="movement-search" type="search" autocomplete="off" oninput="renderMovementsTable()" placeholder="Search by product name or notes" class="erp-input w-full min-h-[44px] bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-2.5 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500">
+                            <label for="movement-search" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Search Movements & Orders</label>
+                            <input id="movement-search" type="search" autocomplete="off" oninput="renderMovementsTable()" placeholder="Search by product, client, invoice ref, or notes" class="erp-input w-full min-h-[44px] bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-2.5 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500">
                         </div>
                         <div>
                             <label for="movement-filter-type" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Movement Type</label>
                             <select id="movement-filter-type" onchange="renderMovementsTable()" class="erp-input w-full min-h-[44px] bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-2.5 text-sm text-slate-900 dark:text-white">
                                 <option value="">All Movements</option>
-                                <option value="in">Stock In (Restock)</option>
-                                <option value="out">Stock Out (Sale)</option>
+                                <option value="in">Stock In (Purchases)</option>
+                                <option value="out">Stock Out (Sales & Orders)</option>
                             </select>
                         </div>
                     </div>
@@ -505,15 +592,16 @@
                         <table class="w-full text-left border-collapse">
                             <thead>
                                 <tr class="bg-slate-50/90 dark:bg-slate-900/55 border-b border-slate-200 dark:border-slate-700/60 text-slate-600 dark:text-slate-300 text-xs uppercase tracking-wider font-semibold whitespace-nowrap">
-                                    <th class="px-6 py-4">Timestamp</th>
-                                    <th class="px-6 py-4">Type</th>
-                                    <th class="px-6 py-4">Product</th>
-                                    <th class="px-6 py-4 text-right">Quantity</th>
-                                    <th class="px-6 py-4 text-right">Unit Rate</th>
-                                    <th class="px-6 py-4 text-right">Total Value</th>
-                                    <th class="px-6 py-4 text-right">Profit Earned</th>
-                                    <th class="px-6 py-4">Notes</th>
-                                    <th class="px-6 py-4 text-right">Actions</th>
+                                    <th class="px-5 py-4">Timestamp</th>
+                                    <th class="px-5 py-4">Type</th>
+                                    <th class="px-5 py-4">Invoice / Ref</th>
+                                    <th class="px-5 py-4">Client / Supplier</th>
+                                    <th class="px-5 py-4">Product</th>
+                                    <th class="px-5 py-4 text-right">Qty</th>
+                                    <th class="px-5 py-4 text-right">Unit Rate</th>
+                                    <th class="px-5 py-4 text-right">Total Value</th>
+                                    <th class="px-5 py-4 text-right">Gross Profit</th>
+                                    <th class="px-5 py-4 text-right">Actions</th>
                                 </tr>
                             </thead>
                             <tbody id="movements-table-body" class="divide-y divide-slate-100 dark:divide-slate-700/50 text-sm"></tbody>
@@ -522,97 +610,16 @@
                 </div>
             </div>
 
-            <!-- Sales View -->
-            <div id="view-sales" class="view-section hidden">
-                <div class="erp-enter erp-delay-1 flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-                    <div class="min-w-0">
-                        <h3 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-white">Sales Records & Revenue</h3>
-                        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Track manual commercial invoices and total revenue.</p>
-                    </div>
-                    <button onclick="openAddModal('sales')" class="ios-liquid-btn ios-liquid-primary w-full sm:w-auto min-h-[44px] px-5 py-2.5 rounded-xl text-sm font-semibold inline-flex items-center justify-center gap-2 shrink-0 whitespace-nowrap">
-                        <i data-lucide="plus" class="w-4 h-4"></i> Record New Sale
-                    </button>
-                </div>
-                <div class="erp-enter erp-delay-2 bg-white dark:bg-slate-800/60 backdrop-blur-xl border border-slate-200 dark:border-slate-700/60 rounded-2xl overflow-hidden shadow-sm dark:shadow-xl">
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-left border-collapse">
-                            <thead>
-                                <tr class="bg-slate-50/90 dark:bg-slate-900/55 border-b border-slate-200 dark:border-slate-700/60 text-slate-600 dark:text-slate-300 text-xs uppercase tracking-wider font-semibold whitespace-nowrap">
-                                    <th class="px-6 py-4">Sale Reference</th>
-                                    <th class="px-6 py-4">Date</th>
-                                    <th class="px-6 py-4 text-right">Total Amount</th>
-                                    <th class="px-6 py-4 text-right">Actions</th>
-                                </tr>
-                            </thead>
-                            <tbody id="sales-table-body" class="divide-y divide-slate-100 dark:divide-slate-700/50 text-sm"></tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Orders View -->
-            <div id="view-orders" class="view-section hidden">
-                <div class="erp-enter erp-delay-1 flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-                    <div class="min-w-0">
-                        <h3 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-white">Client Orders Fulfillment</h3>
-                        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Manage pending and fulfilled client orders.</p>
-                    </div>
-                    <button onclick="openAddModal('orders')" class="ios-liquid-btn ios-liquid-primary w-full sm:w-auto min-h-[44px] px-5 py-2.5 rounded-xl text-sm font-semibold inline-flex items-center justify-center gap-2 shrink-0 whitespace-nowrap">
-                        <i data-lucide="plus" class="w-4 h-4"></i> Create Order
-                    </button>
-                </div>
-                <div class="erp-enter erp-delay-2 bg-white dark:bg-slate-800/60 backdrop-blur-xl border border-slate-200 dark:border-slate-700/60 rounded-2xl overflow-hidden shadow-sm dark:shadow-xl">
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-left border-collapse">
-                            <thead>
-                                <tr class="bg-slate-50/90 dark:bg-slate-900/55 border-b border-slate-200 dark:border-slate-700/60 text-slate-600 dark:text-slate-300 text-xs uppercase tracking-wider font-semibold whitespace-nowrap">
-                                    <th class="px-6 py-4">Order ID</th>
-                                    <th class="px-6 py-4">Client Name</th>
-                                    <th class="px-6 py-4 text-right">Order Total</th>
-                                    <th class="px-6 py-4 text-right">Actions</th>
-                                </tr>
-                            </thead>
-                            <tbody id="orders-table-body" class="divide-y divide-slate-100 dark:divide-slate-700/50 text-sm"></tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Branches View -->
-            <div id="view-branches" class="view-section hidden">
-                <div class="erp-enter erp-delay-1 flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-                    <div class="min-w-0">
-                        <h3 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-white">Corporate Branches</h3>
-                        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Active commercial stores and operational locations.</p>
-                    </div>
-                    <button onclick="openAddModal('branches')" class="ios-liquid-btn ios-liquid-primary w-full sm:w-auto min-h-[44px] px-5 py-2.5 rounded-xl text-sm font-semibold inline-flex items-center justify-center gap-2 shrink-0 whitespace-nowrap">
-                        <i data-lucide="plus" class="w-4 h-4"></i> Add Branch
-                    </button>
-                </div>
-                <div class="erp-enter erp-delay-2 bg-white dark:bg-slate-800/60 backdrop-blur-xl border border-slate-200 dark:border-slate-700/60 rounded-2xl overflow-hidden shadow-sm dark:shadow-xl">
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-left border-collapse">
-                            <thead>
-                                <tr class="bg-slate-50/90 dark:bg-slate-900/55 border-b border-slate-200 dark:border-slate-700/60 text-slate-600 dark:text-slate-300 text-xs uppercase tracking-wider font-semibold whitespace-nowrap">
-                                    <th class="px-6 py-4">Branch Name</th>
-                                    <th class="px-6 py-4">Location / City</th>
-                                    <th class="px-6 py-4">Operational Status</th>
-                                    <th class="px-6 py-4 text-right">Actions</th>
-                                </tr>
-                            </thead>
-                            <tbody id="branches-table-body" class="divide-y divide-slate-100 dark:divide-slate-700/50 text-sm"></tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Expenses View -->
+            <!-- 4. Expenses View -->
             <div id="view-expenses" class="view-section hidden space-y-6">
                 <div class="erp-enter erp-delay-1 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div>
                         <h3 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-white">Expenses Management</h3>
-                        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Record, review, and analyze business expenses in Moroccan Dirhams (DH).</p>
+                        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Record business expenses in DH. Every recorded expense automatically updates True Net Profit.</p>
                     </div>
+                    <button type="button" onclick="openExpenseModal()" class="ios-liquid-btn ios-liquid-primary w-full sm:w-auto min-h-[44px] px-5 py-2.5 rounded-xl text-sm font-semibold inline-flex items-center justify-center gap-2 shrink-0 whitespace-nowrap">
+                        <i data-lucide="plus" class="w-4 h-4"></i> Add Expense
+                    </button>
                 </div>
 
                 <div class="erp-enter erp-delay-2 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
@@ -630,7 +637,7 @@
                     </div>
                     <div class="bg-white dark:bg-slate-800/60 backdrop-blur-xl p-5 rounded-2xl border border-slate-200 dark:border-slate-700/60 shadow-sm dark:shadow-xl transition-all duration-300 hover:-translate-y-0.5">
                         <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">All Time</p>
-                        <p id="expense-total-all" class="mt-2 text-2xl font-bold font-mono tabular-nums text-indigo-600 dark:text-indigo-400">0.00 DH</p>
+                        <p id="expense-total-all" class="mt-2 text-2xl font-bold font-mono tabular-nums text-rose-600 dark:text-rose-400">0.00 DH</p>
                     </div>
                 </div>
 
@@ -645,57 +652,7 @@
                     </section>
                 </div>
 
-                <section class="erp-enter erp-delay-4 bg-white dark:bg-slate-800/60 backdrop-blur-xl p-5 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-700/60 shadow-sm dark:shadow-xl">
-                    <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2 mb-5">
-                        <div>
-                            <h4 id="expense-form-title" class="font-bold text-slate-900 dark:text-white">Record an Expense</h4>
-                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">All fields except notes are required.</p>
-                        </div>
-                    </div>
-                    <form id="expense-form" onsubmit="saveExpense(event)" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
-                        <div>
-                            <label for="expense-amount" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Amount (MAD / DH)</label>
-                            <input id="expense-amount" type="number" autocomplete="off" min="0.01" step="0.01" required inputmode="decimal" placeholder="0.00" class="erp-input w-full min-h-[44px] bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-2.5 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 tabular-nums">
-                        </div>
-                        <div>
-                            <label for="expense-category" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Category</label>
-                            <select id="expense-category" required class="erp-input w-full min-h-[44px] bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-2.5 text-sm text-slate-900 dark:text-white">
-                                <option value="">Select category</option>
-                                <option value="electricity">Electricity</option>
-                                <option value="water">Water</option>
-                                <option value="rent">Rent</option>
-                                <option value="transport">Transport</option>
-                                <option value="supplies">Supplies</option>
-                                <option value="salaries">Salaries</option>
-                                <option value="maintenance">Maintenance</option>
-                                <option value="other">Other</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label for="expense-date" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Date</label>
-                            <input id="expense-date" type="date" autocomplete="off" required class="erp-input w-full min-h-[44px] bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-2.5 text-sm text-slate-900 dark:text-white tabular-nums">
-                        </div>
-                        <div>
-                            <label for="expense-payment-method" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Payment Method</label>
-                            <select id="expense-payment-method" required class="erp-input w-full min-h-[44px] bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-2.5 text-sm text-slate-900 dark:text-white">
-                                <option value="">Select payment method</option>
-                                <option value="cash">Cash</option>
-                                <option value="bank transfer">Bank Transfer</option>
-                                <option value="card">Card</option>
-                            </select>
-                        </div>
-                        <div class="md:col-span-2">
-                            <label for="expense-description" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Description or Notes</label>
-                            <textarea id="expense-description" rows="2" maxlength="500" placeholder="Optional details about this expense" class="erp-input w-full bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-2.5 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500"></textarea>
-                        </div>
-                        <div class="md:col-span-2 xl:col-span-3 flex flex-wrap gap-3">
-                            <button id="expense-submit" type="submit" class="ios-liquid-btn ios-liquid-primary w-full sm:w-auto min-h-[44px] px-5 py-2.5 rounded-xl text-sm font-semibold">Add Expense</button>
-                            <button id="expense-cancel-edit" type="button" onclick="cancelExpenseEdit()" class="ios-liquid-btn hidden w-full sm:w-auto min-h-[44px] px-5 py-2.5 rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Cancel Edit</button>
-                        </div>
-                    </form>
-                </section>
-
-                <section class="erp-enter erp-delay-5 bg-white dark:bg-slate-800/60 backdrop-blur-xl p-5 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-700/60 shadow-sm dark:shadow-xl space-y-5">
+                <section class="erp-enter erp-delay-4 bg-white dark:bg-slate-800/60 backdrop-blur-xl p-5 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-700/60 shadow-sm dark:shadow-xl space-y-5">
                     <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
                         <div class="xl:col-span-2">
                             <label for="expense-search" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Search</label>
@@ -745,149 +702,89 @@
                 </section>
             </div>
 
-            <!-- Profit Analytics & Financial Reports View -->
-            <div id="view-reports" class="view-section hidden space-y-6">
-                
-                <!-- Print Report Header -->
-                <div id="print-report-header">
-                    <h1 class="text-2xl font-bold text-slate-900">ENTERPRISE GLOBAL SARL</h1>
-                    <p class="text-sm text-slate-600">Official Financial & Profit Analytics Report</p>
-                    <p class="text-xs text-slate-500 mt-1">Generated on: <span id="print-date"></span></p>
-                </div>
-
-                <div class="erp-enter erp-delay-1 flex flex-col sm:flex-row sm:items-center justify-between gap-4 no-print">
-                    <div class="min-w-0">
-                        <h3 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-white">Profit Analytics & Financial Dashboard</h3>
-                        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Real-time margins, revenue vs. net profit performance, and top profitable products in DH.</p>
-                    </div>
-                    <div class="flex flex-wrap items-center gap-2.5 shrink-0">
-                        <button type="button" onclick="exportProfitAnalyticsCsv()" class="ios-liquid-btn ios-liquid-emerald w-full sm:w-auto min-h-[44px] px-5 py-2.5 rounded-xl text-sm font-semibold inline-flex items-center justify-center gap-2 whitespace-nowrap">
-                            <i data-lucide="file-spreadsheet" class="w-4 h-4"></i> Export Profit CSV
-                        </button>
-                        <button onclick="printReport()" class="ios-liquid-btn w-full sm:w-auto min-h-[44px] px-5 py-2.5 rounded-xl text-sm font-semibold inline-flex items-center justify-center gap-2 whitespace-nowrap bg-slate-900 hover:bg-slate-800 text-white dark:bg-white/10 dark:hover:bg-white/15 dark:border dark:border-white/15">
-                            <i data-lucide="printer" class="w-4 h-4"></i> Print Financial Report
-                        </button>
-                    </div>
-                </div>
-                
-                <!-- 4 Primary Financial KPI Cards -->
-                <div class="erp-enter erp-delay-2 kpi-print-grid grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-6">
-                    <div class="bg-white dark:bg-slate-800/60 backdrop-blur-xl p-5 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-700/60 shadow-sm dark:shadow-xl space-y-1.5 transition-all duration-300 hover:-translate-y-0.5">
-                        <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Total Revenue</span>
-                        <h4 id="rep-sales-revenue" class="text-2xl sm:text-3xl font-bold font-mono tabular-nums text-emerald-600 dark:text-emerald-400">0.00 DH</h4>
-                        <p id="rep-sales-sub" class="text-xs text-slate-500 dark:text-slate-400 tabular-nums no-print">0 units sold</p>
-                    </div>
-                    <div class="bg-white dark:bg-slate-800/60 backdrop-blur-xl p-5 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-700/60 shadow-sm dark:shadow-xl space-y-1.5 transition-all duration-300 hover:-translate-y-0.5">
-                        <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Total Cost & Expenses</span>
-                        <h4 id="rep-total-costs" class="text-2xl sm:text-3xl font-bold font-mono tabular-nums text-rose-600 dark:text-rose-400">0.00 DH</h4>
-                        <p id="rep-costs-sub" class="text-xs text-slate-500 dark:text-slate-400 tabular-nums no-print">COGS + Expenses</p>
-                    </div>
-                    <div class="bg-white dark:bg-slate-800/60 backdrop-blur-xl p-5 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-700/60 shadow-sm dark:shadow-xl space-y-1.5 transition-all duration-300 hover:-translate-y-0.5">
-                        <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Net Profit</span>
-                        <h4 id="rep-net-profit" class="text-2xl sm:text-3xl font-bold font-mono tabular-nums text-cyan-600 dark:text-cyan-400">0.00 DH</h4>
-                        <p id="rep-profit-sub" class="text-xs text-slate-500 dark:text-slate-400 tabular-nums no-print">0.0% net margin</p>
-                    </div>
-                    <div class="bg-white dark:bg-slate-800/60 backdrop-blur-xl p-5 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-700/60 shadow-sm dark:shadow-xl space-y-1.5 transition-all duration-300 hover:-translate-y-0.5">
-                        <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Total Inventory Value</span>
-                        <h4 id="rep-inventory-value" class="text-2xl sm:text-3xl font-bold font-mono tabular-nums text-indigo-600 dark:text-indigo-400">0.00 DH</h4>
-                        <p id="rep-inventory-sub" class="text-xs text-slate-500 dark:text-slate-400 tabular-nums no-print">0 SKUs · 0 orders</p>
-                    </div>
-                </div>
-
-                <!-- Interactive Chart + Top Most Profitable Products -->
-                <div class="erp-enter erp-delay-3 grid grid-cols-1 xl:grid-cols-3 gap-6 no-print">
-                    <section class="xl:col-span-2 bg-white dark:bg-slate-800/60 backdrop-blur-xl p-5 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-700/60 shadow-sm dark:shadow-xl flex flex-col justify-between">
-                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-                            <div>
-                                <h4 class="font-bold text-slate-900 dark:text-white text-base">Sales Revenue vs. Net Profit</h4>
-                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Compare sales performance and net earnings over time.</p>
-                            </div>
-                            <div class="inline-flex items-center gap-1 p-1 rounded-xl bg-slate-100 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-700/70 self-start sm:self-auto">
-                                <button id="analytics-period-daily" type="button" onclick="setAnalyticsPeriod('daily')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all duration-200 whitespace-nowrap">Daily</button>
-                                <button id="analytics-period-monthly" type="button" onclick="setAnalyticsPeriod('monthly')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all duration-200 whitespace-nowrap">Monthly</button>
-                            </div>
-                        </div>
-
-                        <div class="flex flex-wrap items-center gap-5 text-xs font-semibold text-slate-600 dark:text-slate-300 mb-4">
-                            <span class="inline-flex items-center gap-2"><span class="w-3 h-3 rounded-sm bg-indigo-500 dark:bg-indigo-400 inline-block"></span> Sales Revenue (DH)</span>
-                            <span class="inline-flex items-center gap-2"><span class="w-3 h-3 rounded-sm bg-emerald-500 dark:bg-emerald-400 inline-block"></span> Net Profit (DH)</span>
-                        </div>
-
-                        <div id="profit-comparison-chart" class="flex min-h-56 items-end gap-3 sm:gap-5 overflow-x-auto pb-2 pt-4"></div>
-                    </section>
-
-                    <section class="bg-white dark:bg-slate-800/60 backdrop-blur-xl p-5 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-700/60 shadow-sm dark:shadow-xl">
-                        <div class="mb-5">
-                            <h4 class="font-bold text-slate-900 dark:text-white text-base">Top Profitable Products</h4>
-                            <p id="top-products-subtitle" class="text-xs text-slate-500 dark:text-slate-400 mt-1">Ranked by realized profit earned from Stock-Out sales.</p>
-                        </div>
-                        <div id="top-profitable-products" class="space-y-4"></div>
-                    </section>
-                </div>
-
-                <!-- Archiving & Backup Section -->
-                <div class="erp-enter erp-delay-4 bg-white dark:bg-slate-800/60 backdrop-blur-xl p-5 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-700/60 shadow-sm dark:shadow-xl space-y-4 no-print">
-                    <h4 class="font-bold text-slate-900 dark:text-white text-base">Data Archiving & History Backup</h4>
-                    <p class="text-sm text-slate-500 dark:text-slate-400">Choose your archive frequency (Daily or Monthly) and export all records securely.</p>
-                    <div class="flex flex-col sm:flex-row sm:items-end gap-4 pt-1">
-                        <div class="w-full sm:w-auto">
-                            <label for="archive-type" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Archive Frequency</label>
-                            <select id="archive-type" class="erp-input w-full sm:w-auto min-h-[44px] bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-2.5 text-sm text-slate-900 dark:text-white">
-                                <option value="daily">Daily Archive Snapshot</option>
-                                <option value="monthly">Monthly Archive Snapshot</option>
-                            </select>
-                        </div>
-                        <button onclick="downloadArchive()" class="ios-liquid-btn ios-liquid-primary w-full sm:w-auto min-h-[44px] px-5 py-2.5 rounded-xl text-sm font-semibold inline-flex items-center justify-center gap-2 whitespace-nowrap">
-                            <i data-lucide="archive" class="w-4 h-4"></i> Download Archive Backup
-                        </button>
-                    </div>
-                </div>
-
-                <div class="erp-enter erp-delay-5 bg-white dark:bg-slate-800/60 backdrop-blur-xl p-5 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-700/60 shadow-sm dark:shadow-xl space-y-3 no-print">
-                    <h4 class="font-bold text-slate-900 dark:text-white text-base">Executive Financial Summary</h4>
-                    <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">This performance report aggregates product cost/selling margins, warehouse Stock-In/Stock-Out movements, manual sales, and operating expenses directly from Supabase.</p>
-                </div>
-            </div>
-
-            <!-- Settings View -->
+            <!-- 5. Settings & Branches View (Clean Two-Column Layout) -->
             <div id="view-settings" class="view-section hidden space-y-6">
                 <div class="erp-enter erp-delay-1">
-                    <h3 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-white">System Settings</h3>
-                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Configure company preferences, security, and database management.</p>
+                    <h3 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-white">Settings & Corporate Branches</h3>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Manage company preferences, active warehouse/store branches, account security, and JSON backups.</p>
                 </div>
-                <div class="erp-enter erp-delay-2 grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div class="bg-white dark:bg-slate-800/60 backdrop-blur-xl p-5 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-700/60 shadow-sm dark:shadow-xl space-y-4">
-                        <h4 class="font-bold text-slate-900 dark:text-white text-sm">General Preferences</h4>
-                        <div>
-                            <label for="setting-company" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Company Name</label>
-                            <input id="setting-company" type="text" autocomplete="off" value="Enterprise Global SARL" class="erp-input w-full min-h-[44px] bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-2.5 text-sm text-slate-900 dark:text-white">
+
+                <div class="erp-enter erp-delay-2 grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+                    <!-- Left Column: Company Preferences & Branches -->
+                    <div class="space-y-6">
+                        <div class="bg-white dark:bg-slate-800/60 backdrop-blur-xl p-5 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-700/60 shadow-sm dark:shadow-xl space-y-4">
+                            <h4 class="font-bold text-slate-900 dark:text-white text-base">Company Preferences</h4>
+                            <div>
+                                <label for="setting-company" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Company Name</label>
+                                <input id="setting-company" type="text" autocomplete="off" value="Enterprise Global SARL" class="erp-input w-full min-h-[44px] bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-2.5 text-sm text-slate-900 dark:text-white">
+                            </div>
+                            <div>
+                                <label for="setting-currency" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Currency Display</label>
+                                <input id="setting-currency" type="text" autocomplete="off" value="DH (Moroccan Dirham)" class="erp-input w-full min-h-[44px] bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-2.5 text-sm text-slate-900 dark:text-white">
+                            </div>
+                            <button type="button" onclick="saveCompanyPreferences()" class="ios-liquid-btn ios-liquid-primary w-full sm:w-auto min-h-[44px] px-5 py-2.5 rounded-xl text-sm font-semibold">Save Company Preferences</button>
                         </div>
-                        <div>
-                            <label for="setting-currency" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Currency Symbol</label>
-                            <input id="setting-currency" type="text" autocomplete="off" value="DH (Moroccan Dirham)" class="erp-input w-full min-h-[44px] bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-2.5 text-sm text-slate-900 dark:text-white">
+
+                        <div class="bg-white dark:bg-slate-800/60 backdrop-blur-xl p-5 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-700/60 shadow-sm dark:shadow-xl space-y-4">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                <div>
+                                    <h4 class="font-bold text-slate-900 dark:text-white text-base">Company Branches</h4>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Active commercial stores and warehouse locations.</p>
+                                </div>
+                                <button type="button" onclick="openAddModal('branches')" class="ios-liquid-btn ios-liquid-primary w-full sm:w-auto min-h-[40px] px-4 py-2 rounded-xl text-xs font-semibold inline-flex items-center justify-center gap-1.5 shrink-0 whitespace-nowrap">
+                                    <i data-lucide="plus" class="w-3.5 h-3.5"></i> Add Branch
+                                </button>
+                            </div>
+                            <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700/60">
+                                <table class="w-full text-left border-collapse">
+                                    <thead>
+                                        <tr class="bg-slate-50/90 dark:bg-slate-900/55 border-b border-slate-200 dark:border-slate-700/60 text-slate-600 dark:text-slate-300 text-xs uppercase tracking-wider font-semibold whitespace-nowrap">
+                                            <th class="px-4 py-3">Branch</th>
+                                            <th class="px-4 py-3">Location</th>
+                                            <th class="px-4 py-3">Status</th>
+                                            <th class="px-4 py-3 text-right">Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="branches-table-body" class="divide-y divide-slate-100 dark:divide-slate-700/50 text-sm"></tbody>
+                                </table>
+                            </div>
                         </div>
-                        <button onclick="showAppNotification('Settings preferences applied for this session.', 'success')" class="ios-liquid-btn ios-liquid-primary w-full sm:w-auto min-h-[44px] px-5 py-2.5 rounded-xl text-sm font-semibold">Save Settings</button>
                     </div>
 
-                    <div class="bg-white dark:bg-slate-800/60 backdrop-blur-xl p-5 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-700/60 shadow-sm dark:shadow-xl space-y-4">
-                        <h4 class="font-bold text-slate-900 dark:text-white text-sm">Security & Password</h4>
-                        <div>
-                            <label for="new-password" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">New Password</label>
-                            <input id="new-password" type="password" autocomplete="off" placeholder="Enter new secure password" class="erp-input w-full min-h-[44px] bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-2.5 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500">
+                    <!-- Right Column: Security & Database Backup/Restore -->
+                    <div class="space-y-6">
+                        <div class="bg-white dark:bg-slate-800/60 backdrop-blur-xl p-5 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-700/60 shadow-sm dark:shadow-xl space-y-4">
+                            <h4 class="font-bold text-slate-900 dark:text-white text-base">Security & Password</h4>
+                            <div>
+                                <label for="new-password" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">New Password</label>
+                                <input id="new-password" type="password" autocomplete="off" placeholder="Enter new secure password" class="erp-input w-full min-h-[44px] bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-2.5 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500">
+                            </div>
+                            <div class="flex flex-wrap items-center justify-between gap-3">
+                                <button onclick="changePassword()" class="ios-liquid-btn w-full sm:w-auto min-h-[44px] px-5 py-2.5 rounded-xl text-sm font-semibold bg-slate-900 hover:bg-slate-800 text-white dark:bg-white/10 dark:hover:bg-white/15 dark:border dark:border-white/15">Update Password</button>
+                                <button onclick="resetUserData()" class="ios-liquid-btn w-full sm:w-auto min-h-[44px] px-4 py-2.5 rounded-xl text-xs font-semibold border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 dark:border-rose-500/30 dark:bg-rose-500/15 dark:hover:bg-rose-500/25 dark:text-rose-300">Reset Current Data</button>
+                            </div>
                         </div>
-                        <button onclick="changePassword()" class="ios-liquid-btn w-full sm:w-auto min-h-[44px] px-5 py-2.5 rounded-xl text-sm font-semibold bg-slate-900 hover:bg-slate-800 text-white dark:bg-white/10 dark:hover:bg-white/15 dark:border dark:border-white/15">Update Password</button>
-                        <div class="pt-4 border-t border-slate-200 dark:border-slate-700/60 flex flex-wrap justify-between items-center gap-3">
-                            <button onclick="resetUserData()" class="ios-liquid-btn min-h-[40px] px-4 py-2 rounded-xl text-xs font-semibold border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 dark:border-rose-500/30 dark:bg-rose-500/15 dark:hover:bg-rose-500/25 dark:text-rose-300">Reset Current Data</button>
-                        </div>
-                    </div>
 
-                    <div class="bg-white dark:bg-slate-800/60 backdrop-blur-xl p-5 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-700/60 shadow-sm dark:shadow-xl space-y-4">
-                        <h4 class="font-bold text-slate-900 dark:text-white text-sm">Database Backup & Restore</h4>
-                        <p class="text-xs text-slate-500 dark:text-slate-400">Export your current database or restore it from a JSON backup.</p>
-                        <div class="flex flex-col sm:flex-row flex-wrap gap-3">
-                            <button onclick="exportDatabase()" class="ios-liquid-btn ios-liquid-primary w-full sm:w-auto min-h-[44px] px-5 py-2.5 rounded-xl text-sm font-semibold">Export Backup</button>
-                            <button onclick="document.getElementById('backup-import-file').click()" class="ios-liquid-btn w-full sm:w-auto min-h-[44px] px-5 py-2.5 rounded-xl text-sm font-semibold bg-slate-900 hover:bg-slate-800 text-white dark:bg-white/10 dark:hover:bg-white/15 dark:border dark:border-white/15">Import Backup</button>
-                            <input id="backup-import-file" type="file" autocomplete="off" accept=".json,application/json" class="hidden" onchange="importDatabase(event)">
+                        <div class="bg-white dark:bg-slate-800/60 backdrop-blur-xl p-5 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-700/60 shadow-sm dark:shadow-xl space-y-4">
+                            <h4 class="font-bold text-slate-900 dark:text-white text-base">JSON Database Backup & Restore</h4>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">Export your complete Supabase account database or restore from a JSON backup file.</p>
+                            <div class="flex flex-col sm:flex-row flex-wrap gap-3">
+                                <button onclick="exportDatabase()" class="ios-liquid-btn ios-liquid-primary w-full sm:w-auto min-h-[44px] px-5 py-2.5 rounded-xl text-sm font-semibold">Export Backup</button>
+                                <button onclick="document.getElementById('backup-import-file').click()" class="ios-liquid-btn w-full sm:w-auto min-h-[44px] px-5 py-2.5 rounded-xl text-sm font-semibold bg-slate-900 hover:bg-slate-800 text-white dark:bg-white/10 dark:hover:bg-white/15 dark:border dark:border-white/15">Import Backup</button>
+                                <input id="backup-import-file" type="file" autocomplete="off" accept=".json,application/json" class="hidden" onchange="importDatabase(event)">
+                            </div>
+                            <div class="pt-4 border-t border-slate-200 dark:border-slate-700/60 flex flex-col sm:flex-row sm:items-end gap-3">
+                                <div class="flex-1 min-w-0">
+                                    <label for="archive-type" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Archive Snapshot Frequency</label>
+                                    <select id="archive-type" class="erp-input w-full min-h-[44px] bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-2.5 text-sm text-slate-900 dark:text-white">
+                                        <option value="daily">Daily Archive Snapshot</option>
+                                        <option value="monthly">Monthly Archive Snapshot</option>
+                                    </select>
+                                </div>
+                                <button onclick="downloadArchive()" class="ios-liquid-btn w-full sm:w-auto min-h-[44px] px-4 py-2.5 rounded-xl text-xs font-semibold inline-flex items-center justify-center gap-2 whitespace-nowrap bg-slate-100 hover:bg-slate-200 text-slate-800 dark:bg-white/10 dark:hover:bg-white/15 dark:text-white border border-slate-200 dark:border-white/15">
+                                    <i data-lucide="archive" class="w-4 h-4"></i> Download Snapshot
+                                </button>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -912,7 +809,7 @@
         </div>
     </div>
 
-    <!-- Stock-In / Stock-Out Movement Modal -->
+    <!-- Stock-In / Stock-Out Movement & Order Modal -->
     <div id="movement-modal" onclick="if (event.target === this) closeMovementModal()" class="fixed inset-0 bg-slate-900/55 dark:bg-slate-950/75 backdrop-blur-md hidden flex items-center justify-center z-50 p-4 overflow-y-auto">
         <div class="erp-enter bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl rounded-2xl shadow-2xl w-[95%] max-w-md mx-auto p-5 sm:p-6 max-h-[90vh] overflow-y-auto space-y-5 border border-slate-200 dark:border-slate-700/70">
             <div class="flex justify-between items-center gap-3 border-b border-slate-200 dark:border-slate-800 pb-4">
@@ -925,7 +822,7 @@
             <div id="movement-modal-error" class="hidden rounded-xl border border-rose-200 dark:border-rose-500/30 bg-rose-50 dark:bg-rose-500/15 px-3.5 py-2.5 text-xs font-medium text-rose-700 dark:text-rose-200"></div>
             <form id="movement-form" onsubmit="submitStockMovement(event)" class="space-y-4">
                 <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/70">
-                    <button id="mov-type-in-btn" type="button" onclick="setMovementModalType('in')" class="min-h-[38px] rounded-lg text-xs font-semibold transition-all duration-200">+ Stock In (Restock)</button>
+                    <button id="mov-type-in-btn" type="button" onclick="setMovementModalType('in')" class="min-h-[38px] rounded-lg text-xs font-semibold transition-all duration-200">+ Stock In (Purchase)</button>
                     <button id="mov-type-out-btn" type="button" onclick="setMovementModalType('out')" class="min-h-[38px] rounded-lg text-xs font-semibold transition-all duration-200">- Stock Out (Sale)</button>
                 </div>
 
@@ -945,9 +842,20 @@
                     </div>
                 </div>
 
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label id="mov-party-label" for="mov-party" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Client / Supplier Name</label>
+                        <input id="mov-party" type="text" maxlength="120" autocomplete="off" placeholder="Optional client or supplier" class="erp-input w-full min-h-[44px] bg-white dark:bg-slate-950/80 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-2.5 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500">
+                    </div>
+                    <div>
+                        <label for="mov-invoice-ref" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Invoice / Order Ref</label>
+                        <input id="mov-invoice-ref" type="text" maxlength="60" autocomplete="off" placeholder="INV-1001" class="erp-input w-full min-h-[44px] bg-white dark:bg-slate-950/80 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-2.5 text-sm font-mono text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500">
+                    </div>
+                </div>
+
                 <div>
-                    <label for="mov-notes" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Reference / Notes (Optional)</label>
-                    <input id="mov-notes" type="text" maxlength="200" autocomplete="off" placeholder="Supplier delivery or client sale reference" class="erp-input w-full min-h-[44px] bg-white dark:bg-slate-950/80 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-2.5 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500">
+                    <label for="mov-notes" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Notes (Optional)</label>
+                    <input id="mov-notes" type="text" maxlength="200" autocomplete="off" placeholder="Payment terms or delivery details" class="erp-input w-full min-h-[44px] bg-white dark:bg-slate-950/80 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-2.5 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500">
                 </div>
 
                 <div id="mov-preview-box" class="rounded-xl border border-slate-200 dark:border-slate-700/70 bg-slate-50 dark:bg-slate-950/60 p-4 space-y-2 text-xs"></div>
@@ -955,6 +863,62 @@
                 <div class="flex flex-col-reverse sm:flex-row sm:justify-end gap-3 pt-3 border-t border-slate-200 dark:border-slate-800">
                     <button type="button" onclick="closeMovementModal()" class="ios-liquid-btn w-full sm:w-auto min-h-[44px] px-4 py-2 rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200">Cancel</button>
                     <button id="mov-submit-btn" type="submit" class="ios-liquid-btn ios-liquid-primary w-full sm:w-auto min-h-[44px] px-5 py-2 rounded-xl text-sm font-semibold disabled:opacity-60 disabled:cursor-not-allowed">Confirm Movement</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add / Edit Expense Modal -->
+    <div id="expense-modal" onclick="if (event.target === this) closeExpenseModal()" class="fixed inset-0 bg-slate-900/55 dark:bg-slate-950/75 backdrop-blur-md hidden flex items-center justify-center z-50 p-4 overflow-y-auto">
+        <div class="erp-enter bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl rounded-2xl shadow-2xl w-[95%] max-w-md mx-auto p-5 sm:p-6 max-h-[90vh] overflow-y-auto space-y-5 border border-slate-200 dark:border-slate-700/70">
+            <div class="flex justify-between items-center gap-3 border-b border-slate-200 dark:border-slate-800 pb-4">
+                <h3 id="expense-form-title" class="text-lg font-bold text-slate-900 dark:text-white">Add Expense</h3>
+                <button type="button" onclick="closeExpenseModal()" class="p-2 -mr-2 text-slate-400 hover:text-slate-700 dark:hover:text-white transition-all duration-300 active:scale-95" aria-label="Close expense modal"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <div id="expense-modal-error" class="hidden rounded-xl border border-rose-200 dark:border-rose-500/30 bg-rose-50 dark:bg-rose-500/15 px-3.5 py-2.5 text-xs font-medium text-rose-700 dark:text-rose-200"></div>
+            <form id="expense-form" onsubmit="saveExpense(event)" class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="expense-amount" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Amount (DH)</label>
+                        <input id="expense-amount" type="number" autocomplete="off" min="0.01" step="0.01" required inputmode="decimal" placeholder="0.00" class="erp-input w-full min-h-[44px] bg-white dark:bg-slate-950/80 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-2.5 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 tabular-nums">
+                    </div>
+                    <div>
+                        <label for="expense-date" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Date</label>
+                        <input id="expense-date" type="date" autocomplete="off" required class="erp-input w-full min-h-[44px] bg-white dark:bg-slate-950/80 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-2.5 text-sm text-slate-900 dark:text-white tabular-nums">
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="expense-category" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Category</label>
+                        <select id="expense-category" required class="erp-input w-full min-h-[44px] bg-white dark:bg-slate-950/80 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-2.5 text-sm text-slate-900 dark:text-white">
+                            <option value="">Select category</option>
+                            <option value="water">Water</option>
+                            <option value="electricity">Electricity</option>
+                            <option value="rent">Rent</option>
+                            <option value="salaries">Salaries</option>
+                            <option value="transport">Transport</option>
+                            <option value="supplies">Supplies</option>
+                            <option value="maintenance">Maintenance</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="expense-payment-method" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Payment Method</label>
+                        <select id="expense-payment-method" required class="erp-input w-full min-h-[44px] bg-white dark:bg-slate-950/80 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-2.5 text-sm text-slate-900 dark:text-white">
+                            <option value="">Select payment method</option>
+                            <option value="cash">Cash</option>
+                            <option value="bank transfer">Bank Transfer</option>
+                            <option value="card">Card</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label for="expense-description" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Description or Notes</label>
+                    <textarea id="expense-description" rows="2" maxlength="500" placeholder="Optional details about this expense" class="erp-input w-full bg-white dark:bg-slate-950/80 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-2.5 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500"></textarea>
+                </div>
+                <div class="flex flex-col-reverse sm:flex-row sm:justify-end gap-3 pt-3 border-t border-slate-200 dark:border-slate-800">
+                    <button type="button" onclick="closeExpenseModal()" class="ios-liquid-btn w-full sm:w-auto min-h-[44px] px-4 py-2 rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200">Cancel</button>
+                    <button id="expense-submit" type="submit" class="ios-liquid-btn ios-liquid-primary w-full sm:w-auto min-h-[44px] px-5 py-2 rounded-xl text-sm font-semibold disabled:opacity-60 disabled:cursor-not-allowed">Add Expense</button>
                 </div>
             </form>
         </div>
@@ -1076,18 +1040,17 @@
         let currentUser = null;
         let currentUserId = null;
         const LOW_STOCK_THRESHOLD = 10;
-        const dataModules = ['inventory', 'sales', 'orders', 'branches', 'expenses', 'movements'];
+        const dataModules = ['inventory', 'movements', 'expenses', 'branches', 'settings'];
         const loadedRecordIds = Object.fromEntries(dataModules.map(module => [module, new Set()]));
         const expenseCategories = ['electricity', 'water', 'rent', 'transport', 'supplies', 'salaries', 'maintenance', 'other'];
         const expensePaymentMethods = ['cash', 'bank transfer', 'card'];
 
         const appData = {
             inventory: [],
-            sales: [],
-            orders: [],
-            branches: [],
+            movements: [],
             expenses: [],
-            movements: []
+            branches: [],
+            settings: []
         };
 
         let currentEditContext = { section: null, index: null, mode: 'edit' };
@@ -1101,8 +1064,31 @@
             if (typeof value === 'number') {
                 return Number.isFinite(value) ? value : fallback;
             }
-            const cleaned = String(value ?? '').replace(/,/g, '').replace(/[^0-9.-]+/g, '');
-            const parsed = parseFloat(cleaned);
+            let str = String(value ?? '').trim();
+            if (!str) return fallback;
+            str = str.replace(/\s+/g, '').replace(/[^0-9.,-]+/g, '');
+            if (!str) return fallback;
+
+            const lastComma = str.lastIndexOf(',');
+            const lastDot = str.lastIndexOf('.');
+            if (lastComma !== -1 && lastDot !== -1) {
+                if (lastComma > lastDot) {
+                    str = str.replace(/\./g, '').replace(',', '.');
+                } else {
+                    str = str.replace(/,/g, '');
+                }
+            } else if (lastComma !== -1) {
+                const afterComma = str.slice(lastComma + 1);
+                if (afterComma.length <= 2 || str.indexOf(',') !== lastComma) {
+                    str = afterComma.length <= 2
+                        ? str.replace(/,/g, (m, offset) => (offset === lastComma ? '.' : ''))
+                        : str.replace(/,/g, '');
+                } else {
+                    str = str.replace(/,/g, '');
+                }
+            }
+
+            const parsed = parseFloat(str);
             return Number.isFinite(parsed) ? parsed : fallback;
         }
 
@@ -1118,13 +1104,20 @@
         }
 
         function getNormalizedProduct(item) {
-            const qty = Math.max(0, Math.round(parseNumericValue(item?.qty, 0)));
-            const sellingPrice = item?.selling_price !== undefined && item?.selling_price !== null && item?.selling_price !== ''
-                ? Math.max(0, parseNumericValue(item.selling_price, 0))
-                : Math.max(0, parseNumericValue(item?.price, 0));
-            const costPrice = item?.cost_price !== undefined && item?.cost_price !== null && item?.cost_price !== ''
-                ? Math.max(0, parseNumericValue(item.cost_price, 0))
+            const rawQty = item?.qty ?? item?.quantity ?? item?.stock ?? 0;
+            const qty = Math.max(0, Math.round(parseNumericValue(rawQty, 0)));
+
+            const rawSell = item?.selling_price ?? item?.sellingPrice ?? item?.price;
+            const sellingPrice = rawSell !== undefined && rawSell !== null && String(rawSell).trim() !== ''
+                ? Math.max(0, parseNumericValue(rawSell, 0))
                 : 0;
+
+            const rawCost = item?.cost_price ?? item?.costPrice ?? item?.purchase_price ?? item?.cost;
+            const hasCostPrice = rawCost !== undefined && rawCost !== null && String(rawCost).trim() !== '';
+            const costPrice = hasCostPrice
+                ? Math.max(0, parseNumericValue(rawCost, 0))
+                : 0;
+
             const unitProfit = sellingPrice - costPrice;
             const marginPct = sellingPrice > 0 ? (unitProfit / sellingPrice) * 100 : 0;
             return {
@@ -1133,6 +1126,7 @@
                 qty,
                 costPrice,
                 sellingPrice,
+                hasCostPrice,
                 unitProfit,
                 marginPct
             };
@@ -1491,8 +1485,9 @@
 
         function switchView(viewName) {
             toggleMobileSidebar(false);
+            const targetName = document.getElementById(`view-${viewName}`) ? viewName : 'reports';
             document.querySelectorAll('.view-section').forEach(el => el.classList.add('hidden'));
-            const activeView = document.getElementById(`view-${viewName}`);
+            const activeView = document.getElementById(`view-${targetName}`);
             activeView.classList.remove('hidden');
 
             // Replay staggered GPU-accelerated entrance cleanly on view change
@@ -1501,52 +1496,40 @@
                 void el.offsetWidth;
                 el.classList.add('erp-enter');
             });
-            
+
             document.querySelectorAll('aside nav button').forEach(btn => {
                 btn.classList.remove('erp-nav-active', 'text-white');
                 btn.classList.add('border-transparent', 'text-slate-600', 'hover:text-slate-900', 'hover:bg-slate-100', 'dark:text-slate-400', 'dark:hover:text-white', 'dark:hover:bg-white/5');
             });
-            const activeNav = document.getElementById(`nav-${viewName}`);
+            const activeNav = document.getElementById(`nav-${targetName}`);
             if (activeNav) {
                 activeNav.classList.add('erp-nav-active', 'text-white');
                 activeNav.classList.remove('border-transparent', 'text-slate-600', 'hover:text-slate-900', 'hover:bg-slate-100', 'dark:text-slate-400', 'dark:hover:text-white', 'dark:hover:bg-white/5');
             }
 
             const viewMeta = {
+                reports: {
+                    title: 'Profit Analytics',
+                    subtitle: 'Executive financial KPIs, Sales vs. Net Profit trends, and warehouse alerts in DH.'
+                },
                 inventory: {
-                    title: 'Inventory & Stock',
+                    title: 'Inventory & Products',
                     subtitle: 'Manage product cost, selling price, profit margins, and warehouse stock in DH.'
                 },
                 movements: {
-                    title: 'Stock Movements',
-                    subtitle: 'Log and audit warehouse Stock-In restocks and Stock-Out sales.'
-                },
-                reports: {
-                    title: 'Profit Analytics',
-                    subtitle: 'Financial KPIs, Sales vs. Net Profit trends, and Top Profitable Products.'
-                },
-                sales: {
-                    title: 'Sales Management',
-                    subtitle: 'Track commercial transactions, invoices, and total revenue.'
-                },
-                orders: {
-                    title: 'Client Orders',
-                    subtitle: 'Monitor client order pipelines and fulfillment totals.'
-                },
-                branches: {
-                    title: 'Company Branches',
-                    subtitle: 'Oversee commercial locations and branch operational status.'
+                    title: 'Stock Movements & Orders',
+                    subtitle: 'Unified log for Stock-In restocks and Stock-Out client sales with invoice references.'
                 },
                 expenses: {
                     title: 'Expenses',
                     subtitle: 'Record, categorize, and analyze business spending in DH.'
                 },
                 settings: {
-                    title: 'System Settings',
-                    subtitle: 'Configure company preferences, security, and backups.'
+                    title: 'Settings & Branches',
+                    subtitle: 'Manage company preferences, corporate branches, security, and backups.'
                 }
             };
-            const meta = viewMeta[viewName] || { title: 'Dashboard', subtitle: '' };
+            const meta = viewMeta[targetName] || viewMeta.reports;
             document.getElementById('page-title').innerText = meta.title;
             const subtitleEl = document.getElementById('page-subtitle');
             if (subtitleEl) subtitleEl.innerText = meta.subtitle;
@@ -1622,39 +1605,63 @@
             const stockOutMovements = appData.movements.filter(m => m.type === 'out');
             const stockInMovements = appData.movements.filter(m => m.type === 'in');
 
-            const stockOutRevenue = stockOutMovements.reduce((sum, m) => sum + parseNumericValue(m.totalRevenue, 0), 0);
-            const stockOutCOGS = stockOutMovements.reduce((sum, m) => sum + parseNumericValue(m.totalCost, 0), 0);
+            const stockOutRevenue = stockOutMovements.reduce((sum, m) => {
+                const qty = parseNumericValue(m.quantity, 0);
+                const rev = m.totalRevenue !== undefined ? parseNumericValue(m.totalRevenue, 0) : qty * parseNumericValue(m.unitPrice, 0);
+                return sum + rev;
+            }, 0);
+            const stockOutCOGS = stockOutMovements.reduce((sum, m) => {
+                const qty = parseNumericValue(m.quantity, 0);
+                const cost = m.totalCost !== undefined ? parseNumericValue(m.totalCost, 0) : qty * parseNumericValue(m.unitCost, 0);
+                return sum + cost;
+            }, 0);
             const stockOutUnits = stockOutMovements.reduce((sum, m) => sum + parseNumericValue(m.quantity, 0), 0);
+            const grossProfit = stockOutMovements.reduce((sum, m) => {
+                const qty = parseNumericValue(m.quantity, 0);
+                const rev = m.totalRevenue !== undefined ? parseNumericValue(m.totalRevenue, 0) : qty * parseNumericValue(m.unitPrice, 0);
+                const cost = m.totalCost !== undefined ? parseNumericValue(m.totalCost, 0) : qty * parseNumericValue(m.unitCost, 0);
+                const profit = m.totalProfit !== undefined ? parseNumericValue(m.totalProfit, rev - cost) : (rev - cost);
+                return sum + profit;
+            }, 0);
 
             const stockInSpend = stockInMovements.reduce((sum, m) => sum + parseNumericValue(m.totalCost, 0), 0);
             const stockInUnits = stockInMovements.reduce((sum, m) => sum + parseNumericValue(m.quantity, 0), 0);
 
-            const manualSalesRevenue = appData.sales.reduce((sum, s) => sum + parseNumericValue(s.amount, 0), 0);
             const operatingExpenses = appData.expenses.reduce((sum, e) => sum + parseNumericValue(e.amount, 0), 0);
-
-            const totalRevenue = stockOutRevenue + manualSalesRevenue;
+            const totalRevenue = stockOutRevenue;
             const totalCostAndExpenses = stockOutCOGS + operatingExpenses;
-            const manualEstimatedProfit = manualSalesRevenue * 0.35;
-            const netProfit = (stockOutRevenue - stockOutCOGS) + manualEstimatedProfit - operatingExpenses;
+            const grossMarginPct = totalRevenue > 0 ? (grossProfit / totalRevenue) * 100 : 0;
+            const netProfit = grossProfit - operatingExpenses;
             const netMarginPct = totalRevenue > 0 ? (netProfit / totalRevenue) * 100 : 0;
 
             let inventoryCostValue = 0;
             let inventoryRetailValue = 0;
-            let lowStockCount = 0;
-            appData.inventory.forEach(item => {
+            let totalUnitsInStock = 0;
+            let uncostedSkuCount = 0;
+            const lowStockProducts = [];
+
+            appData.inventory.forEach((item, index) => {
                 const p = getNormalizedProduct(item);
                 inventoryCostValue += p.qty * p.costPrice;
                 inventoryRetailValue += p.qty * p.sellingPrice;
-                if (p.qty < LOW_STOCK_THRESHOLD) lowStockCount++;
+                totalUnitsInStock += p.qty;
+                if (p.qty > 0 && p.costPrice === 0) uncostedSkuCount++;
+                if (p.qty < LOW_STOCK_THRESHOLD) {
+                    lowStockProducts.push({ item, index, product: p });
+                }
             });
+
+            lowStockProducts.sort((a, b) => a.product.qty - b.product.qty);
 
             return {
                 stockOutRevenue,
                 stockOutCOGS,
                 stockOutUnits,
+                stockOutCount: stockOutMovements.length,
                 stockInSpend,
                 stockInUnits,
-                manualSalesRevenue,
+                grossProfit,
+                grossMarginPct,
                 operatingExpenses,
                 totalRevenue,
                 totalCostAndExpenses,
@@ -1662,7 +1669,10 @@
                 netMarginPct,
                 inventoryCostValue,
                 inventoryRetailValue,
-                lowStockCount
+                totalUnitsInStock,
+                uncostedSkuCount,
+                lowStockProducts,
+                lowStockCount: lowStockProducts.length
             };
         }
 
@@ -1683,7 +1693,6 @@
                 monthlyBtn.className = `px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all duration-200 whitespace-nowrap ${analyticsPeriod === 'monthly' ? activeCls : inactiveCls}`;
             }
 
-            // Build period buckets (Daily: last 7 days, Monthly: last 6 months)
             const buckets = [];
             const now = new Date();
             if (analyticsPeriod === 'daily') {
@@ -1717,15 +1726,12 @@
             buckets.forEach(bucket => {
                 appData.movements.forEach(mov => {
                     if (mov.type === 'out' && matchBucket(mov.date, bucket.key)) {
-                        bucket.revenue += parseNumericValue(mov.totalRevenue, 0);
-                        bucket.profit += parseNumericValue(mov.totalProfit, 0);
-                    }
-                });
-                appData.sales.forEach(sale => {
-                    if (matchBucket(sale.date, bucket.key)) {
-                        const amt = parseNumericValue(sale.amount, 0);
-                        bucket.revenue += amt;
-                        bucket.profit += amt * 0.35;
+                        const qty = parseNumericValue(mov.quantity, 0);
+                        const rev = mov.totalRevenue !== undefined ? parseNumericValue(mov.totalRevenue, 0) : qty * parseNumericValue(mov.unitPrice, 0);
+                        const cost = mov.totalCost !== undefined ? parseNumericValue(mov.totalCost, 0) : qty * parseNumericValue(mov.unitCost, 0);
+                        const gp = mov.totalProfit !== undefined ? parseNumericValue(mov.totalProfit, rev - cost) : (rev - cost);
+                        bucket.revenue += rev;
+                        bucket.profit += gp;
                     }
                 });
                 appData.expenses.forEach(exp => {
@@ -1759,6 +1765,34 @@
                 }).join('');
             }
 
+            // Low Stock Alerts Widget
+            const lowStockEl = document.getElementById('low-stock-alerts-list');
+            if (lowStockEl) {
+                if (summary.lowStockProducts.length === 0) {
+                    lowStockEl.innerHTML = appData.inventory.length > 0
+                        ? `<p class="text-xs text-emerald-600 dark:text-emerald-400 font-medium py-3 text-center">All ${appData.inventory.length} products are stocked at or above ${LOW_STOCK_THRESHOLD} units.</p>`
+                        : `<p class="text-xs text-slate-500 dark:text-slate-400 py-3 text-center">No inventory products added yet.</p>`;
+                } else {
+                    lowStockEl.innerHTML = summary.lowStockProducts.slice(0, 6).map(({ index, product }) => {
+                        const isOut = product.qty === 0;
+                        const badgeClass = isOut
+                            ? 'bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-500/15 dark:text-rose-300 dark:border-rose-400/25'
+                            : 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-400/25';
+                        return `
+                            <div class="flex items-center justify-between gap-2.5 py-2 border-b last:border-b-0 border-slate-100 dark:border-slate-700/50">
+                                <div class="min-w-0">
+                                    <p class="text-xs font-semibold text-slate-900 dark:text-slate-100 truncate">${escapeExpenseText(formatTitleCase(product.name))}</p>
+                                    <span class="mt-1 inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-mono font-semibold border tabular-nums ${badgeClass}">${isOut ? 'Out of Stock' : `${product.qty} left`}</span>
+                                </div>
+                                <button type="button" onclick="openMovementModal('in', ${index})" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/80 hover:bg-emerald-100 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-400/25 dark:hover:bg-emerald-500/25 transition-all duration-200 shrink-0">
+                                    <i data-lucide="arrow-down-left" class="w-3 h-3"></i> Restock
+                                </button>
+                            </div>
+                        `;
+                    }).join('');
+                }
+            }
+
             // Top Most Profitable Products
             const topEl = document.getElementById('top-profitable-products');
             const topSubEl = document.getElementById('top-products-subtitle');
@@ -1768,15 +1802,19 @@
                     if (mov.type !== 'out') return;
                     const key = mov.productName || String(mov.productId || 'Unknown');
                     const cur = realizedByProduct.get(key) || { name: key, unitsSold: 0, profit: 0, revenue: 0 };
-                    cur.unitsSold += parseNumericValue(mov.quantity, 0);
-                    cur.profit += parseNumericValue(mov.totalProfit, 0);
-                    cur.revenue += parseNumericValue(mov.totalRevenue, 0);
+                    const qty = parseNumericValue(mov.quantity, 0);
+                    const rev = mov.totalRevenue !== undefined ? parseNumericValue(mov.totalRevenue, 0) : qty * parseNumericValue(mov.unitPrice, 0);
+                    const cost = mov.totalCost !== undefined ? parseNumericValue(mov.totalCost, 0) : qty * parseNumericValue(mov.unitCost, 0);
+                    const gp = mov.totalProfit !== undefined ? parseNumericValue(mov.totalProfit, rev - cost) : (rev - cost);
+                    cur.unitsSold += qty;
+                    cur.profit += gp;
+                    cur.revenue += rev;
                     realizedByProduct.set(key, cur);
                 });
 
                 const realizedList = [...realizedByProduct.values()].sort((a, b) => b.profit - a.profit).slice(0, 5);
                 if (realizedList.length > 0) {
-                    if (topSubEl) topSubEl.textContent = 'Ranked by realized profit earned from Stock-Out sales.';
+                    if (topSubEl) topSubEl.textContent = 'Ranked by realized gross profit from Stock-Out sales.';
                     const maxProfit = Math.max(...realizedList.map(x => Math.max(0, x.profit)), 1);
                     topEl.innerHTML = realizedList.map((item, idx) => {
                         const margin = item.revenue > 0 ? (item.profit / item.revenue) * 100 : 0;
@@ -1826,20 +1864,32 @@
                 }
             }
 
-            // Update Reports KPIs
-            document.getElementById('rep-sales-revenue').innerText = formatDH(summary.totalRevenue);
-            document.getElementById('rep-total-costs').innerText = formatDH(summary.totalCostAndExpenses);
-            document.getElementById('rep-net-profit').innerText = formatDH(summary.netProfit);
-            document.getElementById('rep-inventory-value').innerText = formatDH(summary.inventoryCostValue);
+            // Update Reports 4 Primary KPIs & Inventory Value
+            const revEl = document.getElementById('rep-sales-revenue');
+            const revSub = document.getElementById('rep-sales-sub');
+            const gpEl = document.getElementById('rep-gross-profit');
+            const gpSub = document.getElementById('rep-gross-sub');
+            const expEl = document.getElementById('rep-total-expenses');
+            const expSub = document.getElementById('rep-expenses-sub');
+            const netEl = document.getElementById('rep-net-profit');
+            const netSub = document.getElementById('rep-profit-sub');
+            const invValEl = document.getElementById('rep-inventory-value');
 
-            const salesSub = document.getElementById('rep-sales-sub');
-            if (salesSub) salesSub.innerText = `${summary.stockOutUnits} units sold · ${appData.sales.length} invoices`;
-            const costsSub = document.getElementById('rep-costs-sub');
-            if (costsSub) costsSub.innerText = `COGS: ${formatDH(summary.stockOutCOGS)} · Exp: ${formatDH(summary.operatingExpenses)}`;
-            const profitSub = document.getElementById('rep-profit-sub');
-            if (profitSub) profitSub.innerText = `${summary.netMarginPct.toFixed(1)}% net margin`;
-            const invSub = document.getElementById('rep-inventory-sub');
-            if (invSub) invSub.innerText = `${appData.inventory.length} SKUs · Retail: ${formatDH(summary.inventoryRetailValue)}`;
+            if (revEl) revEl.innerText = formatDH(summary.totalRevenue);
+            if (revSub) revSub.innerText = `${summary.stockOutUnits} units sold · ${summary.stockOutCount} sale${summary.stockOutCount === 1 ? '' : 's'}`;
+            if (gpEl) {
+                gpEl.innerText = formatDH(summary.grossProfit);
+                gpEl.className = `text-2xl sm:text-3xl font-bold font-mono tabular-nums ${summary.grossProfit >= 0 ? 'text-indigo-600 dark:text-indigo-400' : 'text-rose-600 dark:text-rose-400'}`;
+            }
+            if (gpSub) gpSub.innerText = `${summary.grossMarginPct.toFixed(1)}% margin · COGS ${formatDH(summary.stockOutCOGS)}`;
+            if (expEl) expEl.innerText = formatDH(summary.operatingExpenses);
+            if (expSub) expSub.innerText = `${appData.expenses.length} recorded expense${appData.expenses.length === 1 ? '' : 's'}`;
+            if (netEl) {
+                netEl.innerText = formatDH(summary.netProfit);
+                netEl.className = `text-2xl sm:text-3xl font-bold font-mono tabular-nums ${summary.netProfit >= 0 ? 'text-cyan-600 dark:text-cyan-400' : 'text-rose-600 dark:text-rose-400'}`;
+            }
+            if (netSub) netSub.innerText = `${summary.netMarginPct.toFixed(1)}% net margin (Gross Profit − Expenses)`;
+            if (invValEl) invValEl.innerText = formatDH(summary.inventoryCostValue);
         }
 
         function renderMovementsTable() {
@@ -1854,7 +1904,7 @@
             if (unitsInEl) unitsInEl.innerText = `${summary.stockInUnits} units restocked`;
             if (totalOutEl) totalOutEl.innerText = formatDH(summary.stockOutRevenue);
             if (unitsOutEl) unitsOutEl.innerText = `${summary.stockOutUnits} units sold`;
-            if (totalProfitEl) totalProfitEl.innerText = formatDH(summary.stockOutRevenue - summary.stockOutCOGS);
+            if (totalProfitEl) totalProfitEl.innerText = formatDH(summary.grossProfit);
 
             const searchEl = document.getElementById('movement-search');
             const filterEl = document.getElementById('movement-filter-type');
@@ -1864,7 +1914,7 @@
             const indexed = appData.movements
                 .map((mov, index) => ({ mov, index }))
                 .filter(({ mov }) => {
-                    const text = `${mov.productName || ''} ${mov.notes || ''} ${mov.type || ''}`.toLowerCase();
+                    const text = `${mov.productName || ''} ${mov.partyName || ''} ${mov.invoiceRef || ''} ${mov.notes || ''} ${mov.type || ''}`.toLowerCase();
                     return (!query || text.includes(query)) && (!typeFilter || mov.type === typeFilter);
                 })
                 .sort((a, b) => String(b.mov.timestamp || b.mov.date || '').localeCompare(String(a.mov.timestamp || a.mov.date || '')));
@@ -1875,7 +1925,7 @@
             if (indexed.length === 0) {
                 tbody.innerHTML = `
                     <tr>
-                        <td colspan="9" class="px-6 py-12 text-center">
+                        <td colspan="10" class="px-6 py-12 text-center">
                             <div class="max-w-sm mx-auto space-y-3">
                                 <p class="text-sm text-slate-500 dark:text-slate-400">No Stock-In or Stock-Out movements recorded yet.</p>
                                 <div class="flex flex-wrap justify-center gap-2">
@@ -1901,18 +1951,21 @@
                 const typeBadge = isIn
                     ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/80 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-400/25"><i data-lucide="arrow-down-left" class="w-3 h-3"></i> Stock In</span>`
                     : `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200/80 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-400/25"><i data-lucide="arrow-up-right" class="w-3 h-3"></i> Stock Out</span>`;
+                const refText = mov.invoiceRef ? String(mov.invoiceRef).toUpperCase() : '—';
+                const partyText = mov.partyName ? formatTitleCase(mov.partyName) : (mov.notes ? formatTitleCase(mov.notes) : '—');
 
                 return `
                     <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-700/30 transition-colors duration-200 whitespace-nowrap">
-                        <td class="px-6 py-4 font-mono tabular-nums text-xs text-slate-600 dark:text-slate-300">${escapeExpenseText(formattedTime)}</td>
-                        <td class="px-6 py-4">${typeBadge}</td>
-                        <td class="px-6 py-4 font-semibold text-slate-900 dark:text-slate-100">${escapeExpenseText(formatTitleCase(mov.productName))}</td>
-                        <td class="px-6 py-4 text-right font-mono tabular-nums font-bold ${isIn ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-600 dark:text-amber-400'}">${isIn ? '+' : '-'}${qty}</td>
-                        <td class="px-6 py-4 text-right font-mono tabular-nums text-slate-600 dark:text-slate-300">${formatDH(unitRate)}</td>
-                        <td class="px-6 py-4 text-right font-mono tabular-nums font-semibold text-slate-900 dark:text-white">${formatDH(totalVal)}</td>
-                        <td class="px-6 py-4 text-right font-mono tabular-nums font-bold ${isIn ? 'text-slate-400 dark:text-slate-500' : (profitVal >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400')}">${isIn ? '—' : formatSignedDH(profitVal)}</td>
-                        <td class="px-6 py-4 text-slate-500 dark:text-slate-400 max-w-xs truncate">${escapeExpenseText(mov.notes ? formatTitleCase(mov.notes) : '—')}</td>
-                        <td class="px-6 py-4 text-right">
+                        <td class="px-5 py-4 font-mono tabular-nums text-xs text-slate-600 dark:text-slate-300">${escapeExpenseText(formattedTime)}</td>
+                        <td class="px-5 py-4">${typeBadge}</td>
+                        <td class="px-5 py-4 font-mono text-xs font-semibold text-slate-700 dark:text-slate-200">${escapeExpenseText(refText)}</td>
+                        <td class="px-5 py-4 text-slate-600 dark:text-slate-300 max-w-[180px] truncate">${escapeExpenseText(partyText)}</td>
+                        <td class="px-5 py-4 font-semibold text-slate-900 dark:text-slate-100">${escapeExpenseText(formatTitleCase(mov.productName))}</td>
+                        <td class="px-5 py-4 text-right font-mono tabular-nums font-bold ${isIn ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-600 dark:text-amber-400'}">${isIn ? '+' : '-'}${qty}</td>
+                        <td class="px-5 py-4 text-right font-mono tabular-nums text-slate-600 dark:text-slate-300">${formatDH(unitRate)}</td>
+                        <td class="px-5 py-4 text-right font-mono tabular-nums font-semibold text-slate-900 dark:text-white">${formatDH(totalVal)}</td>
+                        <td class="px-5 py-4 text-right font-mono tabular-nums font-bold ${isIn ? 'text-slate-400 dark:text-slate-500' : (profitVal >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400')}">${isIn ? '—' : formatSignedDH(profitVal)}</td>
+                        <td class="px-5 py-4 text-right">
                             <button type="button" onclick="deleteMovement(${index})" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200/80 hover:bg-rose-100 dark:bg-rose-500/15 dark:text-rose-300 dark:border-rose-400/25 dark:hover:bg-rose-500/25 transition-all duration-200 hover:-translate-y-0.5 active:scale-95">
                                 <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
                                 <span>Delete</span>
@@ -1927,30 +1980,37 @@
             const summary = computeFinancialSummary();
 
             // Update Inventory top KPI bar
-            const invRev = document.getElementById('inv-kpi-revenue');
-            const invRevSub = document.getElementById('inv-kpi-revenue-sub');
-            const invCost = document.getElementById('inv-kpi-cost');
-            const invCostSub = document.getElementById('inv-kpi-cost-sub');
-            const invProfit = document.getElementById('inv-kpi-profit');
-            const invProfitSub = document.getElementById('inv-kpi-profit-sub');
             const invVal = document.getElementById('inv-kpi-value');
             const invValSub = document.getElementById('inv-kpi-value-sub');
+            const invSkus = document.getElementById('inv-kpi-skus');
+            const invUnits = document.getElementById('inv-kpi-units');
+            const invLow = document.getElementById('inv-kpi-low-stock');
+            const invLowSub = document.getElementById('inv-kpi-low-sub');
+            const invGross = document.getElementById('inv-kpi-gross-profit');
+            const invGrossSub = document.getElementById('inv-kpi-gross-sub');
 
-            if (invRev) invRev.innerText = formatDH(summary.totalRevenue);
-            if (invRevSub) invRevSub.innerText = `${summary.stockOutUnits} units sold`;
-            if (invCost) invCost.innerText = formatDH(summary.totalCostAndExpenses);
-            if (invCostSub) invCostSub.innerText = `COGS ${formatDH(summary.stockOutCOGS)} · Exp ${formatDH(summary.operatingExpenses)}`;
-            if (invProfit) {
-                invProfit.innerText = formatDH(summary.netProfit);
-                invProfit.className = `mt-2 text-2xl font-bold font-mono tabular-nums ${summary.netProfit >= 0 ? 'text-cyan-600 dark:text-cyan-400' : 'text-rose-600 dark:text-rose-400'}`;
-            }
-            if (invProfitSub) invProfitSub.innerText = `${summary.netMarginPct.toFixed(1)}% net margin`;
             if (invVal) invVal.innerText = formatDH(summary.inventoryCostValue);
             if (invValSub) {
-                invValSub.innerText = summary.lowStockCount > 0
-                    ? `${summary.lowStockCount} low-stock alert${summary.lowStockCount === 1 ? '' : 's'} (<10)`
+                invValSub.innerText = summary.uncostedSkuCount > 0
+                    ? `Retail: ${formatDH(summary.inventoryRetailValue)} · ${summary.uncostedSkuCount} missing Cost Price`
                     : `Retail value: ${formatDH(summary.inventoryRetailValue)}`;
             }
+            if (invSkus) invSkus.innerText = `${appData.inventory.length} SKU${appData.inventory.length === 1 ? '' : 's'}`;
+            if (invUnits) invUnits.innerText = `${summary.totalUnitsInStock} units in stock`;
+            if (invLow) {
+                invLow.innerText = String(summary.lowStockCount);
+                invLow.className = `mt-2 text-2xl font-bold font-mono tabular-nums ${summary.lowStockCount > 0 ? 'text-amber-600 dark:text-amber-400' : 'text-emerald-600 dark:text-emerald-400'}`;
+            }
+            if (invLowSub) {
+                invLowSub.innerText = summary.lowStockCount > 0
+                    ? `${summary.lowStockCount} product${summary.lowStockCount === 1 ? '' : 's'} below ${LOW_STOCK_THRESHOLD} units`
+                    : 'All products well stocked';
+            }
+            if (invGross) {
+                invGross.innerText = formatDH(summary.grossProfit);
+                invGross.className = `mt-2 text-2xl font-bold font-mono tabular-nums ${summary.grossProfit >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}`;
+            }
+            if (invGrossSub) invGrossSub.innerText = `${summary.stockOutUnits} units sold · ${summary.grossMarginPct.toFixed(1)}% margin`;
 
             document.getElementById('inventory-table-body').innerHTML = appData.inventory.length
                 ? appData.inventory.map((item, idx) => {
@@ -1960,6 +2020,9 @@
                         : (p.qty < LOW_STOCK_THRESHOLD
                             ? `<span class="ml-2 inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-700 border border-amber-200 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-400/25">Low Stock</span>`
                             : '');
+                    const costCell = (!p.hasCostPrice || (p.costPrice === 0 && p.sellingPrice > 0))
+                        ? `<button type="button" onclick="openEditModal('inventory', ${idx})" class="inline-flex items-center gap-1.5 text-amber-600 dark:text-amber-400 hover:underline font-mono tabular-nums" title="Click to enter Cost Price">${formatDH(p.costPrice)} <span class="font-sans text-[10px] font-semibold px-1.5 py-0.5 rounded bg-amber-50 dark:bg-amber-500/15 border border-amber-200 dark:border-amber-400/25">Set Cost</span></button>`
+                        : `<span class="font-mono tabular-nums text-slate-600 dark:text-slate-300">${formatDH(p.costPrice)}</span>`;
                     const profitTone = p.unitProfit >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400';
                     const marginBadgeTone = p.marginPct >= 25
                         ? 'bg-emerald-50 text-emerald-700 border-emerald-200/80 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-400/25'
@@ -1971,7 +2034,7 @@
                         <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-700/30 transition-colors duration-200 whitespace-nowrap">
                             <td class="px-6 py-4 font-semibold text-slate-900 dark:text-slate-100">${escapeExpenseText(formatTitleCase(p.name))}</td>
                             <td class="px-6 py-4 text-right font-mono tabular-nums text-slate-700 dark:text-slate-200 font-medium">${p.qty} <span class="font-sans text-xs text-slate-400">units</span>${stockBadge}</td>
-                            <td class="px-6 py-4 text-right font-mono tabular-nums text-slate-600 dark:text-slate-300">${formatDH(p.costPrice)}</td>
+                            <td class="px-6 py-4 text-right">${costCell}</td>
                             <td class="px-6 py-4 text-right font-mono tabular-nums font-semibold text-slate-900 dark:text-white">${formatDH(p.sellingPrice)}</td>
                             <td class="px-6 py-4 text-right font-mono tabular-nums font-bold ${profitTone}">${formatSignedDH(p.unitProfit)}</td>
                             <td class="px-6 py-4 text-right"><span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-mono font-semibold border tabular-nums ${marginBadgeTone}">${p.marginPct.toFixed(1)}%</span></td>
@@ -1981,40 +2044,28 @@
                 }).join('')
                 : renderEmptyTableRow(7, 'No products in your inventory yet.', 'inventory');
 
-            document.getElementById('sales-table-body').innerHTML = appData.sales.length
-                ? appData.sales.map((item, idx) => `
-                    <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-700/30 transition-colors duration-200 whitespace-nowrap">
-                        <td class="px-6 py-4 font-mono font-semibold text-slate-900 dark:text-slate-100">${escapeExpenseText(String(item.id || '').toUpperCase())}</td>
-                        <td class="px-6 py-4 font-mono tabular-nums text-slate-600 dark:text-slate-300">${escapeExpenseText(item.date)}</td>
-                        <td class="px-6 py-4 text-right font-mono tabular-nums text-emerald-600 dark:text-emerald-400 font-bold">${escapeExpenseText(item.amount)}</td>
-                        <td class="px-6 py-4 text-right">${renderActionButtons(`openEditModal('sales', ${idx})`, `deleteRow('sales', ${idx})`)}</td>
-                    </tr>
-                `).join('')
-                : renderEmptyTableRow(4, 'No manual sales invoices recorded yet.', 'sales');
-
-            document.getElementById('orders-table-body').innerHTML = appData.orders.length
-                ? appData.orders.map((item, idx) => `
-                    <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-700/30 transition-colors duration-200 whitespace-nowrap">
-                        <td class="px-6 py-4 font-mono font-semibold text-slate-900 dark:text-slate-100">${escapeExpenseText(String(item.id || '').toUpperCase())}</td>
-                        <td class="px-6 py-4 text-slate-700 dark:text-slate-200 font-medium">${escapeExpenseText(formatTitleCase(item.client))}</td>
-                        <td class="px-6 py-4 text-right font-mono tabular-nums text-emerald-600 dark:text-emerald-400 font-bold">${escapeExpenseText(item.total)}</td>
-                        <td class="px-6 py-4 text-right">${renderActionButtons(`openEditModal('orders', ${idx})`, `deleteRow('orders', ${idx})`)}</td>
-                    </tr>
-                `).join('')
-                : renderEmptyTableRow(4, 'No client orders created yet.', 'orders');
-
             document.getElementById('branches-table-body').innerHTML = appData.branches.length
                 ? appData.branches.map((item, idx) => `
                     <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-700/30 transition-colors duration-200 whitespace-nowrap">
-                        <td class="px-6 py-4 font-semibold text-slate-900 dark:text-slate-100">${escapeExpenseText(formatTitleCase(item.name))}</td>
-                        <td class="px-6 py-4 text-slate-600 dark:text-slate-300">${escapeExpenseText(formatTitleCase(item.location))}</td>
-                        <td class="px-6 py-4">
-                            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/80 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-400/25">${escapeExpenseText(formatTitleCase(item.status))}</span>
+                        <td class="px-4 py-3 font-semibold text-slate-900 dark:text-slate-100">${escapeExpenseText(formatTitleCase(item.name))}</td>
+                        <td class="px-4 py-3 text-slate-600 dark:text-slate-300">${escapeExpenseText(formatTitleCase(item.location))}</td>
+                        <td class="px-4 py-3">
+                            <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/80 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-400/25">${escapeExpenseText(formatTitleCase(item.status))}</span>
                         </td>
-                        <td class="px-6 py-4 text-right">${renderActionButtons(`openEditModal('branches', ${idx})`, `deleteRow('branches', ${idx})`)}</td>
+                        <td class="px-4 py-3 text-right">${renderActionButtons(`openEditModal('branches', ${idx})`, `deleteRow('branches', ${idx})`)}</td>
                     </tr>
                 `).join('')
                 : renderEmptyTableRow(4, 'No company branches configured yet.', 'branches');
+
+            const prefs = appData.settings[0];
+            if (prefs) {
+                const companyInput = document.getElementById('setting-company');
+                const currencyInput = document.getElementById('setting-currency');
+                const printCompany = document.getElementById('print-company-name');
+                if (companyInput && prefs.companyName) companyInput.value = prefs.companyName;
+                if (currencyInput && prefs.currencyDisplay) currencyInput.value = prefs.currencyDisplay;
+                if (printCompany && prefs.companyName) printCompany.innerText = String(prefs.companyName).toUpperCase();
+            }
 
             renderMovementsTable();
             renderAnalyticsSection();
@@ -2127,6 +2178,59 @@
             document.getElementById('expense-empty-state').classList.toggle('hidden', filteredExpenses.length > 0);
         }
 
+        function setExpenseModalError(message) {
+            const errorEl = document.getElementById('expense-modal-error');
+            if (!errorEl) return;
+            if (!message) {
+                errorEl.classList.add('hidden');
+                errorEl.textContent = '';
+                return;
+            }
+            errorEl.textContent = message;
+            errorEl.classList.remove('hidden');
+        }
+
+        function openExpenseModal(index = null) {
+            setExpenseModalError('');
+            const form = document.getElementById('expense-form');
+            const titleEl = document.getElementById('expense-form-title');
+            const submitEl = document.getElementById('expense-submit');
+            const modalEl = document.getElementById('expense-modal');
+
+            if (index !== null && appData.expenses[index]) {
+                const expense = appData.expenses[index];
+                editingExpenseId = expense.id;
+                document.getElementById('expense-amount').value = expense.amount;
+                document.getElementById('expense-category').value = expense.category;
+                document.getElementById('expense-date').value = expense.date;
+                document.getElementById('expense-payment-method').value = expense.paymentMethod;
+                document.getElementById('expense-description').value = expense.description || '';
+                if (titleEl) titleEl.innerText = 'Edit Expense';
+                if (submitEl) submitEl.innerText = 'Save Expense';
+            } else {
+                editingExpenseId = null;
+                if (form) form.reset();
+                const dateInput = document.getElementById('expense-date');
+                if (dateInput) dateInput.value = localDateString();
+                if (titleEl) titleEl.innerText = 'Add Expense';
+                if (submitEl) submitEl.innerText = 'Add Expense';
+            }
+
+            if (modalEl) modalEl.classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeExpenseModal() {
+            editingExpenseId = null;
+            setExpenseModalError('');
+            const form = document.getElementById('expense-form');
+            if (form) form.reset();
+            const dateInput = document.getElementById('expense-date');
+            if (dateInput) dateInput.value = localDateString();
+            const modalEl = document.getElementById('expense-modal');
+            if (modalEl) modalEl.classList.add('hidden');
+        }
+
         async function saveExpense(event) {
             event.preventDefault();
             const amount = Number(document.getElementById('expense-amount').value);
@@ -2138,15 +2242,15 @@
             const submitBtn = document.getElementById('expense-submit');
 
             if (!Number.isFinite(amount) || amount <= 0) {
-                showAppNotification('Enter an expense amount greater than zero.', 'error');
+                setExpenseModalError('Enter an expense amount greater than zero.');
                 return;
             }
             if (!expenseCategories.includes(category) || !expensePaymentMethods.includes(paymentMethod)) {
-                showAppNotification('Select a valid expense category and payment method.', 'error');
+                setExpenseModalError('Select a valid expense category and payment method.');
                 return;
             }
             if (!date || Number.isNaN(parsedDate.getTime()) || localDateString(parsedDate) !== date) {
-                showAppNotification('Enter a valid expense date.', 'error');
+                setExpenseModalError('Enter a valid expense date.');
                 return;
             }
 
@@ -2161,13 +2265,13 @@
             submitBtn.disabled = true;
             const previousLabel = submitBtn.textContent;
             submitBtn.textContent = 'Saving...';
+            setExpenseModalError('');
 
             try {
                 if (editingExpenseId !== null) {
                     const expenseIndex = appData.expenses.findIndex(item => item.id === editingExpenseId);
                     if (expenseIndex === -1) {
-                        showAppNotification('This expense could not be found. Refresh the page and try again.', 'error');
-                        cancelExpenseEdit();
+                        setExpenseModalError('This expense could not be found. Refresh the page and try again.');
                         return;
                     }
                     await updateRecord('expenses', expenseIndex, expenseData);
@@ -2179,11 +2283,13 @@
                     });
                     showAppNotification('Expense saved to Supabase.', 'success');
                 }
-                cancelExpenseEdit();
+                closeExpenseModal();
                 renderTables();
             } catch (error) {
                 console.error('Unable to save the expense:', error);
-                showAppNotification(formatDatabaseError(error, 'save the expense'), 'error');
+                const msg = formatDatabaseError(error, 'save the expense');
+                setExpenseModalError(msg);
+                showAppNotification(msg, 'error');
             } finally {
                 submitBtn.disabled = false;
                 if (submitBtn.textContent === 'Saving...') {
@@ -2193,27 +2299,7 @@
         }
 
         function editExpense(index) {
-            const expense = appData.expenses[index];
-            if (!expense) return;
-            editingExpenseId = expense.id;
-            document.getElementById('expense-amount').value = expense.amount;
-            document.getElementById('expense-category').value = expense.category;
-            document.getElementById('expense-date').value = expense.date;
-            document.getElementById('expense-payment-method').value = expense.paymentMethod;
-            document.getElementById('expense-description').value = expense.description || '';
-            document.getElementById('expense-form-title').innerText = 'Edit Expense';
-            document.getElementById('expense-submit').innerText = 'Save Expense';
-            document.getElementById('expense-cancel-edit').classList.remove('hidden');
-            document.getElementById('expense-form').scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }
-
-        function cancelExpenseEdit() {
-            editingExpenseId = null;
-            document.getElementById('expense-form').reset();
-            document.getElementById('expense-date').value = localDateString();
-            document.getElementById('expense-form-title').innerText = 'Record an Expense';
-            document.getElementById('expense-submit').innerText = 'Add Expense';
-            document.getElementById('expense-cancel-edit').classList.add('hidden');
+            openExpenseModal(index);
         }
 
         async function deleteExpense(index) {
@@ -2228,7 +2314,7 @@
 
             try {
                 await deleteRecord('expenses', index);
-                if (editingExpenseId === expense.id) cancelExpenseEdit();
+                if (editingExpenseId === expense.id) closeExpenseModal();
                 renderTables();
                 showAppNotification('Expense deleted from Supabase.', 'success');
             } catch (error) {
@@ -2239,6 +2325,11 @@
 
         function printReport() {
             switchView('reports');
+            const companyInput = document.getElementById('setting-company');
+            const printCompany = document.getElementById('print-company-name');
+            if (printCompany && companyInput && companyInput.value.trim()) {
+                printCompany.innerText = companyInput.value.trim().toUpperCase();
+            }
             document.getElementById('print-date').innerText = new Date().toLocaleDateString();
             setTimeout(() => {
                 window.print();
@@ -2277,7 +2368,7 @@
 
             const filtered = appData.movements
                 .filter(mov => {
-                    const text = `${mov.productName || ''} ${mov.notes || ''} ${mov.type || ''}`.toLowerCase();
+                    const text = `${mov.productName || ''} ${mov.partyName || ''} ${mov.invoiceRef || ''} ${mov.notes || ''} ${mov.type || ''}`.toLowerCase();
                     return (!query || text.includes(query)) && (!typeFilter || mov.type === typeFilter);
                 })
                 .sort((a, b) => String(b.timestamp || b.date || '').localeCompare(String(a.timestamp || a.date || '')));
@@ -2292,13 +2383,15 @@
                     'Timestamp',
                     'Date',
                     'Movement Type',
+                    'Invoice / Order Ref',
+                    'Client / Supplier',
                     'Product Name',
                     'Quantity (Units)',
                     'Unit Cost (DH)',
                     'Unit Selling Price (DH)',
                     'Total Cost (DH)',
                     'Total Revenue (DH)',
-                    'Profit Earned (DH)',
+                    'Gross Profit Earned (DH)',
                     'Notes'
                 ],
                 ...filtered.map(mov => {
@@ -2316,7 +2409,9 @@
                     return [
                         formattedTime,
                         mov.date || '',
-                        isIn ? 'Stock In (Restock)' : 'Stock Out (Sale)',
+                        isIn ? 'Stock In (Purchase)' : 'Stock Out (Sale)',
+                        mov.invoiceRef || '',
+                        mov.partyName || '',
                         formatTitleCase(mov.productName),
                         isIn ? qty : -qty,
                         unitCost.toFixed(2),
@@ -2372,15 +2467,12 @@
             buckets.forEach(bucket => {
                 appData.movements.forEach(mov => {
                     if (mov.type === 'out' && matchBucket(mov.date, bucket.key)) {
-                        bucket.revenue += parseNumericValue(mov.totalRevenue, 0);
-                        bucket.profit += parseNumericValue(mov.totalProfit, 0);
-                    }
-                });
-                appData.sales.forEach(sale => {
-                    if (matchBucket(sale.date, bucket.key)) {
-                        const amt = parseNumericValue(sale.amount, 0);
-                        bucket.revenue += amt;
-                        bucket.profit += amt * 0.35;
+                        const qty = parseNumericValue(mov.quantity, 0);
+                        const rev = mov.totalRevenue !== undefined ? parseNumericValue(mov.totalRevenue, 0) : qty * parseNumericValue(mov.unitPrice, 0);
+                        const cost = mov.totalCost !== undefined ? parseNumericValue(mov.totalCost, 0) : qty * parseNumericValue(mov.unitCost, 0);
+                        const gp = mov.totalProfit !== undefined ? parseNumericValue(mov.totalProfit, rev - cost) : (rev - cost);
+                        bucket.revenue += rev;
+                        bucket.profit += gp;
                     }
                 });
                 appData.expenses.forEach(exp => {
@@ -2395,9 +2487,13 @@
                 if (mov.type !== 'out') return;
                 const key = String(mov.productName || mov.productId || '').trim().toLowerCase();
                 const cur = realizedByProduct.get(key) || { unitsSold: 0, revenue: 0, profit: 0 };
-                cur.unitsSold += parseNumericValue(mov.quantity, 0);
-                cur.revenue += parseNumericValue(mov.totalRevenue, 0);
-                cur.profit += parseNumericValue(mov.totalProfit, 0);
+                const qty = parseNumericValue(mov.quantity, 0);
+                const rev = mov.totalRevenue !== undefined ? parseNumericValue(mov.totalRevenue, 0) : qty * parseNumericValue(mov.unitPrice, 0);
+                const cost = mov.totalCost !== undefined ? parseNumericValue(mov.totalCost, 0) : qty * parseNumericValue(mov.unitCost, 0);
+                const gp = mov.totalProfit !== undefined ? parseNumericValue(mov.totalProfit, rev - cost) : (rev - cost);
+                cur.unitsSold += qty;
+                cur.revenue += rev;
+                cur.profit += gp;
                 realizedByProduct.set(key, cur);
             });
 
@@ -2409,10 +2505,11 @@
                 [],
                 ['FINANCIAL KPI SUMMARY', 'Amount / Value'],
                 ['Total Revenue (DH)', summary.totalRevenue.toFixed(2)],
-                ['Total Cost & Expenses (DH)', summary.totalCostAndExpenses.toFixed(2)],
                 ['Cost of Goods Sold - COGS (DH)', summary.stockOutCOGS.toFixed(2)],
+                ['Gross Profit from Sales (DH)', summary.grossProfit.toFixed(2)],
+                ['Gross Margin (%)', `${summary.grossMarginPct.toFixed(1)}%`],
                 ['Operating Expenses (DH)', summary.operatingExpenses.toFixed(2)],
-                ['Net Profit (DH)', summary.netProfit.toFixed(2)],
+                ['True Net Profit (Gross Profit - Expenses) (DH)', summary.netProfit.toFixed(2)],
                 ['Net Profit Margin (%)', `${summary.netMarginPct.toFixed(1)}%`],
                 ['Inventory Cost Value (DH)', summary.inventoryCostValue.toFixed(2)],
                 ['Inventory Retail Value (DH)', summary.inventoryRetailValue.toFixed(2)],
@@ -2431,7 +2528,7 @@
                     'Margin %',
                     'Units Sold (Stock-Out)',
                     'Realized Sales Revenue (DH)',
-                    'Realized Profit Earned (DH)'
+                    'Realized Gross Profit (DH)'
                 ],
                 ...appData.inventory.map(item => {
                     const p = getNormalizedProduct(item);
@@ -2502,8 +2599,6 @@
                     const database = backupPayload.database || backupPayload;
                     const sections = {
                         inventory: ['name', 'qty'],
-                        sales: ['id', 'date', 'amount'],
-                        orders: ['id', 'client', 'total'],
                         branches: ['name', 'location', 'status']
                     };
 
@@ -2514,10 +2609,6 @@
                         )) {
                             throw new Error(`The backup contains invalid ${section} data.`);
                         }
-                    }
-
-                    if (database.sales.some(item => typeof item.amount !== 'string')) {
-                        throw new Error('The backup contains invalid sales amounts.');
                     }
 
                     const expenses = database.expenses === undefined ? [] : database.expenses;
@@ -2542,6 +2633,8 @@
                         throw new Error('The backup contains invalid stock movements data.');
                     }
 
+                    const settings = Array.isArray(database.settings) ? database.settings : [];
+
                     if (!await askConfirmation('Importing this backup will replace the current account data in Supabase. Continue?', 'Import Database Backup', 'Import')) {
                         return;
                     }
@@ -2556,11 +2649,10 @@
                             price: formatDH(p.sellingPrice)
                         };
                     });
-                    appData.sales = database.sales;
-                    appData.orders = database.orders;
                     appData.branches = database.branches;
                     appData.expenses = expenses;
                     appData.movements = movements;
+                    appData.settings = settings;
                     if (!await saveChanges('import the backup')) return;
                     renderTables();
                     showAppNotification('Database imported successfully to Supabase.', 'success');
@@ -2581,6 +2673,37 @@
                 showAppNotification('Unable to read the selected backup file.', 'error');
             };
             reader.readAsText(file);
+        }
+
+        async function saveCompanyPreferences() {
+            const companyInput = document.getElementById('setting-company');
+            const currencyInput = document.getElementById('setting-currency');
+            const companyName = companyInput ? companyInput.value.trim() : '';
+            const currencyDisplay = currencyInput ? currencyInput.value.trim() : '';
+
+            if (!companyName) {
+                showAppNotification('Please enter a company name before saving preferences.', 'error');
+                return;
+            }
+
+            const payload = {
+                companyName,
+                currencyDisplay: currencyDisplay || 'DH (Moroccan Dirham)',
+                updatedAt: new Date().toISOString()
+            };
+
+            try {
+                if (appData.settings.length > 0) {
+                    await updateRecord('settings', 0, payload);
+                } else {
+                    await createRecord('settings', { id: 'company-prefs', ...payload });
+                }
+                renderTables();
+                showAppNotification('Company preferences saved to Supabase.', 'success');
+            } catch (error) {
+                console.error('Unable to save company preferences:', error);
+                showAppNotification(formatDatabaseError(error, 'save company preferences'), 'error');
+            }
         }
 
         async function changePassword() {
@@ -2633,10 +2756,10 @@
         function openEditModal(section, index) {
             currentEditContext = { section, index, mode: 'edit' };
             const item = appData[section][index];
-            const sectionLabel = { inventory: 'Product', sales: 'Sale', orders: 'Order', branches: 'Branch' }[section] || section;
+            const sectionLabel = { inventory: 'Product', branches: 'Branch' }[section] || section;
             document.getElementById('modal-title').innerText = `Edit ${sectionLabel}`;
             setModalError('');
-            
+
             let html = '';
             if (section === 'inventory') {
                 const p = getNormalizedProduct(item);
@@ -2648,18 +2771,6 @@
                         <div><label for="m-field-sell" class="${modalLabelClass}">Selling Price (DH)</label><input id="m-field-sell" type="number" min="0" step="0.01" autocomplete="off" value="${p.sellingPrice}" oninput="updateProductModalProfitPreview()" class="${modalInputClass} tabular-nums"></div>
                     </div>
                     <div id="m-profit-preview" class="rounded-xl border border-slate-200 dark:border-slate-700/70 bg-slate-50 dark:bg-slate-950/60 p-3.5 space-y-1.5 text-xs"></div>
-                `;
-            } else if (section === 'sales') {
-                html = `
-                    <div><label for="m-field1" class="${modalLabelClass}">Sale ID</label><input id="m-field1" type="text" autocomplete="off" value="${escapeExpenseText(item.id)}" class="${modalInputClass} font-mono"></div>
-                    <div><label for="m-field2" class="${modalLabelClass}">Date</label><input id="m-field2" type="date" autocomplete="off" value="${escapeExpenseText(item.date)}" class="${modalInputClass} tabular-nums"></div>
-                    <div><label for="m-field3" class="${modalLabelClass}">Amount (DH)</label><input id="m-field3" type="text" autocomplete="off" value="${escapeExpenseText(item.amount)}" class="${modalInputClass} tabular-nums"></div>
-                `;
-            } else if (section === 'orders') {
-                html = `
-                    <div><label for="m-field1" class="${modalLabelClass}">Order ID</label><input id="m-field1" type="text" autocomplete="off" value="${escapeExpenseText(item.id)}" class="${modalInputClass} font-mono"></div>
-                    <div><label for="m-field2" class="${modalLabelClass}">Client Name</label><input id="m-field2" type="text" autocomplete="off" value="${escapeExpenseText(item.client)}" class="${modalInputClass}"></div>
-                    <div><label for="m-field3" class="${modalLabelClass}">Total (DH)</label><input id="m-field3" type="text" autocomplete="off" value="${escapeExpenseText(item.total)}" class="${modalInputClass} tabular-nums"></div>
                 `;
             } else if (section === 'branches') {
                 html = `
@@ -2675,10 +2786,10 @@
 
         function openAddModal(section) {
             currentEditContext = { section, index: null, mode: 'add' };
-            const sectionLabel = { inventory: 'Product', sales: 'Sale', orders: 'Order', branches: 'Branch' }[section] || section;
+            const sectionLabel = { inventory: 'Product', branches: 'Branch' }[section] || section;
             document.getElementById('modal-title').innerText = `Add New ${sectionLabel}`;
             setModalError('');
-            
+
             let html = '';
             if (section === 'inventory') {
                 html = `
@@ -2689,18 +2800,6 @@
                         <div><label for="m-field-sell" class="${modalLabelClass}">Selling Price (DH)</label><input id="m-field-sell" type="number" min="0" step="0.01" autocomplete="off" placeholder="500.00" oninput="updateProductModalProfitPreview()" class="${modalInputClass} tabular-nums"></div>
                     </div>
                     <div id="m-profit-preview" class="rounded-xl border border-slate-200 dark:border-slate-700/70 bg-slate-50 dark:bg-slate-950/60 p-3.5 space-y-1.5 text-xs"></div>
-                `;
-            } else if (section === 'sales') {
-                html = `
-                    <div><label for="m-field1" class="${modalLabelClass}">Sale Reference</label><input id="m-field1" type="text" autocomplete="off" value="INV-${Math.floor(Math.random()*9000+1000)}" class="${modalInputClass} font-mono"></div>
-                    <div><label for="m-field2" class="${modalLabelClass}">Date</label><input id="m-field2" type="date" autocomplete="off" value="${localDateString()}" class="${modalInputClass} tabular-nums"></div>
-                    <div><label for="m-field3" class="${modalLabelClass}">Amount (DH)</label><input id="m-field3" type="text" autocomplete="off" placeholder="1,200 DH" class="${modalInputClass} tabular-nums"></div>
-                `;
-            } else if (section === 'orders') {
-                html = `
-                    <div><label for="m-field1" class="${modalLabelClass}">Order ID</label><input id="m-field1" type="text" autocomplete="off" value="ORD-${Math.floor(Math.random()*900+100)}" class="${modalInputClass} font-mono"></div>
-                    <div><label for="m-field2" class="${modalLabelClass}">Client Name</label><input id="m-field2" type="text" autocomplete="off" placeholder="Company Name" class="${modalInputClass}"></div>
-                    <div><label for="m-field3" class="${modalLabelClass}">Total (DH)</label><input id="m-field3" type="text" autocomplete="off" placeholder="3,500 DH" class="${modalInputClass} tabular-nums"></div>
                 `;
             } else if (section === 'branches') {
                 html = `
@@ -2752,7 +2851,7 @@
                     selling_price: sellingPrice,
                     price: formatDH(sellingPrice)
                 };
-            } else {
+            } else if (section === 'branches') {
                 const f1 = document.getElementById('m-field1').value.trim();
                 const f2 = document.getElementById('m-field2').value.trim();
                 const f3 = document.getElementById('m-field3').value.trim();
@@ -2761,9 +2860,7 @@
                     setModalError('Please fill in all fields before saving.');
                     return;
                 }
-                if (section === 'sales') payload = { id: f1, date: f2, amount: f3 };
-                else if (section === 'orders') payload = { id: f1, client: f2, total: f3 };
-                else if (section === 'branches') payload = { name: f1, location: f2, status: f3 };
+                payload = { name: f1, location: f2, status: f3 };
             }
 
             saveBtn.disabled = true;
@@ -2811,6 +2908,9 @@
             const inBtn = document.getElementById('mov-type-in-btn');
             const outBtn = document.getElementById('mov-type-out-btn');
             const rateLabel = document.getElementById('mov-rate-label');
+            const partyLabel = document.getElementById('mov-party-label');
+            const partyInput = document.getElementById('mov-party');
+            const refInput = document.getElementById('mov-invoice-ref');
             const submitBtn = document.getElementById('mov-submit-btn');
             const titleEl = document.getElementById('movement-modal-title');
 
@@ -2821,14 +2921,23 @@
             if (rateLabel) {
                 rateLabel.textContent = isOut ? 'Unit Selling Price (DH)' : 'Unit Cost Price (DH)';
             }
+            if (partyLabel) {
+                partyLabel.textContent = isOut ? 'Client Name' : 'Supplier Name';
+            }
+            if (partyInput) {
+                partyInput.placeholder = isOut ? 'e.g. Atlas Retail SARL' : 'e.g. Casablanca Wholesale';
+            }
+            if (refInput && (!refInput.value.trim() || /^(INV|PO)-\d+$/.test(refInput.value.trim()))) {
+                refInput.value = `${isOut ? 'INV' : 'PO'}-${Math.floor(1000 + Math.random() * 9000)}`;
+            }
             if (submitBtn) {
                 submitBtn.className = `ios-liquid-btn ${isOut ? 'ios-liquid-amber' : 'ios-liquid-emerald'} w-full sm:w-auto min-h-[44px] px-5 py-2 rounded-xl text-sm font-semibold disabled:opacity-60 disabled:cursor-not-allowed`;
-                submitBtn.textContent = isOut ? 'Record Stock Out (Sale)' : 'Record Stock In (Restock)';
+                submitBtn.textContent = isOut ? 'Record Stock Out (Sale)' : 'Record Stock In (Purchase)';
             }
             if (titleEl) {
                 titleEl.innerHTML = isOut
-                    ? `<i data-lucide="arrow-up-right" class="w-5 h-5 text-amber-500"></i><span>Stock Out / Sale</span>`
-                    : `<i data-lucide="arrow-down-left" class="w-5 h-5 text-emerald-500"></i><span>Stock In / Restock</span>`;
+                    ? `<i data-lucide="arrow-up-right" class="w-5 h-5 text-amber-500"></i><span>Stock Out / Client Sale</span>`
+                    : `<i data-lucide="arrow-down-left" class="w-5 h-5 text-emerald-500"></i><span>Stock In / Purchase</span>`;
             }
 
             onMovementProductChange();
@@ -2901,6 +3010,10 @@
             setMovementModalError('');
             document.getElementById('mov-qty').value = '1';
             document.getElementById('mov-notes').value = '';
+            const partyEl = document.getElementById('mov-party');
+            const refEl = document.getElementById('mov-invoice-ref');
+            if (partyEl) partyEl.value = '';
+            if (refEl) refEl.value = '';
             populateMovementProductSelect(productIndex);
             setMovementModalType(type);
             document.getElementById('movement-modal').classList.remove('hidden');
@@ -2916,7 +3029,11 @@
             const selectEl = document.getElementById('mov-product-select');
             const qtyRaw = document.getElementById('mov-qty').value;
             const rateRaw = document.getElementById('mov-rate').value;
+            const partyEl = document.getElementById('mov-party');
+            const refEl = document.getElementById('mov-invoice-ref');
             const notes = document.getElementById('mov-notes').value.trim();
+            const partyName = partyEl ? partyEl.value.trim() : '';
+            const invoiceRef = refEl ? refEl.value.trim() : '';
             const submitBtn = document.getElementById('mov-submit-btn');
 
             const productIndex = Number(selectEl.value);
@@ -2954,6 +3071,8 @@
                     type: 'out',
                     productId: p.id || productItem._databaseId || p.name,
                     productName: p.name,
+                    partyName,
+                    invoiceRef,
                     quantity,
                     unitCost: p.costPrice,
                     unitPrice: rate,
@@ -2969,6 +3088,8 @@
                     type: 'in',
                     productId: p.id || productItem._databaseId || p.name,
                     productName: p.name,
+                    partyName,
+                    invoiceRef,
                     quantity,
                     unitCost: rate,
                     unitPrice: p.sellingPrice,
@@ -3202,6 +3323,7 @@
                 toggleMobileSidebar(false);
                 closeModal();
                 closeMovementModal();
+                closeExpenseModal();
                 resolveConfirmModal(false);
             }
         });
@@ -3226,12 +3348,14 @@
             deleteMovement,
             renderMovementsTable,
             setAnalyticsPeriod,
+            openExpenseModal,
+            closeExpenseModal,
             saveExpense,
-            cancelExpenseEdit,
             renderExpenses,
             printReport,
             exportMovementsCsv,
             exportProfitAnalyticsCsv,
+            saveCompanyPreferences,
             downloadArchive,
             changePassword,
             resetUserData,
