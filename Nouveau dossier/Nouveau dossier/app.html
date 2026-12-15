@@ -45,8 +45,8 @@
         }
         @media print {
             @page {
-                size: 80mm 120mm;
-                margin: 4mm;
+                size: auto;
+                margin: 10mm;
             }
             body {
                 display: block !important;
@@ -59,7 +59,8 @@
             aside, main > header, .no-print, button {
                 display: none !important;
             }
-            main, #main-content-area {
+            body:not(.printing-invoice) main,
+            body:not(.printing-invoice) #main-content-area {
                 display: block !important;
                 width: 100% !important;
                 height: auto !important;
@@ -69,10 +70,10 @@
                 overflow: visible !important;
                 background: white !important;
             }
-            .view-section {
+            body:not(.printing-invoice) .view-section {
                 display: none !important;
             }
-            #view-reports {
+            body:not(.printing-invoice) #view-reports {
                 display: block !important;
                 width: 72mm !important;
                 max-width: 100% !important;
@@ -82,27 +83,27 @@
                 font-size: 9pt !important;
                 line-height: 1.25 !important;
             }
-            #print-report-header {
+            body:not(.printing-invoice) #print-report-header {
                 display: block !important;
                 margin: 0 0 3mm !important;
                 padding: 0 0 2mm !important;
                 border-bottom: 1px dashed #000 !important;
                 text-align: center !important;
             }
-            #print-report-header h1 {
+            body:not(.printing-invoice) #print-report-header h1 {
                 font-size: 12pt !important;
                 color: #000 !important;
             }
-            #print-report-header p {
+            body:not(.printing-invoice) #print-report-header p {
                 margin: 1mm 0 0 !important;
                 font-size: 8pt !important;
                 color: #333 !important;
             }
-            #view-reports > .kpi-print-grid {
+            body:not(.printing-invoice) #view-reports > .kpi-print-grid {
                 display: block !important;
                 margin: 0 !important;
             }
-            #view-reports > .kpi-print-grid > div {
+            body:not(.printing-invoice) #view-reports > .kpi-print-grid > div {
                 display: flex !important;
                 align-items: center !important;
                 justify-content: space-between !important;
@@ -115,20 +116,63 @@
                 background: white !important;
                 box-shadow: none !important;
             }
-            #view-reports > .kpi-print-grid > div span {
+            body:not(.printing-invoice) #view-reports > .kpi-print-grid > div span {
                 color: #333 !important;
                 font-size: 8pt !important;
             }
-            #view-reports > .kpi-print-grid > div h4 {
+            body:not(.printing-invoice) #view-reports > .kpi-print-grid > div h4 {
                 color: #000 !important;
                 font-size: 10pt !important;
                 white-space: nowrap !important;
             }
-            #view-reports > .kpi-print-grid,
-            #view-reports > .kpi-print-grid > div,
-            #print-report-header {
+            body:not(.printing-invoice) #view-reports > .kpi-print-grid,
+            body:not(.printing-invoice) #view-reports > .kpi-print-grid > div,
+            body:not(.printing-invoice) #print-report-header {
                 break-inside: avoid !important;
                 page-break-inside: avoid !important;
+            }
+            body.printing-invoice main,
+            body.printing-invoice #mobile-sidebar-backdrop,
+            body.printing-invoice #app-modal,
+            body.printing-invoice #movement-modal,
+            body.printing-invoice #expense-modal,
+            body.printing-invoice #credit-payment-modal,
+            body.printing-invoice #confirm-modal {
+                display: none !important;
+            }
+            body.printing-invoice #invoice-modal {
+                position: static !important;
+                inset: auto !important;
+                display: block !important;
+                width: 100% !important;
+                height: auto !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                background: white !important;
+                backdrop-filter: none !important;
+                overflow: visible !important;
+            }
+            body.printing-invoice #invoice-modal-dialog {
+                width: 100% !important;
+                max-width: 100% !important;
+                max-height: none !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                border: 0 !important;
+                border-radius: 0 !important;
+                box-shadow: none !important;
+                background: white !important;
+                overflow: visible !important;
+                animation: none !important;
+            }
+            body.printing-invoice #invoice-print-sheet {
+                padding: 0 !important;
+                margin: 0 auto !important;
+                max-width: 720px !important;
+                background: white !important;
+                color: #0f172a !important;
+                border: 0 !important;
+                box-shadow: none !important;
             }
         }
         #print-report-header {
@@ -303,6 +347,13 @@
                 <button onclick="switchView('movements')" id="nav-movements" class="erp-nav-item w-full min-h-[44px] flex items-center gap-3 px-4 py-3 rounded-xl border border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-slate-400 dark:hover:text-white dark:hover:bg-white/5 font-medium text-sm whitespace-nowrap">
                     <i data-lucide="arrow-left-right" class="w-4 h-4 shrink-0"></i>
                     <span>Stock Movements & Orders</span>
+                </button>
+                <button onclick="switchView('credits')" id="nav-credits" class="erp-nav-item w-full min-h-[44px] flex items-center justify-between gap-2 px-4 py-3 rounded-xl border border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-slate-400 dark:hover:text-white dark:hover:bg-white/5 font-medium text-sm whitespace-nowrap">
+                    <span class="flex items-center gap-3 min-w-0">
+                        <i data-lucide="wallet" class="w-4 h-4 shrink-0"></i>
+                        <span class="truncate">Client Credits</span>
+                    </span>
+                    <span id="nav-credits-badge" class="hidden px-2 py-0.5 rounded-full text-[11px] font-mono font-bold bg-rose-500/20 text-rose-600 dark:text-rose-300 tabular-nums shrink-0">0</span>
                 </button>
                 <button onclick="switchView('expenses')" id="nav-expenses" class="erp-nav-item w-full min-h-[44px] flex items-center gap-3 px-4 py-3 rounded-xl border border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-slate-400 dark:hover:text-white dark:hover:bg-white/5 font-medium text-sm whitespace-nowrap">
                     <i data-lucide="receipt" class="w-4 h-4 shrink-0"></i>
@@ -600,6 +651,7 @@
                                     <th class="px-5 py-4 text-right">Qty</th>
                                     <th class="px-5 py-4 text-right">Unit Rate</th>
                                     <th class="px-5 py-4 text-right">Total Value</th>
+                                    <th class="px-5 py-4">Payment</th>
                                     <th class="px-5 py-4 text-right">Gross Profit</th>
                                     <th class="px-5 py-4 text-right">Actions</th>
                                 </tr>
@@ -608,6 +660,93 @@
                         </table>
                     </div>
                 </div>
+            </div>
+
+            <!-- 3B. Client Credits & Debt Management View -->
+            <div id="view-credits" class="view-section hidden space-y-6">
+                <div class="erp-enter erp-delay-1 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="min-w-0">
+                        <h3 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-white">Client Credits & Debt Management</h3>
+                        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Track partial payments and unpaid credit balances in DH, collect installments, and print client receipts.</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+                        <button type="button" onclick="exportCreditsCsv()" class="ios-liquid-btn w-full sm:w-auto min-h-[44px] px-4 py-2.5 rounded-xl text-sm font-semibold inline-flex items-center justify-center gap-2 whitespace-nowrap bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 dark:bg-white/10 dark:hover:bg-white/15 dark:text-slate-100 dark:border-white/15">
+                            <i data-lucide="download" class="w-4 h-4"></i> Export Credits CSV
+                        </button>
+                        <button type="button" onclick="openMovementModal('out')" class="ios-liquid-btn ios-liquid-amber w-full sm:w-auto min-h-[44px] px-4 py-2.5 rounded-xl text-sm font-semibold inline-flex items-center justify-center gap-2 whitespace-nowrap">
+                            <i data-lucide="plus" class="w-4 h-4"></i> New Credit / Sale
+                        </button>
+                    </div>
+                </div>
+
+                <div class="erp-enter erp-delay-2 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+                    <div class="bg-white dark:bg-slate-800/60 backdrop-blur-xl p-5 rounded-2xl border border-slate-200 dark:border-slate-700/60 shadow-sm dark:shadow-xl transition-all duration-300 hover:-translate-y-0.5">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Total Unpaid Debt</span>
+                        <h4 id="cred-total-debt" class="mt-2 text-2xl font-bold font-mono tabular-nums text-rose-600 dark:text-rose-400">0.00 DH</h4>
+                        <p id="cred-debt-sub" class="mt-1 text-xs text-slate-500 dark:text-slate-400 tabular-nums">0 pending accounts</p>
+                    </div>
+                    <div class="bg-white dark:bg-slate-800/60 backdrop-blur-xl p-5 rounded-2xl border border-slate-200 dark:border-slate-700/60 shadow-sm dark:shadow-xl transition-all duration-300 hover:-translate-y-0.5">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Collected on Credits</span>
+                        <h4 id="cred-total-collected" class="mt-2 text-2xl font-bold font-mono tabular-nums text-emerald-600 dark:text-emerald-400">0.00 DH</h4>
+                        <p id="cred-collected-sub" class="mt-1 text-xs text-slate-500 dark:text-slate-400 tabular-nums">Payments received</p>
+                    </div>
+                    <div class="bg-white dark:bg-slate-800/60 backdrop-blur-xl p-5 rounded-2xl border border-slate-200 dark:border-slate-700/60 shadow-sm dark:shadow-xl transition-all duration-300 hover:-translate-y-0.5">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Credit Sales Total</span>
+                        <h4 id="cred-total-billed" class="mt-2 text-2xl font-bold font-mono tabular-nums text-indigo-600 dark:text-indigo-400">0.00 DH</h4>
+                        <p id="cred-billed-sub" class="mt-1 text-xs text-slate-500 dark:text-slate-400 tabular-nums">0 credit invoices</p>
+                    </div>
+                    <div class="bg-white dark:bg-slate-800/60 backdrop-blur-xl p-5 rounded-2xl border border-slate-200 dark:border-slate-700/60 shadow-sm dark:shadow-xl transition-all duration-300 hover:-translate-y-0.5">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Recovery Rate</span>
+                        <h4 id="cred-collection-rate" class="mt-2 text-2xl font-bold font-mono tabular-nums text-cyan-600 dark:text-cyan-400">0.0%</h4>
+                        <p id="cred-rate-sub" class="mt-1 text-xs text-slate-500 dark:text-slate-400 tabular-nums">Paid vs. billed credit</p>
+                    </div>
+                </div>
+
+                <div class="erp-enter erp-delay-3 bg-white dark:bg-slate-800/60 backdrop-blur-xl p-5 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-700/60 shadow-sm dark:shadow-xl space-y-5">
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div class="sm:col-span-2">
+                            <label for="credit-search" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Search Client Credits</label>
+                            <input id="credit-search" type="search" autocomplete="off" oninput="renderCreditsTable()" placeholder="Search by client name, phone number, invoice ref, or product" class="erp-input w-full min-h-[44px] bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-2.5 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500">
+                        </div>
+                        <div>
+                            <label for="credit-filter-status" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Balance Status</label>
+                            <select id="credit-filter-status" onchange="renderCreditsTable()" class="erp-input w-full min-h-[44px] bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-2.5 text-sm text-slate-900 dark:text-white">
+                                <option value="pending">Pending Balances (Unpaid &amp; Partial)</option>
+                                <option value="partial">Partial Payment Only</option>
+                                <option value="unpaid">Unpaid / Credit Only</option>
+                                <option value="settled">Settled / Paid in Full</option>
+                                <option value="all">All Credit Records</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700/60">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-50/90 dark:bg-slate-900/55 border-b border-slate-200 dark:border-slate-700/60 text-slate-600 dark:text-slate-300 text-xs uppercase tracking-wider font-semibold whitespace-nowrap">
+                                    <th class="px-5 py-4">Client &amp; Phone</th>
+                                    <th class="px-5 py-4">Invoice / Date</th>
+                                    <th class="px-5 py-4">Product</th>
+                                    <th class="px-5 py-4 text-right">Total Sale</th>
+                                    <th class="px-5 py-4 text-right">Amount Paid</th>
+                                    <th class="px-5 py-4 text-right">Remaining Debt</th>
+                                    <th class="px-5 py-4">Status</th>
+                                    <th class="px-5 py-4 text-right">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="credits-table-body" class="divide-y divide-slate-100 dark:divide-slate-700/50 text-sm"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Cash Received / Installment Log -->
+                <section class="erp-enter erp-delay-4 bg-white dark:bg-slate-800/60 backdrop-blur-xl p-5 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-700/60 shadow-sm dark:shadow-xl space-y-4">
+                    <div>
+                        <h4 class="font-bold text-slate-900 dark:text-white text-base">Recent Debt Payments Received</h4>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Chronological audit trail of payments collected against client credit balances.</p>
+                    </div>
+                    <div id="credit-payments-log" class="divide-y divide-slate-100 dark:divide-slate-700/50 text-sm"></div>
+                </section>
             </div>
 
             <!-- 4. Expenses View -->
@@ -853,6 +992,35 @@
                     </div>
                 </div>
 
+                <!-- Stock-Out Client Phone & Payment Status -->
+                <div id="mov-out-payment-section" class="hidden space-y-4 rounded-xl border border-slate-200 dark:border-slate-700/70 bg-slate-50/70 dark:bg-slate-950/45 p-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="mov-payment-status" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Payment Status</label>
+                            <select id="mov-payment-status" onchange="onMovementPaymentStatusChange()" class="erp-input w-full min-h-[44px] bg-white dark:bg-slate-950/80 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 dark:text-white">
+                                <option value="paid">Paid in Full</option>
+                                <option value="partial">Partial Payment</option>
+                                <option value="unpaid">Unpaid / Credit</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label id="mov-phone-label" for="mov-client-phone" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Client Phone Number</label>
+                            <input id="mov-client-phone" type="tel" maxlength="32" autocomplete="off" placeholder="+212 6XX-XXXXXX" class="erp-input w-full min-h-[44px] bg-white dark:bg-slate-950/80 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-2.5 text-sm font-mono text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500">
+                        </div>
+                    </div>
+
+                    <div id="mov-partial-amounts-row" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="mov-amount-paid" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Amount Paid Now (DH)</label>
+                            <input id="mov-amount-paid" type="number" min="0" step="0.01" oninput="updateMovementPreview()" placeholder="0.00" class="erp-input w-full min-h-[44px] bg-white dark:bg-slate-950/80 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-2.5 text-sm font-mono text-slate-900 dark:text-white tabular-nums">
+                        </div>
+                        <div class="flex flex-col justify-end">
+                            <span class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Remaining Debt</span>
+                            <div id="mov-remaining-debt-display" class="min-h-[44px] flex items-center justify-between rounded-xl border border-rose-200 dark:border-rose-500/30 bg-rose-50 dark:bg-rose-500/10 px-4 py-2.5 text-sm font-mono font-bold tabular-nums text-rose-700 dark:text-rose-300">0.00 DH</div>
+                        </div>
+                    </div>
+                </div>
+
                 <div>
                     <label for="mov-notes" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Notes (Optional)</label>
                     <input id="mov-notes" type="text" maxlength="200" autocomplete="off" placeholder="Payment terms or delivery details" class="erp-input w-full min-h-[44px] bg-white dark:bg-slate-950/80 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-2.5 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500">
@@ -924,8 +1092,72 @@
         </div>
     </div>
 
+    <!-- Record Credit Payment Modal -->
+    <div id="credit-payment-modal" onclick="if (event.target === this) closeCreditPaymentModal()" class="fixed inset-0 bg-slate-900/55 dark:bg-slate-950/75 backdrop-blur-md hidden flex items-center justify-center z-50 p-4 overflow-y-auto no-print">
+        <div class="erp-enter bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl rounded-2xl shadow-2xl w-[95%] max-w-md mx-auto p-5 sm:p-6 max-h-[90vh] overflow-y-auto space-y-5 border border-slate-200 dark:border-slate-700/70">
+            <div class="flex justify-between items-center gap-3 border-b border-slate-200 dark:border-slate-800 pb-4">
+                <h3 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                    <i data-lucide="banknote" class="w-5 h-5 text-emerald-500"></i>
+                    <span>Record Credit Payment</span>
+                </h3>
+                <button type="button" onclick="closeCreditPaymentModal()" class="p-2 -mr-2 text-slate-400 hover:text-slate-700 dark:hover:text-white transition-all duration-300 active:scale-95" aria-label="Close credit payment modal"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <div id="credit-payment-error" class="hidden rounded-xl border border-rose-200 dark:border-rose-500/30 bg-rose-50 dark:bg-rose-500/15 px-3.5 py-2.5 text-xs font-medium text-rose-700 dark:text-rose-200"></div>
+            <div id="credit-payment-summary" class="rounded-xl border border-slate-200 dark:border-slate-700/70 bg-slate-50 dark:bg-slate-950/60 p-4 space-y-2 text-xs"></div>
+            <form id="credit-payment-form" onsubmit="submitCreditPayment(event)" class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="credit-pay-amount" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Amount Received (DH)</label>
+                        <input id="credit-pay-amount" type="number" min="0.01" step="0.01" required inputmode="decimal" placeholder="0.00" class="erp-input w-full min-h-[44px] bg-white dark:bg-slate-950/80 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-2.5 text-sm font-mono text-slate-900 dark:text-white tabular-nums">
+                    </div>
+                    <div>
+                        <label for="credit-pay-date" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Payment Date</label>
+                        <input id="credit-pay-date" type="date" required class="erp-input w-full min-h-[44px] bg-white dark:bg-slate-950/80 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-2.5 text-sm text-slate-900 dark:text-white tabular-nums">
+                    </div>
+                </div>
+                <div>
+                    <label for="credit-pay-method" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Payment Method</label>
+                    <select id="credit-pay-method" required class="erp-input w-full min-h-[44px] bg-white dark:bg-slate-950/80 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-2.5 text-sm text-slate-900 dark:text-white">
+                        <option value="cash">Cash</option>
+                        <option value="bank transfer">Bank Transfer</option>
+                        <option value="card">Card</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="credit-pay-notes" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Notes (Optional)</label>
+                    <input id="credit-pay-notes" type="text" maxlength="160" autocomplete="off" placeholder="Installment note or receipt memo" class="erp-input w-full min-h-[44px] bg-white dark:bg-slate-950/80 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-2.5 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500">
+                </div>
+                <div class="flex flex-col-reverse sm:flex-row sm:justify-end gap-3 pt-3 border-t border-slate-200 dark:border-slate-800">
+                    <button type="button" onclick="closeCreditPaymentModal()" class="ios-liquid-btn w-full sm:w-auto min-h-[44px] px-4 py-2 rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200">Cancel</button>
+                    <button id="credit-pay-submit" type="submit" class="ios-liquid-btn ios-liquid-emerald w-full sm:w-auto min-h-[44px] px-5 py-2 rounded-xl text-sm font-semibold disabled:opacity-60 disabled:cursor-not-allowed">Confirm Payment</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Printable Invoice / Receipt Modal -->
+    <div id="invoice-modal" onclick="if (event.target === this) closeInvoiceModal()" class="fixed inset-0 bg-slate-900/65 dark:bg-slate-950/80 backdrop-blur-md hidden flex items-center justify-center z-50 p-4 overflow-y-auto">
+        <div id="invoice-modal-dialog" class="erp-enter bg-white dark:bg-slate-900 rounded-2xl shadow-2xl w-[95%] max-w-2xl mx-auto p-5 sm:p-6 max-h-[92vh] overflow-y-auto space-y-5 border border-slate-200 dark:border-slate-700/70">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-4 no-print">
+                <h3 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                    <i data-lucide="file-text" class="w-5 h-5 text-indigo-500"></i>
+                    <span>Sales Invoice / Receipt</span>
+                </h3>
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="printInvoiceModal()" class="ios-liquid-btn ios-liquid-primary min-h-[40px] px-4 py-2 rounded-xl text-xs font-semibold inline-flex items-center gap-2">
+                        <i data-lucide="printer" class="w-4 h-4"></i>
+                        <span>Print / Save PDF</span>
+                    </button>
+                    <button type="button" onclick="closeInvoiceModal()" class="p-2 -mr-1 text-slate-400 hover:text-slate-700 dark:hover:text-white transition-all duration-300 active:scale-95" aria-label="Close invoice modal"><i data-lucide="x" class="w-5 h-5"></i></button>
+                </div>
+            </div>
+            <!-- Crisp White Print-Ready Sheet -->
+            <div id="invoice-print-sheet" class="bg-white text-slate-900 rounded-xl border border-slate-200 p-6 sm:p-8 space-y-6"></div>
+        </div>
+    </div>
+
     <!-- In-App Confirmation Modal -->
-    <div id="confirm-modal" onclick="if (event.target === this) resolveConfirmModal(false)" class="fixed inset-0 bg-slate-900/55 dark:bg-slate-950/75 backdrop-blur-md hidden flex items-center justify-center z-50 p-4 overflow-y-auto">
+    <div id="confirm-modal" onclick="if (event.target === this) resolveConfirmModal(false)" class="fixed inset-0 bg-slate-900/55 dark:bg-slate-950/75 backdrop-blur-md hidden flex items-center justify-center z-50 p-4 overflow-y-auto no-print">
         <div class="erp-enter bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl rounded-2xl shadow-2xl w-[95%] max-w-sm mx-auto p-5 sm:p-6 max-h-[90vh] overflow-y-auto space-y-5 border border-slate-200 dark:border-slate-700/70">
             <div class="flex items-start gap-3">
                 <div class="p-2 rounded-xl bg-rose-50 dark:bg-rose-500/15 text-rose-600 dark:text-rose-400 shrink-0">
@@ -1530,6 +1762,10 @@
                     title: 'Stock Movements & Orders',
                     subtitle: 'Unified log for Stock-In restocks and Stock-Out client sales with invoice references.'
                 },
+                credits: {
+                    title: 'Client Credits',
+                    subtitle: 'Track unpaid customer balances, partial payments, and installment collections in DH.'
+                },
                 expenses: {
                     title: 'Expenses',
                     subtitle: 'Record, categorize, and analyze business spending in DH.'
@@ -1902,6 +2138,224 @@
             if (invValEl) invValEl.innerText = formatDH(summary.inventoryCostValue);
         }
 
+        let activeCreditMovementIndex = null;
+
+        function getMovementPaymentInfo(mov) {
+            const qty = parseNumericValue(mov?.quantity, 0);
+            const total = mov?.totalRevenue !== undefined
+                ? Math.max(0, parseNumericValue(mov.totalRevenue, 0))
+                : Math.max(0, qty * parseNumericValue(mov?.unitPrice, 0));
+            const rawStatus = String(mov?.paymentStatus || '').trim().toLowerCase();
+            const normalizedStatus = (rawStatus === 'partial' || rawStatus === 'unpaid') ? rawStatus : 'paid';
+
+            let amountPaid = mov?.amountPaid !== undefined
+                ? Math.max(0, parseNumericValue(mov.amountPaid, 0))
+                : (normalizedStatus === 'unpaid' ? 0 : total);
+            amountPaid = Math.min(total, Math.round(amountPaid * 100) / 100);
+
+            let remainingDebt = mov?.remainingDebt !== undefined
+                ? Math.max(0, parseNumericValue(mov.remainingDebt, 0))
+                : Math.max(0, Math.round((total - amountPaid) * 100) / 100);
+            if (normalizedStatus === 'paid' && mov?.remainingDebt === undefined) {
+                remainingDebt = 0;
+            }
+
+            const status = remainingDebt <= 0.005
+                ? 'paid'
+                : (amountPaid > 0.005 ? 'partial' : 'unpaid');
+            const history = Array.isArray(mov?.paymentHistory) ? mov.paymentHistory : [];
+            const isCreditSale = Boolean(
+                mov?.type === 'out' &&
+                (mov?.isCreditSale || status !== 'paid' || remainingDebt > 0.005 || history.length > 0)
+            );
+
+            return {
+                total: Math.round(total * 100) / 100,
+                amountPaid,
+                remainingDebt: status === 'paid' ? 0 : Math.round(remainingDebt * 100) / 100,
+                status,
+                isCreditSale,
+                clientPhone: String(mov?.clientPhone || '').trim(),
+                history
+            };
+        }
+
+        function renderPaymentStatusBadge(status, remainingDebt = 0) {
+            if (status === 'unpaid') {
+                return `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200/80 dark:bg-rose-500/15 dark:text-rose-300 dark:border-rose-400/25">Unpaid / Credit</span>`;
+            }
+            if (status === 'partial') {
+                return `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200/80 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-400/25" title="Remaining: ${formatDH(remainingDebt)}">Partial</span>`;
+            }
+            return `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/80 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-400/25">Paid in Full</span>`;
+        }
+
+        function renderCreditsTable() {
+            const creditEntries = appData.movements
+                .map((mov, index) => ({ mov, index, info: getMovementPaymentInfo(mov) }))
+                .filter(({ mov, info }) => mov.type === 'out' && info.isCreditSale);
+
+            const totalDebt = creditEntries.reduce((sum, x) => sum + x.info.remainingDebt, 0);
+            const pendingAccounts = creditEntries.filter(x => x.info.remainingDebt > 0.005).length;
+            const totalCollected = creditEntries.reduce((sum, x) => sum + x.info.amountPaid, 0);
+            const totalBilled = creditEntries.reduce((sum, x) => sum + x.info.total, 0);
+            const recoveryRate = totalBilled > 0 ? (totalCollected / totalBilled) * 100 : 100;
+
+            const navBadge = document.getElementById('nav-credits-badge');
+            if (navBadge) {
+                navBadge.textContent = String(pendingAccounts);
+                navBadge.classList.toggle('hidden', pendingAccounts === 0);
+            }
+
+            const debtEl = document.getElementById('cred-total-debt');
+            const debtSub = document.getElementById('cred-debt-sub');
+            const collEl = document.getElementById('cred-total-collected');
+            const collSub = document.getElementById('cred-collected-sub');
+            const billEl = document.getElementById('cred-total-billed');
+            const billSub = document.getElementById('cred-billed-sub');
+            const rateEl = document.getElementById('cred-collection-rate');
+            const rateSub = document.getElementById('cred-rate-sub');
+
+            if (debtEl) debtEl.innerText = formatDH(totalDebt);
+            if (debtSub) debtSub.innerText = `${pendingAccounts} pending account${pendingAccounts === 1 ? '' : 's'}`;
+            if (collEl) collEl.innerText = formatDH(totalCollected);
+            if (collSub) collSub.innerText = 'Total cash & transfers received';
+            if (billEl) billEl.innerText = formatDH(totalBilled);
+            if (billSub) billSub.innerText = `${creditEntries.length} credit invoice${creditEntries.length === 1 ? '' : 's'}`;
+            if (rateEl) rateEl.innerText = `${(creditEntries.length > 0 ? recoveryRate : 0).toFixed(1)}%`;
+            if (rateSub) rateSub.innerText = creditEntries.length > 0 ? `${formatDH(totalCollected)} of ${formatDH(totalBilled)}` : 'No credit invoices yet';
+
+            const searchEl = document.getElementById('credit-search');
+            const filterEl = document.getElementById('credit-filter-status');
+            const query = searchEl ? searchEl.value.trim().toLowerCase() : '';
+            const statusFilter = filterEl ? filterEl.value : 'pending';
+
+            const filtered = creditEntries
+                .filter(({ mov, info }) => {
+                    const searchable = `${mov.partyName || ''} ${info.clientPhone} ${mov.invoiceRef || ''} ${mov.productName || ''} ${mov.notes || ''}`.toLowerCase();
+                    if (query && !searchable.includes(query)) return false;
+                    if (statusFilter === 'pending') return info.remainingDebt > 0.005;
+                    if (statusFilter === 'partial') return info.status === 'partial';
+                    if (statusFilter === 'unpaid') return info.status === 'unpaid';
+                    if (statusFilter === 'settled') return info.status === 'paid';
+                    return true;
+                })
+                .sort((a, b) => {
+                    if ((b.info.remainingDebt > 0.005) !== (a.info.remainingDebt > 0.005)) {
+                        return b.info.remainingDebt - a.info.remainingDebt;
+                    }
+                    return String(b.mov.timestamp || b.mov.date || '').localeCompare(String(a.mov.timestamp || a.mov.date || ''));
+                });
+
+            const tbody = document.getElementById('credits-table-body');
+            if (tbody) {
+                if (filtered.length === 0) {
+                    const emptyMsg = creditEntries.length === 0
+                        ? 'No unpaid or partial-payment credit sales recorded yet.'
+                        : 'No client credit balances match your search or status filter.';
+                    tbody.innerHTML = `
+                        <tr>
+                            <td colspan="8" class="px-6 py-12 text-center">
+                                <div class="max-w-sm mx-auto space-y-3">
+                                    <p class="text-sm text-slate-500 dark:text-slate-400">${escapeExpenseText(emptyMsg)}</p>
+                                    <button type="button" onclick="openMovementModal('out')" class="ios-liquid-btn ios-liquid-amber inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold">
+                                        <i data-lucide="plus" class="w-3.5 h-3.5"></i> Record Credit Sale
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    `;
+                } else {
+                    tbody.innerHTML = filtered.map(({ mov, index, info }) => {
+                        const refText = mov.invoiceRef ? String(mov.invoiceRef).toUpperCase() : '—';
+                        const dateText = mov.date || (mov.timestamp ? localDateString(new Date(mov.timestamp)) : '—');
+                        const clientText = mov.partyName ? formatTitleCase(mov.partyName) : 'Walk-In Client';
+                        const phoneText = info.clientPhone || 'No phone';
+                        const payBtn = info.remainingDebt > 0.005
+                            ? `<button type="button" onclick="openCreditPaymentModal(${index})" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/80 hover:bg-emerald-100 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-400/25 dark:hover:bg-emerald-500/25 transition-all duration-200 hover:-translate-y-0.5 active:scale-95">
+                                    <i data-lucide="banknote" class="w-3.5 h-3.5"></i>
+                                    <span>Record Payment</span>
+                               </button>`
+                            : '';
+
+                        return `
+                            <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-700/30 transition-colors duration-200 whitespace-nowrap">
+                                <td class="px-5 py-4">
+                                    <div class="font-semibold text-slate-900 dark:text-slate-100">${escapeExpenseText(clientText)}</div>
+                                    <div class="text-xs font-mono text-slate-500 dark:text-slate-400">${escapeExpenseText(phoneText)}</div>
+                                </td>
+                                <td class="px-5 py-4">
+                                    <div class="font-mono text-xs font-semibold text-slate-800 dark:text-slate-200">${escapeExpenseText(refText)}</div>
+                                    <div class="text-xs font-mono tabular-nums text-slate-500 dark:text-slate-400">${escapeExpenseText(dateText)}</div>
+                                </td>
+                                <td class="px-5 py-4 text-slate-700 dark:text-slate-200">
+                                    <span class="font-medium">${escapeExpenseText(formatTitleCase(mov.productName))}</span>
+                                    <span class="text-xs text-slate-400 ml-1 tabular-nums">×${parseNumericValue(mov.quantity, 0)}</span>
+                                </td>
+                                <td class="px-5 py-4 text-right font-mono tabular-nums font-semibold text-slate-900 dark:text-white">${formatDH(info.total)}</td>
+                                <td class="px-5 py-4 text-right font-mono tabular-nums font-semibold text-emerald-600 dark:text-emerald-400">${formatDH(info.amountPaid)}</td>
+                                <td class="px-5 py-4 text-right font-mono tabular-nums font-bold ${info.remainingDebt > 0.005 ? 'text-rose-600 dark:text-rose-400' : 'text-slate-400 dark:text-slate-500'}">${formatDH(info.remainingDebt)}</td>
+                                <td class="px-5 py-4">${renderPaymentStatusBadge(info.status, info.remainingDebt)}</td>
+                                <td class="px-5 py-4 text-right">
+                                    <div class="inline-flex items-center justify-end gap-2">
+                                        ${payBtn}
+                                        <button type="button" onclick="openInvoiceModal(${index})" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200/80 hover:bg-indigo-100 dark:bg-indigo-500/15 dark:text-indigo-300 dark:border-indigo-400/25 dark:hover:bg-indigo-500/25 transition-all duration-200 hover:-translate-y-0.5 active:scale-95">
+                                            <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+                                            <span>Receipt</span>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        `;
+                    }).join('');
+                }
+            }
+
+            const logEl = document.getElementById('credit-payments-log');
+            if (logEl) {
+                const paymentEvents = [];
+                creditEntries.forEach(({ mov, index, info }) => {
+                    info.history.forEach(entry => {
+                        paymentEvents.push({
+                            index,
+                            clientName: mov.partyName ? formatTitleCase(mov.partyName) : 'Client',
+                            clientPhone: info.clientPhone,
+                            invoiceRef: mov.invoiceRef ? String(mov.invoiceRef).toUpperCase() : '—',
+                            productName: formatTitleCase(mov.productName),
+                            amount: parseNumericValue(entry.amount, 0),
+                            date: entry.date || mov.date || '',
+                            method: entry.method || 'cash',
+                            notes: entry.notes || '',
+                            recordedAt: entry.recordedAt || entry.date || mov.timestamp || ''
+                        });
+                    });
+                });
+                paymentEvents.sort((a, b) => String(b.recordedAt).localeCompare(String(a.recordedAt)));
+
+                if (paymentEvents.length === 0) {
+                    logEl.innerHTML = `<p class="text-xs text-slate-500 dark:text-slate-400 py-4 text-center">No installment or partial payments recorded yet.</p>`;
+                } else {
+                    logEl.innerHTML = paymentEvents.slice(0, 20).map(ev => `
+                        <div class="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div class="min-w-0">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span class="font-semibold text-slate-900 dark:text-slate-100">${escapeExpenseText(ev.clientName)}</span>
+                                    <span class="text-xs font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300">${escapeExpenseText(ev.invoiceRef)}</span>
+                                    <span class="text-xs text-slate-500 dark:text-slate-400">${escapeExpenseText(formatTitleCase(ev.method))}</span>
+                                </div>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 truncate">${escapeExpenseText(ev.productName)}${ev.notes ? ` · ${escapeExpenseText(ev.notes)}` : ''}</p>
+                            </div>
+                            <div class="flex items-center gap-3 shrink-0">
+                                <span class="text-xs font-mono tabular-nums text-slate-500 dark:text-slate-400">${escapeExpenseText(ev.date)}</span>
+                                <span class="font-mono font-bold tabular-nums text-emerald-600 dark:text-emerald-400">+${formatDH(ev.amount)}</span>
+                                <button type="button" onclick="openInvoiceModal(${ev.index})" class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">Receipt</button>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+            }
+        }
+
         function renderMovementsTable() {
             const summary = computeFinancialSummary();
             const totalInEl = document.getElementById('mov-total-in');
@@ -1924,7 +2378,7 @@
             const indexed = appData.movements
                 .map((mov, index) => ({ mov, index }))
                 .filter(({ mov }) => {
-                    const text = `${mov.productName || ''} ${mov.partyName || ''} ${mov.invoiceRef || ''} ${mov.notes || ''} ${mov.type || ''}`.toLowerCase();
+                    const text = `${mov.productName || ''} ${mov.partyName || ''} ${mov.clientPhone || ''} ${mov.invoiceRef || ''} ${mov.notes || ''} ${mov.type || ''} ${mov.paymentStatus || ''}`.toLowerCase();
                     return (!query || text.includes(query)) && (!typeFilter || mov.type === typeFilter);
                 })
                 .sort((a, b) => String(b.mov.timestamp || b.mov.date || '').localeCompare(String(a.mov.timestamp || a.mov.date || '')));
@@ -1935,7 +2389,7 @@
             if (indexed.length === 0) {
                 tbody.innerHTML = `
                     <tr>
-                        <td colspan="10" class="px-6 py-12 text-center">
+                        <td colspan="11" class="px-6 py-12 text-center">
                             <div class="max-w-sm mx-auto space-y-3">
                                 <p class="text-sm text-slate-500 dark:text-slate-400">No Stock-In or Stock-Out movements recorded yet.</p>
                                 <div class="flex flex-wrap justify-center gap-2">
@@ -1955,6 +2409,7 @@
                 const unitRate = isIn ? parseNumericValue(mov.unitCost, 0) : parseNumericValue(mov.unitPrice, 0);
                 const totalVal = isIn ? parseNumericValue(mov.totalCost, 0) : parseNumericValue(mov.totalRevenue, 0);
                 const profitVal = parseNumericValue(mov.totalProfit, 0);
+                const payInfo = isIn ? null : getMovementPaymentInfo(mov);
                 const formattedTime = mov.timestamp
                     ? new Date(mov.timestamp).toLocaleString(undefined, { dateStyle: 'short', timeStyle: 'short' })
                     : (mov.date || '—');
@@ -1963,23 +2418,39 @@
                     : `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200/80 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-400/25"><i data-lucide="arrow-up-right" class="w-3 h-3"></i> Stock Out</span>`;
                 const refText = mov.invoiceRef ? String(mov.invoiceRef).toUpperCase() : '—';
                 const partyText = mov.partyName ? formatTitleCase(mov.partyName) : (mov.notes ? formatTitleCase(mov.notes) : '—');
+                const phoneSub = !isIn && payInfo?.clientPhone
+                    ? `<div class="text-[11px] font-mono text-slate-400 dark:text-slate-500">${escapeExpenseText(payInfo.clientPhone)}</div>`
+                    : '';
+                const paymentCell = isIn
+                    ? `<span class="text-xs text-slate-400 dark:text-slate-500">—</span>`
+                    : `<div>${renderPaymentStatusBadge(payInfo.status, payInfo.remainingDebt)}${payInfo.remainingDebt > 0.005 ? `<div class="text-[11px] font-mono tabular-nums text-rose-600 dark:text-rose-400 mt-1">Due: ${formatDH(payInfo.remainingDebt)}</div>` : ''}</div>`;
+                const receiptBtn = isIn
+                    ? ''
+                    : `<button type="button" onclick="openInvoiceModal(${index})" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200/80 hover:bg-indigo-100 dark:bg-indigo-500/15 dark:text-indigo-300 dark:border-indigo-400/25 dark:hover:bg-indigo-500/25 transition-all duration-200 hover:-translate-y-0.5 active:scale-95" title="Open Printable Invoice / Receipt">
+                            <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+                            <span>Receipt</span>
+                       </button>`;
 
                 return `
                     <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-700/30 transition-colors duration-200 whitespace-nowrap">
                         <td class="px-5 py-4 font-mono tabular-nums text-xs text-slate-600 dark:text-slate-300">${escapeExpenseText(formattedTime)}</td>
                         <td class="px-5 py-4">${typeBadge}</td>
                         <td class="px-5 py-4 font-mono text-xs font-semibold text-slate-700 dark:text-slate-200">${escapeExpenseText(refText)}</td>
-                        <td class="px-5 py-4 text-slate-600 dark:text-slate-300 max-w-[180px] truncate">${escapeExpenseText(partyText)}</td>
+                        <td class="px-5 py-4 text-slate-600 dark:text-slate-300 max-w-[190px] truncate">${escapeExpenseText(partyText)}${phoneSub}</td>
                         <td class="px-5 py-4 font-semibold text-slate-900 dark:text-slate-100">${escapeExpenseText(formatTitleCase(mov.productName))}</td>
                         <td class="px-5 py-4 text-right font-mono tabular-nums font-bold ${isIn ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-600 dark:text-amber-400'}">${isIn ? '+' : '-'}${qty}</td>
                         <td class="px-5 py-4 text-right font-mono tabular-nums text-slate-600 dark:text-slate-300">${formatDH(unitRate)}</td>
                         <td class="px-5 py-4 text-right font-mono tabular-nums font-semibold text-slate-900 dark:text-white">${formatDH(totalVal)}</td>
+                        <td class="px-5 py-4">${paymentCell}</td>
                         <td class="px-5 py-4 text-right font-mono tabular-nums font-bold ${isIn ? 'text-slate-400 dark:text-slate-500' : (profitVal >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400')}">${isIn ? '—' : formatSignedDH(profitVal)}</td>
                         <td class="px-5 py-4 text-right">
-                            <button type="button" onclick="deleteMovement(${index})" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200/80 hover:bg-rose-100 dark:bg-rose-500/15 dark:text-rose-300 dark:border-rose-400/25 dark:hover:bg-rose-500/25 transition-all duration-200 hover:-translate-y-0.5 active:scale-95">
-                                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-                                <span>Delete</span>
-                            </button>
+                            <div class="inline-flex items-center justify-end gap-2">
+                                ${receiptBtn}
+                                <button type="button" onclick="deleteMovement(${index})" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200/80 hover:bg-rose-100 dark:bg-rose-500/15 dark:text-rose-300 dark:border-rose-400/25 dark:hover:bg-rose-500/25 transition-all duration-200 hover:-translate-y-0.5 active:scale-95">
+                                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                    <span>Delete</span>
+                                </button>
+                            </div>
                         </td>
                     </tr>
                 `;
@@ -2078,6 +2549,7 @@
             }
 
             renderMovementsTable();
+            renderCreditsTable();
             renderAnalyticsSection();
             renderExpenses();
             lucide.createIcons();
@@ -2378,7 +2850,7 @@
 
             const filtered = appData.movements
                 .filter(mov => {
-                    const text = `${mov.productName || ''} ${mov.partyName || ''} ${mov.invoiceRef || ''} ${mov.notes || ''} ${mov.type || ''}`.toLowerCase();
+                    const text = `${mov.productName || ''} ${mov.partyName || ''} ${mov.clientPhone || ''} ${mov.invoiceRef || ''} ${mov.notes || ''} ${mov.type || ''} ${mov.paymentStatus || ''}`.toLowerCase();
                     return (!query || text.includes(query)) && (!typeFilter || mov.type === typeFilter);
                 })
                 .sort((a, b) => String(b.timestamp || b.date || '').localeCompare(String(a.timestamp || a.date || '')));
@@ -2395,12 +2867,16 @@
                     'Movement Type',
                     'Invoice / Order Ref',
                     'Client / Supplier',
+                    'Client Phone',
                     'Product Name',
                     'Quantity (Units)',
                     'Unit Cost (DH)',
                     'Unit Selling Price (DH)',
                     'Total Cost (DH)',
                     'Total Revenue (DH)',
+                    'Payment Status',
+                    'Amount Paid (DH)',
+                    'Remaining Debt (DH)',
                     'Gross Profit Earned (DH)',
                     'Notes'
                 ],
@@ -2412,9 +2888,13 @@
                     const totalCost = parseNumericValue(mov.totalCost, 0);
                     const totalRevenue = parseNumericValue(mov.totalRevenue, 0);
                     const totalProfit = parseNumericValue(mov.totalProfit, 0);
+                    const payInfo = isIn ? null : getMovementPaymentInfo(mov);
                     const formattedTime = mov.timestamp
                         ? new Date(mov.timestamp).toLocaleString()
                         : (mov.date || '');
+                    const statusLabel = isIn
+                        ? '—'
+                        : (payInfo.status === 'paid' ? 'Paid in Full' : (payInfo.status === 'partial' ? 'Partial Payment' : 'Unpaid / Credit'));
 
                     return [
                         formattedTime,
@@ -2422,12 +2902,16 @@
                         isIn ? 'Stock In (Purchase)' : 'Stock Out (Sale)',
                         mov.invoiceRef || '',
                         mov.partyName || '',
+                        isIn ? '' : payInfo.clientPhone,
                         formatTitleCase(mov.productName),
                         isIn ? qty : -qty,
                         unitCost.toFixed(2),
                         unitPrice.toFixed(2),
                         totalCost.toFixed(2),
                         totalRevenue.toFixed(2),
+                        statusLabel,
+                        isIn ? '0.00' : payInfo.amountPaid.toFixed(2),
+                        isIn ? '0.00' : payInfo.remainingDebt.toFixed(2),
                         isIn ? '0.00' : totalProfit.toFixed(2),
                         mov.notes || ''
                     ];
@@ -2438,6 +2922,65 @@
             const suffix = typeFilter ? `_${typeFilter}` : '';
             downloadCsvFile(`stock_movements${suffix}_${dateStr}.csv`, rows);
             showAppNotification(`Exported ${filtered.length} stock movement log${filtered.length === 1 ? '' : 's'} to CSV.`, 'success');
+        }
+
+        function exportCreditsCsv() {
+            const searchEl = document.getElementById('credit-search');
+            const filterEl = document.getElementById('credit-filter-status');
+            const query = searchEl ? searchEl.value.trim().toLowerCase() : '';
+            const statusFilter = filterEl ? filterEl.value : 'pending';
+
+            const filtered = appData.movements
+                .map(mov => ({ mov, info: getMovementPaymentInfo(mov) }))
+                .filter(({ mov, info }) => {
+                    if (mov.type !== 'out' || !info.isCreditSale) return false;
+                    const searchable = `${mov.partyName || ''} ${info.clientPhone} ${mov.invoiceRef || ''} ${mov.productName || ''} ${mov.notes || ''}`.toLowerCase();
+                    if (query && !searchable.includes(query)) return false;
+                    if (statusFilter === 'pending') return info.remainingDebt > 0.005;
+                    if (statusFilter === 'partial') return info.status === 'partial';
+                    if (statusFilter === 'unpaid') return info.status === 'unpaid';
+                    if (statusFilter === 'settled') return info.status === 'paid';
+                    return true;
+                })
+                .sort((a, b) => b.info.remainingDebt - a.info.remainingDebt);
+
+            if (filtered.length === 0) {
+                showAppNotification('No client credit records match the current view to export.', 'info');
+                return;
+            }
+
+            const rows = [
+                [
+                    'Client Name',
+                    'Phone Number',
+                    'Invoice Ref',
+                    'Sale Date',
+                    'Product',
+                    'Quantity',
+                    'Total Sale (DH)',
+                    'Amount Paid (DH)',
+                    'Remaining Debt (DH)',
+                    'Payment Status',
+                    'Notes'
+                ],
+                ...filtered.map(({ mov, info }) => [
+                    formatTitleCase(mov.partyName || 'Walk-In Client'),
+                    info.clientPhone,
+                    mov.invoiceRef || '',
+                    mov.date || '',
+                    formatTitleCase(mov.productName),
+                    parseNumericValue(mov.quantity, 0),
+                    info.total.toFixed(2),
+                    info.amountPaid.toFixed(2),
+                    info.remainingDebt.toFixed(2),
+                    info.status === 'paid' ? 'Paid in Full' : (info.status === 'partial' ? 'Partial Payment' : 'Unpaid / Credit'),
+                    mov.notes || ''
+                ])
+            ];
+
+            const dateStr = localDateString();
+            downloadCsvFile(`client_credits_${statusFilter}_${dateStr}.csv`, rows);
+            showAppNotification(`Exported ${filtered.length} client credit record${filtered.length === 1 ? '' : 's'} to CSV.`, 'success');
         }
 
         function exportProfitAnalyticsCsv() {
@@ -2923,6 +3466,7 @@
             const refInput = document.getElementById('mov-invoice-ref');
             const submitBtn = document.getElementById('mov-submit-btn');
             const titleEl = document.getElementById('movement-modal-title');
+            const paymentSection = document.getElementById('mov-out-payment-section');
 
             if (inBtn && outBtn) {
                 inBtn.className = `min-h-[38px] rounded-lg text-xs font-semibold transition-all duration-200 ${!isOut ? 'bg-emerald-600 text-white shadow-sm' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'}`;
@@ -2949,9 +3493,46 @@
                     ? `<i data-lucide="arrow-up-right" class="w-5 h-5 text-amber-500"></i><span>Stock Out / Client Sale</span>`
                     : `<i data-lucide="arrow-down-left" class="w-5 h-5 text-emerald-500"></i><span>Stock In / Purchase</span>`;
             }
+            if (paymentSection) {
+                paymentSection.classList.toggle('hidden', !isOut);
+            }
 
             onMovementProductChange();
+            onMovementPaymentStatusChange();
             lucide.createIcons();
+        }
+
+        function onMovementPaymentStatusChange() {
+            const isOut = movementContext.type === 'out';
+            const statusEl = document.getElementById('mov-payment-status');
+            const partyLabel = document.getElementById('mov-party-label');
+            const phoneLabel = document.getElementById('mov-phone-label');
+            const partialRow = document.getElementById('mov-partial-amounts-row');
+            const paidInput = document.getElementById('mov-amount-paid');
+            const status = statusEl ? statusEl.value : 'paid';
+            const isCredit = isOut && (status === 'partial' || status === 'unpaid');
+
+            if (partyLabel) {
+                partyLabel.textContent = isOut ? (isCredit ? 'Client Name *' : 'Client Name') : 'Supplier Name';
+            }
+            if (phoneLabel) {
+                phoneLabel.textContent = isCredit ? 'Client Phone *' : 'Client Phone Number';
+            }
+            if (partialRow) {
+                partialRow.classList.toggle('hidden', !isCredit);
+            }
+            if (paidInput) {
+                if (status === 'unpaid') {
+                    paidInput.value = '0.00';
+                    paidInput.readOnly = true;
+                } else {
+                    paidInput.readOnly = false;
+                    if (status === 'partial' && paidInput.value === '0.00') {
+                        paidInput.value = '';
+                    }
+                }
+            }
+            updateMovementPreview();
         }
 
         function onMovementProductChange() {
@@ -2973,12 +3554,16 @@
             const selectEl = document.getElementById('mov-product-select');
             const qtyEl = document.getElementById('mov-qty');
             const rateEl = document.getElementById('mov-rate');
+            const statusEl = document.getElementById('mov-payment-status');
+            const paidEl = document.getElementById('mov-amount-paid');
+            const debtDisplayEl = document.getElementById('mov-remaining-debt-display');
             if (!previewEl || !selectEl || !qtyEl || !rateEl) return;
 
             const idx = Number(selectEl.value);
             const item = appData.inventory[idx];
             if (!item) {
                 previewEl.innerHTML = `<span class="text-slate-500 dark:text-slate-400">Select a product to preview stock & profit impact.</span>`;
+                if (debtDisplayEl) debtDisplayEl.textContent = formatDH(0);
                 return;
             }
 
@@ -2987,23 +3572,40 @@
             const rate = Math.max(0, Number(rateEl.value) || 0);
             const isOut = movementContext.type === 'out';
             const nextQty = isOut ? p.qty - qty : p.qty + qty;
-            const totalValue = qty * rate;
+            const totalValue = Math.round(qty * rate * 100) / 100;
 
             if (isOut) {
                 const totalCost = qty * p.costPrice;
                 const profitEarned = totalValue - totalCost;
+                const paymentStatus = statusEl ? statusEl.value : 'paid';
+                const amountPaid = paymentStatus === 'paid'
+                    ? totalValue
+                    : (paymentStatus === 'unpaid' ? 0 : Math.max(0, parseNumericValue(paidEl?.value, 0)));
+                const remainingDebt = Math.max(0, Math.round((totalValue - amountPaid) * 100) / 100);
+                if (debtDisplayEl) {
+                    debtDisplayEl.textContent = formatDH(remainingDebt);
+                }
+
                 const stockWarning = nextQty < 0
                     ? `<p class="text-rose-600 dark:text-rose-400 font-semibold">Insufficient stock! Available: ${p.qty} units.</p>`
                     : (nextQty < LOW_STOCK_THRESHOLD
                         ? `<p class="text-amber-600 dark:text-amber-400 font-semibold">Low-stock alert will trigger (${nextQty} units remaining &lt; ${LOW_STOCK_THRESHOLD}).</p>`
                         : '');
+                const creditRows = paymentStatus !== 'paid'
+                    ? `
+                        <div class="flex justify-between pt-1 border-t border-slate-200/80 dark:border-slate-700/60"><span class="text-slate-500 dark:text-slate-400">Paid Now</span><span class="font-mono font-semibold tabular-nums text-emerald-600 dark:text-emerald-400">${formatDH(amountPaid)}</span></div>
+                        <div class="flex justify-between"><span class="text-slate-500 dark:text-slate-400">Remaining Client Debt</span><span class="font-mono font-bold tabular-nums text-rose-600 dark:text-rose-400">${formatDH(remainingDebt)}</span></div>
+                      `
+                    : '';
                 previewEl.innerHTML = `
                     <div class="flex justify-between"><span class="text-slate-500 dark:text-slate-400">Stock Level Change</span><span class="font-mono font-semibold tabular-nums text-slate-900 dark:text-white">${p.qty} → ${nextQty} units</span></div>
                     <div class="flex justify-between"><span class="text-slate-500 dark:text-slate-400">Sale Revenue</span><span class="font-mono font-semibold tabular-nums text-indigo-600 dark:text-indigo-400">${formatDH(totalValue)}</span></div>
                     <div class="flex justify-between"><span class="text-slate-500 dark:text-slate-400">Profit Earned</span><span class="font-mono font-bold tabular-nums ${profitEarned >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">${formatSignedDH(profitEarned)}</span></div>
+                    ${creditRows}
                     ${stockWarning}
                 `;
             } else {
+                if (debtDisplayEl) debtDisplayEl.textContent = formatDH(0);
                 previewEl.innerHTML = `
                     <div class="flex justify-between"><span class="text-slate-500 dark:text-slate-400">Stock Level Change</span><span class="font-mono font-semibold tabular-nums text-slate-900 dark:text-white">${p.qty} → ${nextQty} units</span></div>
                     <div class="flex justify-between"><span class="text-slate-500 dark:text-slate-400">Total Restock Cost</span><span class="font-mono font-bold tabular-nums text-cyan-600 dark:text-cyan-400">${formatDH(totalValue)}</span></div>
@@ -3022,8 +3624,17 @@
             document.getElementById('mov-notes').value = '';
             const partyEl = document.getElementById('mov-party');
             const refEl = document.getElementById('mov-invoice-ref');
+            const statusEl = document.getElementById('mov-payment-status');
+            const phoneEl = document.getElementById('mov-client-phone');
+            const paidEl = document.getElementById('mov-amount-paid');
             if (partyEl) partyEl.value = '';
             if (refEl) refEl.value = '';
+            if (statusEl) statusEl.value = 'paid';
+            if (phoneEl) phoneEl.value = '';
+            if (paidEl) {
+                paidEl.value = '';
+                paidEl.readOnly = false;
+            }
             populateMovementProductSelect(productIndex);
             setMovementModalType(type);
             document.getElementById('movement-modal').classList.remove('hidden');
@@ -3041,6 +3652,9 @@
             const rateRaw = document.getElementById('mov-rate').value;
             const partyEl = document.getElementById('mov-party');
             const refEl = document.getElementById('mov-invoice-ref');
+            const statusEl = document.getElementById('mov-payment-status');
+            const phoneEl = document.getElementById('mov-client-phone');
+            const paidEl = document.getElementById('mov-amount-paid');
             const notes = document.getElementById('mov-notes').value.trim();
             const partyName = partyEl ? partyEl.value.trim() : '';
             const invoiceRef = refEl ? refEl.value.trim() : '';
@@ -3071,9 +3685,54 @@
                 return;
             }
 
+            const totalRevenue = Math.round(quantity * rate * 100) / 100;
+            const paymentStatus = isOut && statusEl ? statusEl.value : 'paid';
+            const clientPhone = isOut && phoneEl ? phoneEl.value.trim() : '';
+            const isCreditSale = isOut && (paymentStatus === 'partial' || paymentStatus === 'unpaid');
+            let amountPaid = totalRevenue;
+            let remainingDebt = 0;
+
+            if (isCreditSale) {
+                if (!partyName) {
+                    setMovementModalError('Client Name is required when recording a Partial Payment or Unpaid Credit sale.');
+                    return;
+                }
+                if (!clientPhone) {
+                    setMovementModalError('Client Phone Number is required when recording a Partial Payment or Unpaid Credit sale.');
+                    return;
+                }
+                if (paymentStatus === 'unpaid') {
+                    amountPaid = 0;
+                    remainingDebt = totalRevenue;
+                } else {
+                    const paidRaw = paidEl ? paidEl.value.trim() : '';
+                    const parsedPaid = paidRaw === '' ? NaN : Math.round(Number(paidRaw) * 100) / 100;
+                    if (!Number.isFinite(parsedPaid) || parsedPaid <= 0) {
+                        setMovementModalError('Enter an Amount Paid greater than 0.00 DH for a Partial Payment (or select Unpaid / Credit).');
+                        return;
+                    }
+                    if (parsedPaid >= totalRevenue) {
+                        setMovementModalError(`Amount Paid (${formatDH(parsedPaid)}) covers the full sale (${formatDH(totalRevenue)}). Switch Payment Status to "Paid in Full" or enter a lower amount.`);
+                        return;
+                    }
+                    amountPaid = parsedPaid;
+                    remainingDebt = Math.max(0, Math.round((totalRevenue - amountPaid) * 100) / 100);
+                }
+            }
+
             const nextQty = isOut ? p.qty - quantity : p.qty + quantity;
             const nowIso = new Date().toISOString();
             const todayDate = localDateString();
+            const initialPaymentHistory = (isCreditSale && amountPaid > 0)
+                ? [{
+                    id: `pay-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+                    amount: amountPaid,
+                    date: todayDate,
+                    method: 'cash',
+                    notes: 'Initial partial payment at sale',
+                    recordedAt: nowIso
+                }]
+                : [];
 
             const movementPayload = isOut
                 ? {
@@ -3082,13 +3741,19 @@
                     productId: p.id || productItem._databaseId || p.name,
                     productName: p.name,
                     partyName,
+                    clientPhone,
                     invoiceRef,
                     quantity,
                     unitCost: p.costPrice,
                     unitPrice: rate,
                     totalCost: Math.round(quantity * p.costPrice * 100) / 100,
-                    totalRevenue: Math.round(quantity * rate * 100) / 100,
+                    totalRevenue,
                     totalProfit: Math.round((rate - p.costPrice) * quantity * 100) / 100,
+                    paymentStatus,
+                    amountPaid,
+                    remainingDebt,
+                    isCreditSale,
+                    paymentHistory: initialPaymentHistory,
                     date: todayDate,
                     timestamp: nowIso,
                     notes
@@ -3130,9 +3795,15 @@
                 closeMovementModal();
 
                 if (isOut && nextQty < LOW_STOCK_THRESHOLD) {
+                    const creditTag = remainingDebt > 0 ? ` · Client debt: ${formatDH(remainingDebt)}` : '';
                     showAppNotification(
-                        `Sale logged (${formatSignedDH(movementPayload.totalProfit)} profit). Low-stock alert: "${formatTitleCase(p.name)}" now has ${nextQty} unit${nextQty === 1 ? '' : 's'} remaining.`,
+                        `Sale logged (${formatSignedDH(movementPayload.totalProfit)} profit${creditTag}). Low-stock alert: "${formatTitleCase(p.name)}" now has ${nextQty} unit${nextQty === 1 ? '' : 's'} remaining.`,
                         'warning'
+                    );
+                } else if (isOut && remainingDebt > 0) {
+                    showAppNotification(
+                        `Credit sale logged for ${formatTitleCase(partyName)}: ${formatDH(totalRevenue)} total, ${formatDH(amountPaid)} paid, ${formatDH(remainingDebt)} remaining debt.`,
+                        'success'
                     );
                 } else if (isOut) {
                     showAppNotification(
@@ -3160,6 +3831,288 @@
                 submitBtn.disabled = false;
                 submitBtn.textContent = prevLabel;
             }
+        }
+
+        function setCreditPaymentError(message) {
+            const errorEl = document.getElementById('credit-payment-error');
+            if (!errorEl) return;
+            if (!message) {
+                errorEl.classList.add('hidden');
+                errorEl.textContent = '';
+                return;
+            }
+            errorEl.textContent = message;
+            errorEl.classList.remove('hidden');
+        }
+
+        function openCreditPaymentModal(index) {
+            const mov = appData.movements[index];
+            if (!mov || mov.type !== 'out') return;
+            const info = getMovementPaymentInfo(mov);
+            if (info.remainingDebt <= 0.005) {
+                showAppNotification('This invoice is already paid in full.', 'info');
+                return;
+            }
+
+            activeCreditMovementIndex = index;
+            setCreditPaymentError('');
+
+            const summaryEl = document.getElementById('credit-payment-summary');
+            const amountEl = document.getElementById('credit-pay-amount');
+            const dateEl = document.getElementById('credit-pay-date');
+            const methodEl = document.getElementById('credit-pay-method');
+            const notesEl = document.getElementById('credit-pay-notes');
+
+            if (summaryEl) {
+                summaryEl.innerHTML = `
+                    <div class="flex justify-between gap-2"><span class="text-slate-500 dark:text-slate-400">Client</span><span class="font-semibold text-slate-900 dark:text-white">${escapeExpenseText(formatTitleCase(mov.partyName || 'Client'))}${info.clientPhone ? ` · <span class="font-mono">${escapeExpenseText(info.clientPhone)}</span>` : ''}</span></div>
+                    <div class="flex justify-between gap-2"><span class="text-slate-500 dark:text-slate-400">Invoice / Product</span><span class="font-medium text-slate-800 dark:text-slate-200"><span class="font-mono">${escapeExpenseText(mov.invoiceRef || '—')}</span> · ${escapeExpenseText(formatTitleCase(mov.productName))}</span></div>
+                    <div class="flex justify-between gap-2 pt-1.5 border-t border-slate-200 dark:border-slate-700/60"><span class="text-slate-500 dark:text-slate-400">Total Sale / Paid</span><span class="font-mono tabular-nums text-slate-700 dark:text-slate-200">${formatDH(info.total)} / <span class="text-emerald-600 dark:text-emerald-400">${formatDH(info.amountPaid)}</span></span></div>
+                    <div class="flex justify-between gap-2"><span class="text-slate-500 dark:text-slate-400">Current Remaining Debt</span><span class="font-mono font-bold tabular-nums text-rose-600 dark:text-rose-400">${formatDH(info.remainingDebt)}</span></div>
+                `;
+            }
+
+            if (amountEl) {
+                amountEl.value = info.remainingDebt.toFixed(2);
+                amountEl.max = info.remainingDebt.toFixed(2);
+            }
+            if (dateEl) dateEl.value = localDateString();
+            if (methodEl) methodEl.value = 'cash';
+            if (notesEl) notesEl.value = '';
+
+            document.getElementById('credit-payment-modal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeCreditPaymentModal() {
+            activeCreditMovementIndex = null;
+            setCreditPaymentError('');
+            document.getElementById('credit-payment-modal').classList.add('hidden');
+        }
+
+        async function submitCreditPayment(event) {
+            event.preventDefault();
+            if (activeCreditMovementIndex === null) return;
+            const mov = appData.movements[activeCreditMovementIndex];
+            if (!mov || mov.type !== 'out') {
+                setCreditPaymentError('Selected credit record could not be found.');
+                return;
+            }
+
+            const info = getMovementPaymentInfo(mov);
+            const rawAmount = document.getElementById('credit-pay-amount').value;
+            const date = document.getElementById('credit-pay-date').value;
+            const method = document.getElementById('credit-pay-method').value || 'cash';
+            const notes = document.getElementById('credit-pay-notes').value.trim();
+            const submitBtn = document.getElementById('credit-pay-submit');
+
+            let payAmount = Math.round(Number(rawAmount) * 100) / 100;
+            if (!Number.isFinite(payAmount) || payAmount <= 0) {
+                setCreditPaymentError('Enter a payment amount greater than 0.00 DH.');
+                return;
+            }
+            if (payAmount > info.remainingDebt + 0.01) {
+                setCreditPaymentError(`Payment cannot exceed the remaining debt of ${formatDH(info.remainingDebt)}.`);
+                return;
+            }
+            if (payAmount > info.remainingDebt) {
+                payAmount = info.remainingDebt;
+            }
+
+            const nextPaid = Math.min(info.total, Math.round((info.amountPaid + payAmount) * 100) / 100);
+            const nextRemaining = Math.max(0, Math.round((info.total - nextPaid) * 100) / 100);
+            const nextStatus = nextRemaining <= 0.005 ? 'paid' : 'partial';
+            const finalPaid = nextStatus === 'paid' ? info.total : nextPaid;
+            const finalRemaining = nextStatus === 'paid' ? 0 : nextRemaining;
+
+            const nextHistory = [
+                ...info.history,
+                {
+                    id: `pay-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+                    amount: payAmount,
+                    date: date || localDateString(),
+                    method,
+                    notes,
+                    recordedAt: new Date().toISOString()
+                }
+            ];
+
+            submitBtn.disabled = true;
+            const prevText = submitBtn.textContent;
+            submitBtn.textContent = 'Saving...';
+            setCreditPaymentError('');
+
+            try {
+                await updateRecord('movements', activeCreditMovementIndex, {
+                    paymentStatus: nextStatus,
+                    amountPaid: finalPaid,
+                    remainingDebt: finalRemaining,
+                    isCreditSale: true,
+                    paymentHistory: nextHistory
+                });
+                closeCreditPaymentModal();
+                renderTables();
+                showAppNotification(
+                    finalRemaining === 0
+                        ? `Payment of ${formatDH(payAmount)} recorded. ${formatTitleCase(mov.partyName || 'Client')} credit balance is now fully settled.`
+                        : `Payment of ${formatDH(payAmount)} recorded. Remaining balance: ${formatDH(finalRemaining)}.`,
+                    'success'
+                );
+            } catch (error) {
+                console.error('Unable to record credit payment:', error);
+                const msg = formatDatabaseError(error, 'record credit payment');
+                setCreditPaymentError(msg);
+                showAppNotification(msg, 'error');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = prevText;
+            }
+        }
+
+        function openInvoiceModal(index) {
+            const mov = appData.movements[index];
+            if (!mov || mov.type !== 'out') return;
+            const sheetEl = document.getElementById('invoice-print-sheet');
+            const modalEl = document.getElementById('invoice-modal');
+            if (!sheetEl || !modalEl) return;
+
+            const info = getMovementPaymentInfo(mov);
+            const qty = parseNumericValue(mov.quantity, 0);
+            const unitPrice = parseNumericValue(mov.unitPrice, 0);
+            const companyFromSettings = appData.settings[0]?.companyName || document.getElementById('setting-company')?.value || 'ENTERPRISE GLOBAL SARL';
+            const companyName = String(companyFromSettings).trim().toUpperCase();
+            const invoiceRef = mov.invoiceRef ? String(mov.invoiceRef).toUpperCase() : `INV-${String(mov.id || index).slice(-6).toUpperCase()}`;
+            const formattedDate = mov.timestamp
+                ? new Date(mov.timestamp).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' })
+                : (mov.date || localDateString());
+            const clientName = mov.partyName ? formatTitleCase(mov.partyName) : 'Walk-In Client';
+            const statusText = info.status === 'paid' ? 'PAID IN FULL' : (info.status === 'partial' ? 'PARTIAL PAYMENT' : 'UNPAID / CREDIT');
+            const statusPillClass = info.status === 'paid'
+                ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                : (info.status === 'partial' ? 'bg-amber-50 text-amber-700 border-amber-200' : 'bg-rose-50 text-rose-700 border-rose-200');
+
+            const historyRowsHtml = info.history.length > 0
+                ? `
+                    <div class="pt-4 border-t border-slate-200 space-y-2">
+                        <h5 class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Payment History</h5>
+                        <div class="rounded-lg border border-slate-200 overflow-hidden">
+                            <table class="w-full text-left border-collapse text-xs">
+                                <thead>
+                                    <tr class="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase">
+                                        <th class="px-3 py-2 font-semibold">Date</th>
+                                        <th class="px-3 py-2 font-semibold">Method</th>
+                                        <th class="px-3 py-2 font-semibold">Memo</th>
+                                        <th class="px-3 py-2 font-semibold text-right">Amount</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-100">
+                                    ${info.history.map(entry => `
+                                        <tr>
+                                            <td class="px-3 py-2 font-mono tabular-nums text-slate-700">${escapeExpenseText(entry.date || '')}</td>
+                                            <td class="px-3 py-2 text-slate-700">${escapeExpenseText(formatTitleCase(entry.method || 'Cash'))}</td>
+                                            <td class="px-3 py-2 text-slate-500">${escapeExpenseText(entry.notes || 'Payment received')}</td>
+                                            <td class="px-3 py-2 text-right font-mono font-semibold tabular-nums text-emerald-700">${formatDH(parseNumericValue(entry.amount, 0))}</td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                  `
+                : '';
+
+            sheetEl.innerHTML = `
+                <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 border-b border-slate-200 pb-5">
+                    <div>
+                        <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-indigo-600">Sales Invoice &amp; Receipt</p>
+                        <h4 class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900 mt-1">${escapeExpenseText(companyName)}</h4>
+                        <p class="text-xs text-slate-500 mt-1">Currency: Moroccan Dirham (DH)</p>
+                    </div>
+                    <div class="sm:text-right space-y-1">
+                        <div class="text-xs text-slate-500 uppercase font-semibold">Invoice Reference</div>
+                        <div class="text-base font-mono font-bold text-slate-900">${escapeExpenseText(invoiceRef)}</div>
+                        <div class="text-xs font-mono text-slate-500">${escapeExpenseText(formattedDate)}</div>
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${statusPillClass}">${statusText}</span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-slate-50 rounded-xl border border-slate-200 p-4 text-xs">
+                    <div>
+                        <p class="uppercase font-bold tracking-wider text-slate-400 text-[10px]">Billed To (Client)</p>
+                        <p class="text-sm font-bold text-slate-900 mt-1">${escapeExpenseText(clientName)}</p>
+                        <p class="font-mono text-slate-600 mt-0.5">${escapeExpenseText(info.clientPhone || 'Phone not provided')}</p>
+                    </div>
+                    <div class="sm:text-right">
+                        <p class="uppercase font-bold tracking-wider text-slate-400 text-[10px]">Issued By</p>
+                        <p class="text-sm font-semibold text-slate-900 mt-1">${escapeExpenseText(companyName)}</p>
+                        <p class="font-mono text-slate-500 mt-0.5 truncate">${escapeExpenseText(currentUser || 'Authorized Staff')}</p>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto rounded-xl border border-slate-200">
+                    <table class="w-full text-left border-collapse text-sm">
+                        <thead>
+                            <tr class="bg-slate-50 border-b border-slate-200 text-slate-600 text-xs uppercase tracking-wider font-semibold">
+                                <th class="px-4 py-3">Item / Product</th>
+                                <th class="px-4 py-3 text-right">Qty</th>
+                                <th class="px-4 py-3 text-right">Unit Price</th>
+                                <th class="px-4 py-3 text-right">Total (DH)</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100">
+                            <tr>
+                                <td class="px-4 py-3.5 font-semibold text-slate-900">${escapeExpenseText(formatTitleCase(mov.productName))}</td>
+                                <td class="px-4 py-3.5 text-right font-mono tabular-nums text-slate-700">${qty}</td>
+                                <td class="px-4 py-3.5 text-right font-mono tabular-nums text-slate-700">${formatDH(unitPrice)}</td>
+                                <td class="px-4 py-3.5 text-right font-mono tabular-nums font-bold text-slate-900">${formatDH(info.total)}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pt-2">
+                    <div class="text-xs text-slate-500 max-w-xs">
+                        ${mov.notes ? `<p><span class="font-semibold text-slate-700">Notes:</span> ${escapeExpenseText(mov.notes)}</p>` : '<p>Thank you for your business.</p>'}
+                    </div>
+                    <div class="w-full sm:w-72 rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-2 text-sm">
+                        <div class="flex justify-between text-slate-600">
+                            <span>Invoice Total</span>
+                            <span class="font-mono font-bold tabular-nums text-slate-900">${formatDH(info.total)}</span>
+                        </div>
+                        <div class="flex justify-between text-emerald-700">
+                            <span>Amount Paid</span>
+                            <span class="font-mono font-bold tabular-nums">${formatDH(info.amountPaid)}</span>
+                        </div>
+                        <div class="flex justify-between pt-2 border-t border-slate-200 text-base font-extrabold ${info.remainingDebt > 0.005 ? 'text-rose-600' : 'text-slate-900'}">
+                            <span>Remaining Balance</span>
+                            <span class="font-mono tabular-nums">${formatDH(info.remainingDebt)}</span>
+                        </div>
+                    </div>
+                </div>
+
+                ${historyRowsHtml}
+            `;
+
+            modalEl.classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeInvoiceModal() {
+            document.body.classList.remove('printing-invoice');
+            const modalEl = document.getElementById('invoice-modal');
+            if (modalEl) modalEl.classList.add('hidden');
+        }
+
+        function printInvoiceModal() {
+            document.body.classList.add('printing-invoice');
+            const cleanup = () => {
+                document.body.classList.remove('printing-invoice');
+            };
+            window.addEventListener('afterprint', cleanup, { once: true });
+            setTimeout(() => {
+                window.print();
+                setTimeout(cleanup, 1500);
+            }, 60);
         }
 
         async function deleteMovement(index) {
@@ -3334,6 +4287,8 @@
                 closeModal();
                 closeMovementModal();
                 closeExpenseModal();
+                closeCreditPaymentModal();
+                closeInvoiceModal();
                 resolveConfirmModal(false);
             }
         });
@@ -3353,10 +4308,18 @@
             closeMovementModal,
             setMovementModalType,
             onMovementProductChange,
+            onMovementPaymentStatusChange,
             updateMovementPreview,
             submitStockMovement,
             deleteMovement,
             renderMovementsTable,
+            renderCreditsTable,
+            openCreditPaymentModal,
+            closeCreditPaymentModal,
+            submitCreditPayment,
+            openInvoiceModal,
+            closeInvoiceModal,
+            printInvoiceModal,
             setAnalyticsPeriod,
             openExpenseModal,
             closeExpenseModal,
@@ -3364,6 +4327,7 @@
             renderExpenses,
             printReport,
             exportMovementsCsv,
+            exportCreditsCsv,
             exportProfitAnalyticsCsv,
             saveCompanyPreferences,
             downloadArchive,
