@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,6 +11,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
+            darkMode: 'class',
             theme: {
                 extend: {
                     fontFamily: {
@@ -23,82 +24,91 @@
     </script>
     <script src="https://unpkg.com/lucide@latest"></script>
     <style>
+        .erp-split-shell {
+            background: #f8f9fa;
+            box-shadow: 0 36px 90px -20px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(255, 255, 255, 0.08);
+        }
+        .erp-emerald-panel {
+            background-color: #063c2d;
+            background-image:
+                radial-gradient(circle at 86% 18%, rgba(29, 199, 147, 0.72) 0%, rgba(16, 152, 112, 0.36) 38%, transparent 72%),
+                linear-gradient(155deg, #073f2f 0%, #053326 52%, #04281e 100%);
+        }
+        .erp-cta-btn,
         .ios-liquid-btn {
-            position: relative;
-            overflow: hidden;
-            isolation: isolate;
-            border-radius: 9999px !important;
-            backdrop-filter: blur(18px) saturate(185%);
-            -webkit-backdrop-filter: blur(18px) saturate(185%);
-            transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 300ms ease, filter 300ms ease, border-color 300ms ease;
+            transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms ease, background-color 200ms ease, opacity 200ms ease;
             transform: translateZ(0);
-            will-change: transform;
         }
-        .ios-liquid-btn::before {
-            content: "";
-            position: absolute;
-            inset: 1px 2px auto 2px;
-            height: 52%;
-            border-radius: 9999px;
-            background: linear-gradient(180deg, rgba(255, 255, 255, 0.44) 0%, rgba(255, 255, 255, 0.08) 65%, rgba(255, 255, 255, 0) 100%);
-            pointer-events: none;
-            z-index: -1;
-            transition: opacity 300ms ease;
-        }
-        .ios-liquid-btn::after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            border-radius: inherit;
-            background: radial-gradient(110px circle at var(--lx, 50%) var(--ly, 25%), rgba(255, 255, 255, 0.38), transparent 68%);
-            opacity: 0;
-            pointer-events: none;
-            z-index: -1;
-            transition: opacity 300ms ease;
-        }
+        .erp-cta-btn:hover:not(:disabled),
         .ios-liquid-btn:hover:not(:disabled) {
             transform: translate3d(0, -2px, 0);
-            filter: brightness(1.06);
         }
-        .ios-liquid-btn:hover:not(:disabled)::after {
-            opacity: 1;
-        }
+        .erp-cta-btn:active:not(:disabled),
         .ios-liquid-btn:active:not(:disabled) {
-            transform: scale(0.95);
-            filter: brightness(0.96);
+            transform: scale(0.97);
         }
         .ios-liquid-primary {
-            background: linear-gradient(180deg, rgba(217, 138, 60, 0.92) 0%, rgba(163, 92, 34, 0.98) 100%) !important;
-            border: 1px solid rgba(255, 232, 204, 0.38) !important;
-            color: #ffffff !important;
-            box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.45), inset 0 -1px 0 rgba(43, 38, 35, 0.35), 0 10px 24px -8px rgba(140, 88, 40, 0.65), 0 2px 8px rgba(20, 14, 10, 0.35) !important;
+            background: linear-gradient(180deg, #106049 0%, #0a3c2d 100%);
+            border: 1px solid rgba(110, 231, 183, 0.3);
+            color: #ffffff;
+            box-shadow: 0 8px 20px -6px rgba(10, 60, 45, 0.5);
         }
         .ios-liquid-emerald {
-            background: linear-gradient(180deg, rgba(52, 211, 153, 0.88) 0%, rgba(5, 150, 105, 0.95) 100%) !important;
-            border: 1px solid rgba(255, 255, 255, 0.38) !important;
-            color: #ffffff !important;
-            box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.52), inset 0 -1px 0 rgba(6, 78, 59, 0.28), 0 10px 24px -8px rgba(16, 185, 129, 0.55), 0 2px 8px rgba(20, 14, 10, 0.25) !important;
+            background: linear-gradient(180deg, #10b981 0%, #059669 100%);
+            border: 1px solid rgba(167, 243, 208, 0.35);
+            color: #ffffff;
+            box-shadow: 0 8px 20px -6px rgba(5, 150, 105, 0.45);
         }
-        .ios-liquid-glass-dark {
-            background: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.06) 100%) !important;
-            border: 1px solid rgba(255, 255, 255, 0.22) !important;
-            color: #f5f5f4 !important;
-            box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.28), inset 0 -1px 0 rgba(0, 0, 0, 0.25), 0 8px 18px -6px rgba(20, 14, 10, 0.45) !important;
+        @keyframes erpLogoEmerge {
+            0% {
+                opacity: 0;
+                transform: translate3d(0, 8px, 0) scale(0.95);
+            }
+            100% {
+                opacity: 1;
+                transform: translate3d(0, 0, 0) scale(1);
+            }
         }
-        .ios-liquid-ghost-tint {
-            background: linear-gradient(180deg, rgba(217, 138, 60, 0.20) 0%, rgba(140, 88, 40, 0.10) 100%) !important;
-            border: 1px solid rgba(251, 191, 36, 0.28) !important;
-            color: #fde68a !important;
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 4px 12px -4px rgba(20, 14, 10, 0.35) !important;
+        @keyframes erpLightSweep {
+            0% {
+                opacity: 0;
+                transform: translate3d(-150%, 0, 0) skewX(-18deg);
+            }
+            25% {
+                opacity: 0.95;
+            }
+            80% {
+                opacity: 0.85;
+            }
+            100% {
+                opacity: 0;
+                transform: translate3d(150%, 0, 0) skewX(-18deg);
+            }
         }
-        .login-glass-card {
-            background: linear-gradient(155deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.05) 55%, rgba(43, 38, 35, 0.38) 100%);
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 28px 64px -18px rgba(15, 10, 6, 0.72);
+        @keyframes erpCurtainReveal {
+            0% {
+                opacity: 1;
+                transform: translate3d(0, 0, 0);
+            }
+            100% {
+                opacity: 0;
+                transform: translate3d(0, -100%, 0);
+            }
+        }
+        .erp-curtain {
+            animation: erpCurtainReveal 540ms cubic-bezier(0.22, 1, 0.36, 1) 660ms forwards;
+            will-change: transform, opacity;
+        }
+        .erp-curtain-logo {
+            animation: erpLogoEmerge 460ms cubic-bezier(0.22, 1, 0.36, 1) 60ms both;
+        }
+        .erp-curtain-sweep {
+            animation: erpLightSweep 620ms cubic-bezier(0.22, 1, 0.36, 1) 180ms both;
         }
         @keyframes erpEnterUp {
             0% {
                 opacity: 0;
-                transform: translate3d(0, 16px, 0);
+                transform: translate3d(0, 14px, 0);
             }
             100% {
                 opacity: 1;
@@ -108,139 +118,249 @@
         @keyframes erpAmbientFloatA {
             0%, 100% {
                 transform: translate3d(0, 0, 0) scale(1);
-                opacity: 0.72;
+                opacity: 0.78;
             }
             50% {
-                transform: translate3d(20px, -16px, 0) scale(1.06);
+                transform: translate3d(18px, -14px, 0) scale(1.06);
                 opacity: 0.95;
             }
         }
-        @keyframes erpAmbientFloatB {
-            0%, 100% {
-                transform: translate3d(0, 0, 0) scale(1);
-                opacity: 0.65;
-            }
-            50% {
-                transform: translate3d(-22px, 14px, 0) scale(1.08);
-                opacity: 0.9;
-            }
-        }
         .erp-enter {
-            animation: erpEnterUp 600ms cubic-bezier(0.16, 1, 0.3, 1) both;
-            will-change: transform, opacity;
+            animation: erpEnterUp 420ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
         }
-        .erp-delay-1 { animation-delay: 80ms; }
-        .erp-delay-2 { animation-delay: 160ms; }
-        .erp-delay-3 { animation-delay: 240ms; }
-        .erp-delay-4 { animation-delay: 320ms; }
-        .erp-delay-5 { animation-delay: 400ms; }
-        .erp-delay-6 { animation-delay: 480ms; }
+        .erp-delay-1 { animation-delay: 720ms; }
+        .erp-delay-2 { animation-delay: 780ms; }
+        .erp-delay-3 { animation-delay: 840ms; }
+        .erp-delay-4 { animation-delay: 900ms; }
+        .erp-delay-5 { animation-delay: 960ms; }
+        .erp-delay-6 { animation-delay: 1020ms; }
+        .erp-modal-backdrop {
+            opacity: 0;
+            transition: opacity 200ms cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .erp-modal-backdrop.is-open {
+            opacity: 1;
+        }
+        .erp-modal-dialog {
+            opacity: 0;
+            transform: translate3d(0, 10px, 0) scale(0.95);
+            transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms ease;
+        }
+        .erp-modal-backdrop.is-open .erp-modal-dialog {
+            opacity: 1;
+            transform: translate3d(0, 0, 0) scale(1);
+        }
         .erp-ambient-a {
             animation: erpAmbientFloatA 16s ease-in-out infinite;
             will-change: transform, opacity;
         }
-        .erp-ambient-b {
-            animation: erpAmbientFloatB 20s ease-in-out infinite;
-            will-change: transform, opacity;
-        }
         @media (prefers-reduced-motion: reduce) {
-            .erp-enter, .erp-ambient-a, .erp-ambient-b {
+            .erp-curtain {
+                display: none !important;
+            }
+            .erp-enter, .erp-ambient-a, .erp-curtain-logo, .erp-curtain-sweep {
                 animation: none !important;
                 opacity: 1 !important;
                 transform: none !important;
             }
+            .erp-modal-backdrop, .erp-modal-dialog {
+                transition: none !important;
+                opacity: 1 !important;
+                transform: none !important;
+            }
+        }
+        :focus-visible {
+            outline: 2px solid #10b981;
+            outline-offset: 2px;
         }
     </style>
 </head>
-<body class="bg-[#2b2623] text-stone-100 flex items-center justify-center min-h-screen font-sans relative overflow-x-hidden overflow-y-auto p-4 sm:p-6" style="background-image: linear-gradient(165deg, #2b2623 0%, #332a24 38%, #4a3525 74%, #8c5828 100%);">
+<body class="bg-[#020a07] text-slate-100 flex flex-col items-center justify-between min-h-screen font-sans relative overflow-x-hidden overflow-y-auto p-4 sm:p-8" style="background-image: radial-gradient(ellipse 68% 52% at 72% 4%, rgba(16, 185, 129, 0.56) 0%, rgba(6, 95, 70, 0.36) 38%, rgba(2, 14, 10, 0.92) 78%), linear-gradient(155deg, #020806 0%, #041711 55%, #020907 100%);">
 
-    <!-- Slow-moving Warm Smoked-Taupe & Bronze Ambient Glows -->
-    <div class="pointer-events-none fixed inset-0 overflow-hidden" aria-hidden="true">
-        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_right,_rgba(140,88,40,0.42),_transparent_62%)]"></div>
-        <div class="erp-ambient-a absolute -top-28 left-1/4 w-full max-w-xl h-80 rounded-full bg-amber-500/15 blur-3xl"></div>
-        <div class="erp-ambient-b absolute -bottom-24 right-1/5 w-full max-w-lg h-80 rounded-full bg-orange-400/20 blur-3xl"></div>
-        <div class="erp-ambient-a absolute top-1/2 -left-24 w-72 h-72 rounded-full bg-stone-400/10 blur-3xl"></div>
-    </div>
-
-    <div class="login-glass-card erp-enter backdrop-blur-2xl bg-white/[0.07] border border-white/15 shadow-2xl w-[95%] max-w-md mx-auto p-6 sm:p-8 rounded-3xl relative space-y-6 my-auto">
-        
-        <!-- Secret Icon for Admin Only -->
-        <button id="secret-admin-btn" onclick="openAdminModal()" class="h-9 w-9 rounded-xl inline-flex items-center justify-center absolute top-5 right-5 text-stone-300 hover:text-amber-300 transition-all duration-200 hover:-translate-y-0.5 active:scale-95 hidden" title="Client Account Registration">
-            <i data-lucide="user-plus" class="w-5 h-5"></i>
-        </button>
-
-        <div class="text-center relative pt-1 pb-1">
-            <div class="erp-enter erp-delay-1 relative flex justify-center items-center mb-4">
-                <div class="pointer-events-none absolute w-32 h-32 rounded-full bg-amber-400/20 blur-2xl"></div>
-                <svg viewBox="0 0 120 156" class="relative w-20 h-24 sm:w-24 sm:h-28 overflow-visible drop-shadow-[0_10px_22px_rgba(217,138,60,0.28)]" aria-hidden="true">
-                    <defs>
-                        <linearGradient id="tower-steel" x1="15%" y1="5%" x2="88%" y2="95%">
-                            <stop offset="0%" stop-color="#ffffff" />
-                            <stop offset="45%" stop-color="#f5ede4" />
-                            <stop offset="78%" stop-color="#d6c2ae" />
-                            <stop offset="100%" stop-color="#fef3c7" />
-                        </linearGradient>
-                        <linearGradient id="tower-highlight" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#ffffff" stop-opacity="1" />
-                            <stop offset="100%" stop-color="#fde68a" stop-opacity="0.75" />
-                        </linearGradient>
-                    </defs>
-                    <!-- Left Tower -->
-                    <path d="M18 142 V48 L58 13 V52.5" fill="none" stroke="url(#tower-steel)" stroke-width="6.5" stroke-linecap="square" stroke-linejoin="miter" />
-                    <!-- Middle Tower -->
-                    <path d="M46 142 V63 L86 28 V67.5" fill="none" stroke="url(#tower-steel)" stroke-width="6.5" stroke-linecap="square" stroke-linejoin="miter" />
-                    <!-- Right Tower -->
-                    <path d="M74 142 V78 L102 53.5 V142" fill="none" stroke="url(#tower-steel)" stroke-width="6.5" stroke-linecap="square" stroke-linejoin="miter" />
-                    <!-- Base Foundation -->
-                    <path d="M18 142 H102" fill="none" stroke="url(#tower-steel)" stroke-width="6.5" stroke-linecap="square" />
-                    <!-- Crisp Top-Left Specular Edge & Bottom-Right Accent -->
-                    <path d="M18 76 V48 L58 13" fill="none" stroke="url(#tower-highlight)" stroke-width="6.5" stroke-linecap="square" stroke-linejoin="miter" />
-                    <polygon points="90,145.25 105.25,145.25 105.25,130" fill="#ffffff" />
+    <!-- Luxury Branded Entrance Sequence (1.2s Curtain Reveal) -->
+    <div id="erp-entrance-curtain" aria-hidden="true" class="erp-curtain fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#020a07]" style="background-image: radial-gradient(circle at 50% 42%, rgba(16, 185, 129, 0.24), transparent 58%), linear-gradient(160deg, #020a07 0%, #052e22 54%, #064e3b 100%);">
+        <div class="erp-curtain-logo relative flex flex-col items-center">
+            <div class="relative overflow-hidden rounded-3xl p-5">
+                <div class="pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 erp-curtain-sweep" style="background: linear-gradient(105deg, transparent 0%, rgba(251, 191, 36, 0.38) 45%, rgba(52, 211, 153, 0.58) 55%, transparent 100%);"></div>
+                <svg viewBox="0 0 120 156" class="relative w-16 h-20 sm:w-20 sm:h-24 overflow-visible drop-shadow-[0_12px_28px_rgba(16,185,129,0.42)]">
+                    <path d="M18 142 V48 L58 13 V52.5" fill="none" stroke="#ffffff" stroke-width="6.8" stroke-linecap="square" stroke-linejoin="miter" />
+                    <path d="M46 142 V63 L86 28 V67.5" fill="none" stroke="#d1fae5" stroke-width="6.8" stroke-linecap="square" stroke-linejoin="miter" />
+                    <path d="M74 142 V78 L102 53.5 V142" fill="none" stroke="#6ee7b7" stroke-width="6.8" stroke-linecap="square" stroke-linejoin="miter" />
+                    <path d="M18 142 H102" fill="none" stroke="#ffffff" stroke-width="6.8" stroke-linecap="square" />
+                    <polygon points="90,145.25 105.25,145.25 105.25,130" fill="#fbbf24" />
                 </svg>
             </div>
-            <!-- Click this title 12 times quickly to unlock admin icon -->
-            <div class="erp-enter erp-delay-2">
-                <h1 id="secret-title" class="text-lg sm:text-xl font-extrabold tracking-[0.2em] text-white uppercase cursor-pointer select-none drop-shadow-[0_2px_10px_rgba(255,255,255,0.18)]">ENTERPRISE-ERP</h1>
-                <p class="text-[11px] font-medium tracking-[0.28em] sm:tracking-[0.34em] text-stone-200/85 uppercase mt-1.5">MANAGE AND GROW</p>
+            <div class="mt-2 text-center">
+                <div class="text-base sm:text-lg font-extrabold tracking-[0.26em] text-white uppercase">ENTERPRISE-ERP</div>
+                <div class="text-[10px] font-medium tracking-[0.34em] text-emerald-200/85 uppercase mt-1">Manage &amp; Grow</div>
             </div>
-        </div>
-
-        <form id="login-form" onsubmit="handleLogin(event)" class="space-y-4">
-            <div class="erp-enter erp-delay-3">
-                <label for="login-email" class="block text-xs font-semibold text-stone-200 mb-1.5 uppercase tracking-wider">Company Email</label>
-                <input id="login-email" type="email" autocomplete="off" autocapitalize="none" required placeholder="company@domain.com" class="w-full h-11 bg-white/10 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white placeholder:text-stone-300/65 transition-all duration-300 focus:outline-none focus:border-amber-400/75 focus:ring-4 focus:ring-amber-500/20 focus:bg-white/15">
-            </div>
-            <div class="erp-enter erp-delay-4">
-                <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-                    <label for="login-password" class="block text-xs font-semibold text-stone-200 uppercase tracking-wider">Password</label>
-                    <button type="button" onclick="openForgotPasswordModal()" class="ios-liquid-btn ios-liquid-ghost-tint h-8 px-3 rounded-xl text-xs font-semibold inline-flex items-center justify-center hover:-translate-y-0.5 active:scale-95 transition-all duration-200">
-                        Forgot Password?
-                    </button>
-                </div>
-                <input id="login-password" type="password" autocomplete="off" required placeholder="••••••••" class="w-full h-11 bg-white/10 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white placeholder:text-stone-300/65 transition-all duration-300 focus:outline-none focus:border-amber-400/75 focus:ring-4 focus:ring-amber-500/20 focus:bg-white/15">
-            </div>
-            <div id="login-status" class="hidden rounded-xl px-4 py-3 text-xs font-medium border leading-relaxed"></div>
-            <div class="erp-enter erp-delay-5 pt-1">
-                <button id="login-submit-btn" type="submit" class="ios-liquid-btn ios-liquid-primary w-full h-11 disabled:opacity-60 disabled:cursor-not-allowed font-semibold text-sm inline-flex items-center justify-center gap-2 hover:-translate-y-0.5 active:scale-95 transition-all duration-200">
-                    Sign In
-                </button>
-            </div>
-        </form>
-
-        <div class="erp-enter erp-delay-6 text-center pt-2">
-            <span class="text-xs text-stone-300/80">Authorized enterprise access only.</span>
         </div>
     </div>
+    <script>
+        (function () {
+            var curtain = document.getElementById('erp-entrance-curtain');
+            if (!curtain) return;
+            var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (reduced) {
+                curtain.style.display = 'none';
+                return;
+            }
+            setTimeout(function () { curtain.style.pointerEvents = 'none'; }, 660);
+            setTimeout(function () { curtain.style.display = 'none'; }, 1240);
+        })();
+    </script>
+
+    <a href="#login-form" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[80] focus:px-4 focus:py-2 focus:rounded-xl focus:bg-emerald-700 focus:text-white focus:font-bold focus:text-xs focus:shadow-xl">Skip to sign-in form</a>
+
+    <!-- Atmospheric Emerald Top-Right Glow -->
+    <div class="pointer-events-none fixed inset-0 overflow-hidden" aria-hidden="true">
+        <div class="erp-ambient-a absolute -top-28 right-[12%] w-[36rem] h-[22rem] rounded-full bg-emerald-400/20 blur-3xl"></div>
+        <div class="absolute bottom-0 right-0 w-[30rem] h-[20rem] rounded-full bg-emerald-900/25 blur-3xl"></div>
+    </div>
+
+    <div class="hidden sm:block" aria-hidden="true"></div>
+
+    <main aria-label="Enterprise ERP Sign In" class="erp-split-shell erp-enter erp-delay-1 relative z-10 w-full max-w-[1040px] mx-auto my-auto rounded-[28px] p-2.5 sm:p-3.5 grid grid-cols-1 lg:grid-cols-12 items-stretch overflow-hidden">
+        <!-- Left Panel: Emerald Brand & Feature Highlights -->
+        <section class="erp-emerald-panel lg:col-span-6 rounded-[20px] p-7 sm:p-10 lg:p-12 flex flex-col justify-between text-white relative overflow-hidden">
+            <div class="space-y-8">
+                <!-- Brand Mark -->
+                <div class="erp-enter erp-delay-1 flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-white text-[#063c2d] flex items-center justify-center shadow-sm shrink-0">
+                        <svg viewBox="0 0 120 156" role="img" aria-label="Enterprise-ERP emblem" class="w-5 h-6 overflow-visible">
+                            <path d="M18 142 V48 L58 13 V52.5" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="square" stroke-linejoin="miter" />
+                            <path d="M46 142 V63 L86 28 V67.5" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="square" stroke-linejoin="miter" />
+                            <path d="M74 142 V78 L102 53.5 V142" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="square" stroke-linejoin="miter" />
+                            <path d="M18 142 H102" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="square" />
+                            <polygon points="90,145.25 105.25,145.25 105.25,130" fill="#10b981" />
+                        </svg>
+                    </div>
+                    <!-- Click this title 12 times quickly to reveal registration shortcut -->
+                    <span id="secret-title" class="text-xl font-bold tracking-tight text-white cursor-pointer select-none">Enterprise-ERP</span>
+                </div>
+
+                <!-- Hero Headline -->
+                <div class="erp-enter erp-delay-2 pt-2">
+                    <h1 class="text-3xl sm:text-[38px] font-extrabold tracking-tight text-white uppercase leading-[1.08]">WELCOME BACK.</h1>
+                    <p class="text-sm sm:text-[15px] text-white/85 mt-3 leading-relaxed max-w-sm">
+                        Pick up where you left off and keep your business moving.
+                    </p>
+                </div>
+
+                <!-- 3 Feature Highlights -->
+                <div class="erp-enter erp-delay-3 space-y-6 pt-2">
+                    <div class="flex items-start gap-4">
+                        <div class="w-11 h-11 rounded-xl bg-[#cfe8df] text-[#09382a] flex items-center justify-center shrink-0 shadow-sm">
+                            <i data-lucide="store" class="w-5 h-5" aria-hidden="true"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-[15px] font-bold text-white leading-snug">Manage your business</h2>
+                            <p class="text-[13px] text-white/80 leading-relaxed mt-0.5">Products, stock levels, suppliers, and branches in one place.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-4">
+                        <div class="w-11 h-11 rounded-xl bg-[#cfe8df] text-[#09382a] flex items-center justify-center shrink-0 shadow-sm">
+                            <i data-lucide="shopping-cart" class="w-5 h-5" aria-hidden="true"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-[15px] font-bold text-white leading-snug">Keep selling</h2>
+                            <p class="text-[13px] text-white/80 leading-relaxed mt-0.5">Stock movements, invoices, and client credits stay connected.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-4">
+                        <div class="w-11 h-11 rounded-xl bg-[#cfe8df] text-[#09382a] flex items-center justify-center shrink-0 shadow-sm">
+                            <i data-lucide="trending-up" class="w-5 h-5" aria-hidden="true"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-[15px] font-bold text-white leading-snug">Keep growing</h2>
+                            <p class="text-[13px] text-white/80 leading-relaxed mt-0.5">Track margins, expenses, and live DH profits at a glance.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Right Panel: Clean White Sign-In Form -->
+        <section class="lg:col-span-6 relative flex flex-col justify-center px-6 py-10 sm:px-12 lg:px-14 bg-[#f8f9fa] text-slate-900">
+            <!-- Account Registration Quick Icon (revealed on 12 title clicks) -->
+            <button id="secret-admin-btn" type="button" onclick="openAdminModal()" class="h-9 w-9 rounded-xl inline-flex items-center justify-center absolute top-4 right-4 text-slate-500 hover:text-emerald-800 hover:bg-slate-200/70 transition-all duration-200 hidden" title="Client Account Registration" aria-label="Open Client Account Registration">
+                <i data-lucide="user-plus" class="w-5 h-5" aria-hidden="true"></i>
+            </button>
+
+            <div class="w-full max-w-[360px] mx-auto">
+                <div class="erp-enter erp-delay-2 text-center mb-8">
+                    <h2 class="text-2xl sm:text-[30px] font-extrabold text-[#0b1210] tracking-tight leading-[1.15] text-balance">
+                        Welcome back to<br>Enterprise-ERP
+                    </h2>
+                </div>
+
+                <form id="login-form" onsubmit="handleLogin(event)" class="space-y-4">
+                    <div class="erp-enter erp-delay-3">
+                        <label for="login-email" class="block text-xs font-bold text-[#111815] mb-1.5">Email address</label>
+                        <input id="login-email" type="email" autocomplete="email" autocapitalize="none" required placeholder="you@company.com" class="w-full h-11 bg-[#e9ecef] hover:bg-[#e3e7ea] focus:bg-white border border-transparent focus:border-[#0d3b2e]/40 focus:ring-4 focus:ring-emerald-600/15 rounded-xl px-4 text-sm text-slate-900 placeholder:text-slate-500 transition-all duration-200 focus:outline-none">
+                    </div>
+
+                    <div class="erp-enter erp-delay-4">
+                        <label for="login-password" class="block text-xs font-bold text-[#111815] mb-1.5">Password</label>
+                        <input id="login-password" type="password" autocomplete="current-password" required placeholder="Enter your password" class="w-full h-11 bg-[#e9ecef] hover:bg-[#e3e7ea] focus:bg-white border border-transparent focus:border-[#0d3b2e]/40 focus:ring-4 focus:ring-emerald-600/15 rounded-xl px-4 text-sm text-slate-900 placeholder:text-slate-500 transition-all duration-200 focus:outline-none">
+                        <div class="mt-2.5">
+                            <button type="button" onclick="openForgotPasswordModal()" class="text-xs font-bold text-[#111815] underline underline-offset-4 hover:text-[#0d5c46] transition-colors">
+                                Forgot password?
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="login-status" role="status" aria-live="polite" class="hidden rounded-xl px-4 py-3 text-xs font-medium border leading-relaxed"></div>
+
+                    <div class="erp-enter erp-delay-5 pt-2">
+                        <button id="login-submit-btn" type="submit" class="erp-cta-btn w-full h-12 rounded-full bg-[#0e3a2d] hover:bg-[#092b21] text-white font-semibold text-sm shadow-[0_14px_28px_-10px_rgba(14,58,45,0.52)] hover:shadow-lg disabled:opacity-60 disabled:cursor-not-allowed inline-flex items-center justify-center gap-2">
+                            <span>Sign in</span>
+                            <i data-lucide="arrow-up-right" class="w-4 h-4" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                </form>
+
+                <div class="erp-enter erp-delay-6 text-center pt-5">
+                    <p class="text-xs text-slate-600">
+                        Don't have an Enterprise-ERP account?
+                        <button type="button" onclick="openAdminModal()" class="font-bold text-[#0e3a2d] underline underline-offset-4 hover:text-emerald-700 transition-colors ml-0.5">
+                            Create your account
+                        </button>
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Subtle Legal & Transparency Footer Bar -->
+    <footer aria-label="Legal and company information" class="relative z-10 w-full max-w-3xl mx-auto pt-6 pb-2 text-center space-y-2">
+        <nav aria-label="Legal policies" class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-xs text-emerald-100/80">
+            <button type="button" onclick="openLegalModal('privacy')" class="hover:text-white underline-offset-4 hover:underline transition-colors">Privacy Policy</button>
+            <span class="text-emerald-400/50" aria-hidden="true">·</span>
+            <button type="button" onclick="openLegalModal('terms')" class="hover:text-white underline-offset-4 hover:underline transition-colors">Terms of Service</button>
+            <span class="text-emerald-400/50" aria-hidden="true">·</span>
+            <button type="button" onclick="openLegalModal('refund')" class="hover:text-white underline-offset-4 hover:underline transition-colors">Refund Policy</button>
+            <span class="text-emerald-400/50" aria-hidden="true">·</span>
+            <button type="button" onclick="openLegalModal('cookies')" class="hover:text-white underline-offset-4 hover:underline transition-colors">Cookie Policy</button>
+            <span class="text-emerald-400/50" aria-hidden="true">·</span>
+            <button type="button" onclick="openCookieSettings()" class="hover:text-white underline-offset-4 hover:underline transition-colors">Cookie Settings</button>
+        </nav>
+        <p class="text-[11px] text-emerald-100/65">
+            Enterprise Global SARL · Support: <span class="font-mono">support@enterprise-erp.ma</span> · Transparent pricing, zero ad tracking.
+        </p>
+    </footer>
 
     <!-- Forgot Password Recovery Modal -->
-    <div id="forgot-password-modal" onclick="if (event.target === this) closeForgotPasswordModal()" class="fixed inset-0 bg-[#1a1512]/80 backdrop-blur-md hidden flex items-center justify-center z-50 p-4 overflow-y-auto">
-        <div class="erp-enter backdrop-blur-2xl bg-[#2b2623]/95 border border-white/15 rounded-3xl shadow-2xl w-[95%] max-w-md mx-auto p-6 max-h-[90vh] overflow-y-auto space-y-5">
-            <div class="flex justify-between items-center gap-3 border-b border-white/10 pb-4">
-                <h3 id="forgot-modal-title" class="text-base font-bold leading-snug text-white flex items-center gap-2">
-                    <i data-lucide="key-round" class="text-amber-400 w-5 h-5 shrink-0"></i> Reset Password
+    <div id="forgot-password-modal" role="dialog" aria-modal="true" aria-labelledby="forgot-modal-title" onclick="if (event.target === this) closeForgotPasswordModal()" class="erp-modal-backdrop fixed inset-0 bg-[#020a07]/80 backdrop-blur-md hidden flex items-center justify-center z-50 p-4 overflow-y-auto">
+        <div class="erp-modal-dialog bg-[#f8f9fa] border border-slate-200 rounded-2xl shadow-2xl w-[95%] max-w-md mx-auto p-6 max-h-[90vh] overflow-y-auto space-y-5 text-slate-900">
+            <div class="flex justify-between items-center gap-3 border-b border-slate-200 pb-4">
+                <h3 id="forgot-modal-title" class="text-base font-bold leading-snug text-slate-900 flex items-center gap-2">
+                    <i data-lucide="key-round" class="text-emerald-700 w-5 h-5 shrink-0" aria-hidden="true"></i> Reset Password
                 </h3>
-                <button type="button" onclick="closeForgotPasswordModal()" class="h-9 w-9 -mr-1.5 rounded-xl inline-flex items-center justify-center text-stone-300 hover:text-white hover:bg-white/10 transition-all duration-200 active:scale-95" aria-label="Close password recovery modal">
-                    <i data-lucide="x" class="w-5 h-5"></i>
+                <button type="button" onclick="closeForgotPasswordModal()" class="h-9 w-9 -mr-1.5 rounded-xl inline-flex items-center justify-center text-slate-500 hover:text-slate-900 hover:bg-slate-200/70 transition-all duration-200 active:scale-95" aria-label="Close password recovery modal">
+                    <i data-lucide="x" class="w-5 h-5" aria-hidden="true"></i>
                 </button>
             </div>
 
@@ -248,18 +368,18 @@
 
             <!-- Step 1: Request recovery email -->
             <form id="forgot-request-form" onsubmit="handlePasswordResetRequest(event)" class="space-y-4">
-                <p class="text-xs text-stone-200/85 leading-relaxed">
+                <p class="text-xs text-slate-600 leading-relaxed">
                     Enter your company email address and we'll send a Supabase password recovery link to reset your credentials.
                 </p>
                 <div>
-                    <label for="reset-email" class="block text-xs font-semibold text-stone-200 mb-1.5 uppercase tracking-wider">Company Email</label>
-                    <input id="reset-email" type="email" autocomplete="email" autocapitalize="none" required placeholder="company@domain.com" class="w-full h-11 bg-white/10 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white placeholder:text-stone-300/65 transition-all duration-300 focus:outline-none focus:border-amber-400/75 focus:ring-4 focus:ring-amber-500/20">
+                    <label for="reset-email" class="block text-xs font-bold text-slate-900 mb-1.5">Email address</label>
+                    <input id="reset-email" type="email" autocomplete="email" autocapitalize="none" required placeholder="you@company.com" class="w-full h-11 bg-[#e9ecef] focus:bg-white border border-transparent focus:border-[#0d3b2e]/40 focus:ring-4 focus:ring-emerald-600/15 rounded-xl px-4 text-sm text-slate-900 placeholder:text-slate-500 transition-all duration-200 focus:outline-none">
                 </div>
                 <div class="flex flex-col-reverse sm:flex-row gap-3 pt-1">
-                    <button type="button" onclick="closeForgotPasswordModal()" class="ios-liquid-btn ios-liquid-glass-dark w-full sm:w-1/3 h-10 px-4 rounded-xl font-semibold text-sm inline-flex items-center justify-center hover:-translate-y-0.5 active:scale-95 transition-all duration-200">
+                    <button type="button" onclick="closeForgotPasswordModal()" class="erp-cta-btn w-full sm:w-1/3 h-10 px-4 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-800 font-semibold text-sm inline-flex items-center justify-center">
                         Cancel
                     </button>
-                    <button id="reset-request-btn" type="submit" class="ios-liquid-btn ios-liquid-primary w-full sm:w-2/3 h-10 px-4 rounded-xl disabled:opacity-60 disabled:cursor-not-allowed font-semibold text-sm inline-flex items-center justify-center hover:-translate-y-0.5 active:scale-95 transition-all duration-200">
+                    <button id="reset-request-btn" type="submit" class="erp-cta-btn w-full sm:w-2/3 h-10 px-4 rounded-full bg-[#0e3a2d] hover:bg-[#092b21] text-white disabled:opacity-60 disabled:cursor-not-allowed font-semibold text-sm inline-flex items-center justify-center shadow-md">
                         Send Recovery Link
                     </button>
                 </div>
@@ -267,61 +387,71 @@
 
             <!-- Step 2: Set new password after clicking recovery link -->
             <form id="forgot-update-form" onsubmit="handlePasswordUpdate(event)" class="space-y-4 hidden">
-                <p class="text-xs text-stone-200/85 leading-relaxed">
+                <p class="text-xs text-slate-600 leading-relaxed">
                     Recovery link verified. Choose a new password (minimum 6 characters) for your account.
                 </p>
                 <div>
-                    <label for="reset-new-password" class="block text-xs font-semibold text-stone-200 mb-1.5 uppercase tracking-wider">New Password</label>
-                    <input id="reset-new-password" type="password" autocomplete="new-password" minlength="6" required placeholder="Minimum 6 characters" class="w-full h-11 bg-white/10 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white placeholder:text-stone-300/65 transition-all duration-300 focus:outline-none focus:border-amber-400/75 focus:ring-4 focus:ring-amber-500/20">
+                    <label for="reset-new-password" class="block text-xs font-bold text-slate-900 mb-1.5">New Password</label>
+                    <input id="reset-new-password" type="password" autocomplete="new-password" minlength="6" required placeholder="Minimum 6 characters" class="w-full h-11 bg-[#e9ecef] focus:bg-white border border-transparent focus:border-[#0d3b2e]/40 focus:ring-4 focus:ring-emerald-600/15 rounded-xl px-4 text-sm text-slate-900 placeholder:text-slate-500 transition-all duration-200 focus:outline-none">
                 </div>
                 <div>
-                    <label for="reset-confirm-password" class="block text-xs font-semibold text-stone-200 mb-1.5 uppercase tracking-wider">Confirm Password</label>
-                    <input id="reset-confirm-password" type="password" autocomplete="new-password" minlength="6" required placeholder="Re-enter new password" class="w-full h-11 bg-white/10 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white placeholder:text-stone-300/65 transition-all duration-300 focus:outline-none focus:border-amber-400/75 focus:ring-4 focus:ring-amber-500/20">
+                    <label for="reset-confirm-password" class="block text-xs font-bold text-slate-900 mb-1.5">Confirm Password</label>
+                    <input id="reset-confirm-password" type="password" autocomplete="new-password" minlength="6" required placeholder="Re-enter new password" class="w-full h-11 bg-[#e9ecef] focus:bg-white border border-transparent focus:border-[#0d3b2e]/40 focus:ring-4 focus:ring-emerald-600/15 rounded-xl px-4 text-sm text-slate-900 placeholder:text-slate-500 transition-all duration-200 focus:outline-none">
                 </div>
-                <button id="reset-update-btn" type="submit" class="ios-liquid-btn ios-liquid-emerald w-full h-10 px-4 rounded-xl disabled:opacity-60 disabled:cursor-not-allowed font-semibold text-sm inline-flex items-center justify-center hover:-translate-y-0.5 active:scale-95 transition-all duration-200">
+                <button id="reset-update-btn" type="submit" class="erp-cta-btn w-full h-11 px-4 rounded-full bg-[#0e3a2d] hover:bg-[#092b21] text-white disabled:opacity-60 disabled:cursor-not-allowed font-semibold text-sm inline-flex items-center justify-center shadow-md">
                     Update Password
                 </button>
             </form>
 
             <!-- Step 3: Post-update actions -->
             <div id="forgot-complete-actions" class="hidden space-y-3">
-                <button type="button" onclick="window.location.href = 'app.html'" class="ios-liquid-btn ios-liquid-primary w-full h-10 px-4 rounded-xl font-semibold text-sm inline-flex items-center justify-center hover:-translate-y-0.5 active:scale-95 transition-all duration-200">
+                <button type="button" onclick="window.location.href = 'app.html'" class="erp-cta-btn w-full h-11 px-4 rounded-full bg-[#0e3a2d] hover:bg-[#092b21] text-white font-semibold text-sm inline-flex items-center justify-center shadow-md">
                     Continue to Dashboard
                 </button>
-                <button type="button" onclick="closeForgotPasswordModal()" class="ios-liquid-btn ios-liquid-glass-dark w-full h-10 px-4 rounded-xl font-semibold text-sm inline-flex items-center justify-center hover:-translate-y-0.5 active:scale-95 transition-all duration-200">
+                <button type="button" onclick="closeForgotPasswordModal()" class="erp-cta-btn w-full h-10 px-4 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-800 font-semibold text-sm inline-flex items-center justify-center">
                     Back to Sign In
                 </button>
             </div>
         </div>
     </div>
 
-    <!-- Admin Account Creation Modal -->
-    <div id="admin-modal" onclick="if (event.target === this) closeAdminModal()" class="fixed inset-0 bg-[#1a1512]/80 backdrop-blur-md hidden flex items-center justify-center z-50 p-4 overflow-y-auto">
-        <div class="erp-enter backdrop-blur-2xl bg-[#2b2623]/95 border border-white/15 rounded-3xl shadow-2xl w-[95%] max-w-md mx-auto p-6 max-h-[90vh] overflow-y-auto space-y-5">
-            <div class="flex justify-between items-center gap-3 border-b border-white/10 pb-4">
-                <h3 class="text-base font-bold leading-snug text-white flex items-center gap-2">
-                    <i data-lucide="shield-alert" class="text-amber-400 w-5 h-5 shrink-0"></i> Register Client Account
+    <!-- Create Account / Register Modal (Data Minimization + Explicit 18+ Legal Consent) -->
+    <div id="admin-modal" role="dialog" aria-modal="true" aria-labelledby="register-modal-title" onclick="if (event.target === this) closeAdminModal()" class="erp-modal-backdrop fixed inset-0 bg-[#020a07]/80 backdrop-blur-md hidden flex items-center justify-center z-50 p-4 overflow-y-auto">
+        <div class="erp-modal-dialog bg-[#f8f9fa] border border-slate-200 rounded-2xl shadow-2xl w-[95%] max-w-md mx-auto p-6 max-h-[90vh] overflow-y-auto space-y-5 text-slate-900">
+            <div class="flex justify-between items-center gap-3 border-b border-slate-200 pb-4">
+                <h3 id="register-modal-title" class="text-base font-bold leading-snug text-slate-900 flex items-center gap-2">
+                    <i data-lucide="user-plus" class="text-emerald-700 w-5 h-5 shrink-0" aria-hidden="true"></i> Create Workspace Account
                 </h3>
-                <button type="button" onclick="closeAdminModal()" class="h-9 w-9 -mr-1.5 rounded-xl inline-flex items-center justify-center text-stone-300 hover:text-white hover:bg-white/10 transition-all duration-200 active:scale-95" aria-label="Close registration modal"><i data-lucide="x" class="w-5 h-5"></i></button>
+                <button type="button" onclick="closeAdminModal()" class="h-9 w-9 -mr-1.5 rounded-xl inline-flex items-center justify-center text-slate-500 hover:text-slate-900 hover:bg-slate-200/70 transition-all duration-200 active:scale-95" aria-label="Close account creation modal"><i data-lucide="x" class="w-5 h-5" aria-hidden="true"></i></button>
             </div>
-            <div class="space-y-4">
-                <div id="admin-status" class="hidden rounded-xl px-4 py-3 text-xs font-medium border leading-relaxed"></div>
+            <form id="admin-register-form" onsubmit="createClientAccount(event)" class="space-y-4">
+                <p class="text-xs text-slate-600 leading-relaxed">
+                    We collect only your company email and password to provision your isolated workspace. No unnecessary personal tracking fields are requested.
+                </p>
+                <div id="admin-status" role="status" aria-live="polite" class="hidden rounded-xl px-4 py-3 text-xs font-medium border leading-relaxed"></div>
                 <div>
-                    <label for="new-client-email" class="block text-xs font-semibold text-stone-200 mb-1.5">Client Company Email</label>
-                    <input id="new-client-email" type="email" autocomplete="off" autocapitalize="none" placeholder="client@company.com" class="w-full h-11 bg-white/10 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white placeholder:text-stone-300/65 transition-all duration-300 focus:outline-none focus:border-amber-400/75 focus:ring-4 focus:ring-amber-500/20">
+                    <label for="new-client-email" class="block text-xs font-bold text-slate-900 mb-1.5">Email address</label>
+                    <input id="new-client-email" type="email" autocomplete="email" autocapitalize="none" required placeholder="client@company.com" class="w-full h-11 bg-[#e9ecef] focus:bg-white border border-transparent focus:border-[#0d3b2e]/40 focus:ring-4 focus:ring-emerald-600/15 rounded-xl px-4 text-sm text-slate-900 placeholder:text-slate-500 transition-all duration-200 focus:outline-none">
                 </div>
                 <div>
-                    <label for="new-client-pass" class="block text-xs font-semibold text-stone-200 mb-1.5">Temporary Password</label>
-                    <input id="new-client-pass" type="password" autocomplete="off" placeholder="Temporary password" class="w-full h-11 bg-white/10 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white placeholder:text-stone-300/65 transition-all duration-300 focus:outline-none focus:border-amber-400/75 focus:ring-4 focus:ring-amber-500/20">
+                    <label for="new-client-pass" class="block text-xs font-bold text-slate-900 mb-1.5">Password (minimum 6 characters)</label>
+                    <input id="new-client-pass" type="password" autocomplete="new-password" minlength="6" required placeholder="Choose a strong password" class="w-full h-11 bg-[#e9ecef] focus:bg-white border border-transparent focus:border-[#0d3b2e]/40 focus:ring-4 focus:ring-emerald-600/15 rounded-xl px-4 text-sm text-slate-900 placeholder:text-slate-500 transition-all duration-200 focus:outline-none">
                 </div>
-                <button type="button" onclick="createClientAccount()" class="ios-liquid-btn ios-liquid-emerald w-full h-10 px-4 rounded-xl font-semibold text-sm inline-flex items-center justify-center hover:-translate-y-0.5 active:scale-95 transition-all duration-200">
-                    Register Client Account
+                <label for="register-consent-checkbox" class="flex items-start gap-2.5 rounded-xl border border-slate-200 bg-white p-3 text-xs text-slate-700 leading-relaxed cursor-pointer">
+                    <input id="register-consent-checkbox" type="checkbox" required class="mt-0.5 h-4 w-4 rounded border-slate-300 bg-white text-emerald-700 focus:ring-emerald-600 shrink-0">
+                    <span>
+                        I agree to the <button type="button" onclick="openLegalModal('terms')" class="underline font-semibold text-emerald-800 hover:text-emerald-950">Terms of Service</button> and <button type="button" onclick="openLegalModal('privacy')" class="underline font-semibold text-emerald-800 hover:text-emerald-950">Privacy Policy</button>, and confirm I am 18 years or older.
+                    </span>
+                </label>
+                <button id="register-submit-btn" type="submit" class="erp-cta-btn w-full h-11 px-4 rounded-full bg-[#0e3a2d] hover:bg-[#092b21] text-white font-semibold text-sm inline-flex items-center justify-center shadow-md">
+                    Create Account
                 </button>
-            </div>
+            </form>
         </div>
     </div>
 
     <script src="/config.js" onerror="window.__ERP_CONFIG__ = window.__ERP_CONFIG__ || {}"></script>
+    <script src="/legal-compliance.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script type="module">
         const runtimeConfig = window.__ERP_CONFIG__ || {};
@@ -395,11 +525,11 @@
                 return;
             }
             const styles = {
-                error: 'bg-rose-500/15 border-rose-400/35 text-rose-200',
-                success: 'bg-emerald-500/15 border-emerald-400/35 text-emerald-200',
-                info: 'bg-amber-500/15 border-amber-400/35 text-amber-200'
+                error: 'bg-rose-50 border-rose-200 text-rose-800',
+                success: 'bg-emerald-50 border-emerald-200 text-emerald-800',
+                info: 'bg-sky-50 border-sky-200 text-sky-900'
             };
-            statusEl.className = `rounded-xl px-4 py-3 text-xs font-medium border ${styles[type] || styles.info}`;
+            statusEl.className = `rounded-xl px-4 py-3 text-xs font-medium border leading-relaxed ${styles[type] || styles.info}`;
             statusEl.textContent = message;
         }
 
@@ -430,8 +560,41 @@
                 update: 'Set New Password',
                 complete: 'Password Updated'
             };
-            titleEl.innerHTML = `<i data-lucide="key-round" class="text-amber-400 w-5 h-5"></i> ${titles[mode] || 'Reset Password'}`;
+            titleEl.innerHTML = `<i data-lucide="key-round" class="text-emerald-700 w-5 h-5 shrink-0" aria-hidden="true"></i> ${titles[mode] || 'Reset Password'}`;
             lucide.createIcons();
+        }
+
+        function openAnimatedModal(modalEl) {
+            if (!modalEl) return;
+            if (modalEl._closeTimer) {
+                clearTimeout(modalEl._closeTimer);
+                modalEl._closeTimer = null;
+            }
+            modalEl.classList.remove('hidden');
+            requestAnimationFrame(() => {
+                requestAnimationFrame(() => {
+                    modalEl.classList.add('is-open');
+                });
+            });
+        }
+
+        function closeAnimatedModal(modalEl, afterClose) {
+            if (!modalEl) return;
+            if (modalEl._closeTimer) {
+                clearTimeout(modalEl._closeTimer);
+                modalEl._closeTimer = null;
+            }
+            if (modalEl.classList.contains('hidden')) {
+                if (typeof afterClose === 'function') afterClose();
+                return;
+            }
+            modalEl.classList.remove('is-open');
+            const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            modalEl._closeTimer = setTimeout(() => {
+                modalEl.classList.add('hidden');
+                modalEl._closeTimer = null;
+                if (typeof afterClose === 'function') afterClose();
+            }, reduced ? 0 : 210);
         }
 
         function openForgotPasswordModal(mode = 'request') {
@@ -444,12 +607,11 @@
                     resetEmailInput.value = loginEmail;
                 }
             }
-            document.getElementById('forgot-password-modal').classList.remove('hidden');
+            openAnimatedModal(document.getElementById('forgot-password-modal'));
         }
 
         function closeForgotPasswordModal() {
-            document.getElementById('forgot-password-modal').classList.add('hidden');
-            setForgotStatus('');
+            closeAnimatedModal(document.getElementById('forgot-password-modal'), () => setForgotStatus(''));
         }
 
         async function handlePasswordResetRequest(event) {
@@ -542,6 +704,12 @@
         if (hashParams.get('type') === 'recovery' || searchParams.get('type') === 'recovery') {
             openForgotPasswordModal('update');
         }
+        if (searchParams.get('deleted') === '1') {
+            renderStatusBanner('login-status', 'Your ERP records have been permanently deleted and you have been signed out.', 'success');
+            if (window.history && window.history.replaceState) {
+                window.history.replaceState(null, '', window.location.pathname);
+            }
+        }
 
         document.addEventListener('keydown', (event) => {
             if (event.key === 'Escape') {
@@ -550,7 +718,7 @@
             }
         });
 
-        // Keep the account registration shortcut out of the normal sign-in flow.
+        // Keep the account registration shortcut available for direct keyboard or click access.
         let clickCount = 0;
         document.getElementById('secret-title').addEventListener('click', () => {
             clickCount++;
@@ -574,7 +742,7 @@
             }
 
             submitBtn.disabled = true;
-            submitBtn.textContent = 'Signing In...';
+            submitBtn.innerHTML = '<span>Signing in...</span>';
 
             try {
                 const { error } = await window._supabase.auth.signInWithPassword({ email, password });
@@ -587,27 +755,45 @@
                 renderStatusBanner('login-status', formatSupabaseError(err, 'Sign in failed'), 'error');
             } finally {
                 submitBtn.disabled = false;
-                submitBtn.textContent = 'Sign In';
+                submitBtn.innerHTML = '<span>Sign in</span><i data-lucide="arrow-up-right" class="w-4 h-4" aria-hidden="true"></i>';
+                if (window.lucide) window.lucide.createIcons();
             }
         }
 
         function openAdminModal() {
             renderStatusBanner('admin-status', '');
-            document.getElementById('admin-modal').classList.remove('hidden');
+            const consentEl = document.getElementById('register-consent-checkbox');
+            if (consentEl) consentEl.checked = false;
+            openAnimatedModal(document.getElementById('admin-modal'));
+            setTimeout(() => {
+                const emailEl = document.getElementById('new-client-email');
+                if (emailEl) emailEl.focus();
+            }, 60);
         }
 
         function closeAdminModal() {
-            document.getElementById('admin-modal').classList.add('hidden');
-            renderStatusBanner('admin-status', '');
+            closeAnimatedModal(document.getElementById('admin-modal'), () => renderStatusBanner('admin-status', ''));
         }
 
-        async function createClientAccount() {
+        async function createClientAccount(event) {
+            if (event) event.preventDefault();
             const email = document.getElementById('new-client-email').value.trim().toLowerCase();
             const pass = document.getElementById('new-client-pass').value;
+            const consentEl = document.getElementById('register-consent-checkbox');
+            const submitBtn = document.getElementById('register-submit-btn');
 
             renderStatusBanner('admin-status', '');
             if (!email || !pass) {
                 renderStatusBanner('admin-status', 'Please fill in both email and password.', 'error');
+                return;
+            }
+            if (pass.length < 6) {
+                renderStatusBanner('admin-status', 'Password must be at least 6 characters long.', 'error');
+                return;
+            }
+            if (!consentEl || !consentEl.checked) {
+                renderStatusBanner('admin-status', 'You must agree to the Terms of Service and Privacy Policy and confirm you are 18 years or older.', 'error');
+                if (consentEl) consentEl.focus();
                 return;
             }
             if (!signupClient) {
@@ -615,8 +801,23 @@
                 return;
             }
 
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Creating Account...';
+            }
+
             try {
-                const { error } = await signupClient.auth.signUp({ email, password: pass });
+                const { error } = await signupClient.auth.signUp({
+                    email,
+                    password: pass,
+                    options: {
+                        data: {
+                            terms_accepted_at: new Date().toISOString(),
+                            age_18_confirmed: true,
+                            email_unsubscribed: false
+                        }
+                    }
+                });
                 if (error) {
                     renderStatusBanner('admin-status', formatSupabaseError(error, 'Unable to create account'), 'error');
                     return;
@@ -625,8 +826,14 @@
                 renderStatusBanner('admin-status', `Account registration started for ${email}. Follow the email confirmation instructions if enabled in Supabase.`, 'success');
                 document.getElementById('new-client-email').value = '';
                 document.getElementById('new-client-pass').value = '';
+                consentEl.checked = false;
             } catch (err) {
                 renderStatusBanner('admin-status', formatSupabaseError(err, 'Unable to create account'), 'error');
+            } finally {
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Create Account';
+                }
             }
         }
 

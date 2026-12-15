@@ -32,8 +32,7 @@ function pickValidSupabaseUrl(candidates, fallback = DEFAULT_SUPABASE_URL) {
   return fallback;
 }
 
-app.get('/config.js', (_req, res) => {
-  res.type('application/javascript');
+function getSupabaseServerConfig() {
   const resolvedUrl = pickValidSupabaseUrl([
     process.env.VITE_SUPABASE_URL,
     process.env.SUPABASE_URL
@@ -41,16 +40,100 @@ app.get('/config.js', (_req, res) => {
   const resolvedKey =
     (typeof process.env.VITE_SUPABASE_ANON_KEY === 'string' && process.env.VITE_SUPABASE_ANON_KEY.trim()) ||
     (typeof process.env.SUPABASE_ANON_KEY === 'string' && process.env.SUPABASE_ANON_KEY.trim()) ||
+    'sb_publishable_ERHHRievlxVNKf2A7-aswA_O9tZebRS';
+  const serviceRoleKey =
+    (typeof process.env.SUPABASE_SERVICE_ROLE_KEY === 'string' && process.env.SUPABASE_SERVICE_ROLE_KEY.trim()) ||
     '';
+  return { resolvedUrl, resolvedKey, serviceRoleKey };
+}
+
+app.use(express.json());
+
+app.get('/config.js', (_req, res) => {
+  res.type('application/javascript');
+  const { resolvedUrl, resolvedKey } = getSupabaseServerConfig();
   const config = {
     VITE_SUPABASE_URL: resolvedUrl,
-    VITE_SUPABASE_ANON_KEY: resolvedKey,
+    VITE_SUPABASE_ANON_KEY: resolvedKey === 'sb_publishable_ERHHRievlxVNKf2A7-aswA_O9tZebRS' ? '' : resolvedKey,
     SUPABASE_URL: resolvedUrl,
-    SUPABASE_ANON_KEY: resolvedKey,
+    SUPABASE_ANON_KEY: resolvedKey === 'sb_publishable_ERHHRievlxVNKf2A7-aswA_O9tZebRS' ? '' : resolvedKey,
     supabaseUrl: resolvedUrl,
-    supabaseAnonKey: resolvedKey
+    supabaseAnonKey: resolvedKey === 'sb_publishable_ERHHRievlxVNKf2A7-aswA_O9tZebRS' ? '' : resolvedKey
   };
   res.send(`window.__ERP_CONFIG__ = ${JSON.stringify(config)};`);
+});
+
+app.post('/api/account/delete', async (req, res) => {
+  const authHeader = String(req.headers.authorization || '');
+  const match = authHeader.match(/^Bearer\s+(.+)$/i);
+  if (!match || !match[1]) {
+    res.status(401).json({ error: 'Missing authentication token.' });
+    return;
+  }
+
+  const accessToken = match[1].trim();
+  const { resolvedUrl, resolvedKey, serviceRoleKey } = getSupabaseServerConfig();
+
+  try {
+    const userResponse = await fetch(`${resolvedUrl}/auth/v1/user`, {
+      headers: {
+        apikey: resolvedKey,
+        Authorization: `Bearer ${accessToken}`
+      }
+    });
+
+    if (!userResponse.ok) {
+      res.status(401).json({ error: 'Invalid or expired authentication session.' });
+      return;
+    }
+
+    const authUser = await userResponse.json();
+    if (!authUser || !authUser.id) {
+      res.status(401).json({ error: 'Unable to verify authenticated user.' });
+      return;
+    }
+
+    const userId = encodeURIComponent(String(authUser.id));
+    const dbKey = serviceRoleKey || resolvedKey;
+    const dbAuth = serviceRoleKey ? `Bearer ${serviceRoleKey}` : `Bearer ${accessToken}`;
+
+    const deleteRecordsRes = await fetch(`${resolvedUrl}/rest/v1/erp_records?user_id=eq.${userId}`, {
+      method: 'DELETE',
+      headers: {
+        apikey: dbKey,
+        Authorization: dbAuth,
+        Prefer: 'return=minimal'
+      }
+    });
+
+    if (!deleteRecordsRes.ok) {
+      const errText = await deleteRecordsRes.text();
+      res.status(502).json({ error: `Unable to delete ERP records: ${errText || deleteRecordsRes.statusText}` });
+      return;
+    }
+
+    let authDeleted = false;
+    if (serviceRoleKey) {
+      const deleteAuthRes = await fetch(`${resolvedUrl}/auth/v1/admin/users/${userId}`, {
+        method: 'DELETE',
+        headers: {
+          apikey: serviceRoleKey,
+          Authorization: `Bearer ${serviceRoleKey}`
+        }
+      });
+      if (!deleteAuthRes.ok) {
+        const errText = await deleteAuthRes.text();
+        res.status(502).json({ error: `ERP records deleted, but auth profile removal failed: ${errText || deleteAuthRes.statusText}` });
+        return;
+      }
+      authDeleted = true;
+    }
+
+    res.json({ ok: true, recordsDeleted: true, authDeleted });
+  } catch (error) {
+    console.error('Account deletion route error:', error);
+    res.status(500).json({ error: 'Failed to process account deletion request.' });
+  }
 });
 
 app.use(express.static(path.join(__dirname, 'public')));
