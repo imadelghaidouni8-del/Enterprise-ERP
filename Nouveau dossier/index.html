@@ -389,6 +389,21 @@
                         </div>
                     </div>
 
+                    <div id="login-access-code-wrap" class="erp-enter erp-delay-4 transition-opacity duration-200">
+                        <div id="login-access-code-group" class="erp-float-group" data-field-state="idle">
+                            <span class="erp-field-icon pointer-events-none absolute inset-y-0 left-3.5 flex items-center text-blue-200/80 z-10">
+                                <i data-lucide="key-round" class="w-4 h-4" aria-hidden="true"></i>
+                            </span>
+                            <input id="login-access-code" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="19" required placeholder=" " class="erp-float-input w-full h-14 bg-white/[0.07] hover:bg-white/[0.12] focus:bg-[#071430]/55 border border-white/25 backdrop-blur-[3px] rounded-xl pl-10 pr-10 pt-5 pb-1.5 text-sm font-mono tracking-wider uppercase text-white placeholder-transparent focus:outline-none">
+                            <label for="login-access-code" class="erp-float-label drop-shadow-[0_1px_4px_rgba(2,6,23,0.85)]">16-Character Access Code</label>
+                            <span id="login-access-code-badge" aria-hidden="true" class="pointer-events-none absolute inset-y-0 right-3.5 flex items-center opacity-0 transition-opacity duration-200"></span>
+                        </div>
+                        <div class="mt-1.5 px-1 flex items-center justify-between gap-2">
+                            <span id="login-access-code-hint" class="hidden text-[11px] font-medium text-rose-200/95 leading-snug drop-shadow-[0_1px_4px_rgba(2,6,23,0.9)]"></span>
+                            <span id="login-access-code-format" class="ml-auto text-[11px] font-mono text-blue-100/70 leading-snug drop-shadow-[0_1px_4px_rgba(2,6,23,0.9)]">Format: XXXX-XXXX-XXXX-XXXX</span>
+                        </div>
+                    </div>
+
                     <div id="login-status" role="status" aria-live="polite" class="hidden rounded-xl px-4 py-3 text-xs font-medium border leading-relaxed backdrop-blur-md"></div>
 
                     <div id="login-resend-wrap" class="hidden pt-1">
@@ -519,7 +534,7 @@
             </div>
             <form id="admin-register-form" onsubmit="createClientAccount(event)" class="space-y-4">
                 <p class="text-xs text-slate-300 leading-relaxed">
-                    We collect only your real email and password to provision your isolated workspace. Email confirmation is required before access.
+                    Registration requires a real email address, password, and a valid 16-character license code issued by your administrator.
                 </p>
                 <div id="admin-status" role="status" aria-live="polite" class="hidden rounded-xl px-4 py-3 text-xs font-medium border leading-relaxed"></div>
                 <div>
@@ -529,6 +544,13 @@
                 <div>
                     <label for="new-client-pass" class="block text-xs font-semibold text-slate-200 mb-1.5">Password (minimum 6 characters)</label>
                     <input id="new-client-pass" type="password" autocomplete="new-password" minlength="6" required placeholder="Choose a strong password" class="w-full h-11 bg-[#0a1326] focus:bg-[#0e1a36] border border-white/10 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/20 rounded-xl px-4 text-sm text-white placeholder:text-slate-500 transition-all duration-200 focus:outline-none">
+                </div>
+                <div id="new-client-access-code-wrap">
+                    <div class="flex items-center justify-between gap-2 mb-1.5">
+                        <label for="new-client-access-code" class="block text-xs font-semibold text-slate-200">16-Character Access Code</label>
+                        <span id="new-client-access-code-hint" class="text-[11px] font-mono text-slate-400">XXXX-XXXX-XXXX-XXXX</span>
+                    </div>
+                    <input id="new-client-access-code" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="19" required placeholder="A7K9-M2P4-X8W3-R5N6" class="w-full h-11 bg-[#0a1326] focus:bg-[#0e1a36] border border-white/10 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/20 rounded-xl px-4 text-sm font-mono tracking-wider uppercase text-white placeholder:text-slate-500 transition-all duration-200 focus:outline-none">
                 </div>
                 <label for="register-consent-checkbox" class="flex items-start gap-2.5 rounded-xl border border-white/10 bg-white/[0.04] p-3 text-xs text-slate-300 leading-relaxed cursor-pointer">
                     <input id="register-consent-checkbox" type="checkbox" required class="mt-0.5 h-4 w-4 rounded border-white/30 bg-white/10 accent-blue-500 text-blue-500 focus:ring-blue-400 shrink-0">
@@ -1113,6 +1135,31 @@
             if (window.lucide) window.lucide.createIcons();
         }
 
+        const ADMIN_EMAIL = 'imadelghaidouni8@gmail.com';
+        const ACCESS_CODE_REGEX = /^[A-Z0-9]{4}(?:-[A-Z0-9]{4}){3}$/;
+        const ACCESS_DENIED_CODE_MSG = 'Access Denied: A valid 16-character license code is required.';
+
+        function isAdminEmail(rawEmail) {
+            return String(rawEmail || '').trim().toLowerCase() === ADMIN_EMAIL;
+        }
+
+        function formatAccessCodeInput(rawValue) {
+            const cleaned = String(rawValue || '')
+                .toUpperCase()
+                .replace(/[^A-Z0-9]/g, '')
+                .slice(0, 16);
+            const chunks = cleaned.match(/.{1,4}/g);
+            return chunks ? chunks.join('-') : '';
+        }
+
+        function validateAccessCodeFormat(rawCode) {
+            const formatted = formatAccessCodeInput(rawCode);
+            if (!formatted || !ACCESS_CODE_REGEX.test(formatted)) {
+                return { valid: false, code: formatted, message: ACCESS_DENIED_CODE_MSG };
+            }
+            return { valid: true, code: formatted, message: '' };
+        }
+
         const STRICT_EMAIL_REGEX = /^[a-z0-9](?:[a-z0-9._%+-]{0,62}[a-z0-9])?@(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,24}$/;
         const DISPOSABLE_EMAIL_DOMAINS = new Set([
             'tempmail.com', 'temp-mail.org', 'temp-mail.io', 'temp-mail.ru', 'tmpmail.org', 'tmpmail.net',
@@ -1571,6 +1618,12 @@
                 window.history.replaceState(null, '', window.location.pathname);
             }
         }
+        if (searchParams.get('revoked') === '1') {
+            renderStatusBanner('login-status', ACCESS_DENIED_CODE_MSG, 'error');
+            if (window.history && window.history.replaceState) {
+                window.history.replaceState(null, '', window.location.pathname);
+            }
+        }
 
         document.addEventListener('keydown', (event) => {
             if (event.key === 'Escape') {
@@ -1587,8 +1640,15 @@
         const loginPasswordInput = document.getElementById('login-password');
         const loginPasswordGroup = document.getElementById('login-password-group');
         const loginPasswordHint = document.getElementById('login-password-hint');
+        const loginAccessCodeWrap = document.getElementById('login-access-code-wrap');
+        const loginAccessCodeInput = document.getElementById('login-access-code');
+        const loginAccessCodeGroup = document.getElementById('login-access-code-group');
+        const loginAccessCodeBadge = document.getElementById('login-access-code-badge');
+        const loginAccessCodeHint = document.getElementById('login-access-code-hint');
+        const loginAccessCodeFormat = document.getElementById('login-access-code-format');
         let emailTouched = false;
         let passwordTouched = false;
+        let accessCodeTouched = false;
 
         function setFieldValidationVisual(groupEl, inputEl, state, hintEl, hintText, badgeEl) {
             if (!groupEl || !inputEl) return;
@@ -1600,7 +1660,9 @@
                     hintEl.classList.remove('hidden');
                 } else {
                     hintEl.textContent = '';
-                    if (hintEl.id === 'login-email-hint') hintEl.classList.add('hidden');
+                    if (hintEl.id === 'login-email-hint' || hintEl.id === 'login-access-code-hint') {
+                        hintEl.classList.add('hidden');
+                    }
                 }
             }
             if (badgeEl) {
@@ -1619,9 +1681,31 @@
             }
         }
 
+        function syncAdminBypassUI() {
+            if (!loginEmailInput || !loginAccessCodeInput) return;
+            const adminDetected = isAdminEmail(loginEmailInput.value);
+            loginAccessCodeInput.required = !adminDetected;
+            if (loginAccessCodeWrap) {
+                loginAccessCodeWrap.classList.toggle('opacity-65', adminDetected);
+            }
+            if (loginAccessCodeFormat) {
+                if (adminDetected) {
+                    loginAccessCodeFormat.textContent = 'Admin account detected — access code optional';
+                    loginAccessCodeFormat.className = 'ml-auto text-[11px] font-medium text-emerald-300/95 leading-snug drop-shadow-[0_1px_4px_rgba(2,6,23,0.9)]';
+                } else {
+                    loginAccessCodeFormat.textContent = 'Format: XXXX-XXXX-XXXX-XXXX';
+                    loginAccessCodeFormat.className = 'ml-auto text-[11px] font-mono text-blue-100/70 leading-snug drop-shadow-[0_1px_4px_rgba(2,6,23,0.9)]';
+                }
+            }
+            if (adminDetected) {
+                setFieldValidationVisual(loginAccessCodeGroup, loginAccessCodeInput, 'idle', loginAccessCodeHint, '', loginAccessCodeBadge);
+            }
+        }
+
         function syncEmailFieldValidation(forceShowError = false) {
             if (!loginEmailInput) return;
             const raw = loginEmailInput.value.trim();
+            syncAdminBypassUI();
             if (!raw) {
                 setFieldValidationVisual(loginEmailGroup, loginEmailInput, 'idle', loginEmailHint, '', loginEmailBadge);
                 return;
@@ -1652,6 +1736,34 @@
             }
         }
 
+        function syncAccessCodeFieldValidation(forceShowError = false) {
+            if (!loginAccessCodeInput) return;
+            if (isAdminEmail(loginEmailInput ? loginEmailInput.value : '')) {
+                setFieldValidationVisual(loginAccessCodeGroup, loginAccessCodeInput, 'idle', loginAccessCodeHint, '', loginAccessCodeBadge);
+                return;
+            }
+            const formatted = formatAccessCodeInput(loginAccessCodeInput.value);
+            if (loginAccessCodeInput.value !== formatted) {
+                loginAccessCodeInput.value = formatted;
+            }
+            if (!formatted) {
+                if (forceShowError) {
+                    setFieldValidationVisual(loginAccessCodeGroup, loginAccessCodeInput, 'invalid', loginAccessCodeHint, 'Access code required', loginAccessCodeBadge);
+                } else {
+                    setFieldValidationVisual(loginAccessCodeGroup, loginAccessCodeInput, 'idle', loginAccessCodeHint, '', loginAccessCodeBadge);
+                }
+                return;
+            }
+            const check = validateAccessCodeFormat(formatted);
+            if (check.valid) {
+                setFieldValidationVisual(loginAccessCodeGroup, loginAccessCodeInput, 'valid', loginAccessCodeHint, '', loginAccessCodeBadge);
+            } else if (forceShowError || accessCodeTouched) {
+                setFieldValidationVisual(loginAccessCodeGroup, loginAccessCodeInput, 'invalid', loginAccessCodeHint, 'Must be 16 characters (XXXX-XXXX-XXXX-XXXX)', loginAccessCodeBadge);
+            } else {
+                setFieldValidationVisual(loginAccessCodeGroup, loginAccessCodeInput, 'idle', loginAccessCodeHint, '', loginAccessCodeBadge);
+            }
+        }
+
         if (loginEmailInput) {
             loginEmailInput.addEventListener('input', () => {
                 setLoginResendVisible(false);
@@ -1667,6 +1779,15 @@
             loginPasswordInput.addEventListener('blur', () => {
                 passwordTouched = true;
                 syncPasswordFieldValidation(true);
+            });
+        }
+        if (loginAccessCodeInput) {
+            loginAccessCodeInput.addEventListener('input', () => {
+                syncAccessCodeFieldValidation(false);
+            });
+            loginAccessCodeInput.addEventListener('blur', () => {
+                accessCodeTouched = true;
+                syncAccessCodeFieldValidation(true);
             });
         }
 
@@ -1769,17 +1890,128 @@
             }
         }
 
+        async function verifyAndClaimClientAccessCode(email, formattedCode) {
+            const normalizedEmail = String(email || '').trim().toLowerCase();
+            if (normalizedEmail === ADMIN_EMAIL) {
+                return { ok: true, admin: true };
+            }
+
+            try {
+                const { data: rpcData, error: rpcError } = await window._supabase.rpc('verify_and_claim_access_code', {
+                    p_code: formattedCode
+                });
+
+                if (!rpcError && rpcData && typeof rpcData === 'object') {
+                    if (rpcData.ok === true) {
+                        return { ok: true, newlyBound: Boolean(rpcData.newly_bound) };
+                    }
+                    return {
+                        ok: false,
+                        message: rpcData.message || ACCESS_DENIED_CODE_MSG
+                    };
+                }
+
+                const rpcMissing = rpcError && (
+                    rpcError.code === '42883' ||
+                    rpcError.code === 'PGRST202' ||
+                    /verify_and_claim_access_code/i.test(rpcError.message || '')
+                );
+                if (rpcError && !rpcMissing) {
+                    return {
+                        ok: false,
+                        message: ACCESS_DENIED_CODE_MSG
+                    };
+                }
+            } catch (err) {
+                if (!/verify_and_claim_access_code/i.test(err && err.message ? err.message : '')) {
+                    return { ok: false, message: ACCESS_DENIED_CODE_MSG };
+                }
+            }
+
+            // Fallback direct query when RPC function is not deployed yet
+            const { data: row, error: lookupError } = await window._supabase
+                .from('access_codes')
+                .select('id, code, status, assigned_email')
+                .eq('code', formattedCode)
+                .maybeSingle();
+
+            if (lookupError || !row || String(row.status || '').toLowerCase() !== 'active') {
+                return { ok: false, message: ACCESS_DENIED_CODE_MSG };
+            }
+
+            const boundEmail = String(row.assigned_email || '').trim().toLowerCase();
+            if (boundEmail && boundEmail !== normalizedEmail) {
+                return { ok: false, message: ACCESS_DENIED_CODE_MSG };
+            }
+
+            if (!boundEmail) {
+                const { data: updatedRow, error: bindError } = await window._supabase
+                    .from('access_codes')
+                    .update({ assigned_email: normalizedEmail })
+                    .eq('id', row.id)
+                    .is('assigned_email', null)
+                    .select('id, assigned_email')
+                    .maybeSingle();
+                if (bindError || !updatedRow || String(updatedRow.assigned_email || '').trim().toLowerCase() !== normalizedEmail) {
+                    return { ok: false, message: ACCESS_DENIED_CODE_MSG };
+                }
+            }
+
+            return { ok: true };
+        }
+
+        async function verifyRegistrationAccessCode(email, formattedCode) {
+            const normalizedEmail = String(email || '').trim().toLowerCase();
+            if (isAdminEmail(normalizedEmail)) {
+                return { ok: true, admin: true };
+            }
+            if (!signupClient) {
+                return { ok: false, message: ACCESS_DENIED_CODE_MSG };
+            }
+
+            try {
+                const { data: rpcData, error: rpcError } = await signupClient.rpc('check_registration_access_code', {
+                    p_code: formattedCode,
+                    p_email: normalizedEmail
+                });
+                if (!rpcError && rpcData && typeof rpcData === 'object') {
+                    if (rpcData.ok === true) {
+                        return { ok: true };
+                    }
+                    return {
+                        ok: false,
+                        message: rpcData.message || ACCESS_DENIED_CODE_MSG
+                    };
+                }
+                const rpcMissing = rpcError && (
+                    rpcError.code === '42883' ||
+                    rpcError.code === 'PGRST202' ||
+                    /check_registration_access_code/i.test(rpcError.message || '')
+                );
+                if (rpcMissing) {
+                    return {
+                        ok: false,
+                        message: `${ACCESS_DENIED_CODE_MSG} Please ensure check_registration_access_code is installed in Supabase.`
+                    };
+                }
+                return { ok: false, message: ACCESS_DENIED_CODE_MSG };
+            } catch {
+                return { ok: false, message: ACCESS_DENIED_CODE_MSG };
+            }
+        }
+
         async function handleLogin(e) {
             e.preventDefault();
             const rawEmail = document.getElementById('login-email').value;
             const password = document.getElementById('login-password').value;
+            const rawAccessCode = document.getElementById('login-access-code') ? document.getElementById('login-access-code').value : '';
             const submitBtn = document.getElementById('login-submit-btn');
 
             renderStatusBanner('login-status', '');
             setLoginResendVisible(false);
 
             submitBtn.disabled = true;
-            submitBtn.innerHTML = '<span>Verifying email...</span>';
+            submitBtn.innerHTML = '<span>Verifying credentials...</span>';
 
             const emailCheck = await verifyEmailWithServer(rawEmail);
             if (!emailCheck.valid) {
@@ -1794,6 +2026,25 @@
             setFieldValidationVisual(loginEmailGroup, loginEmailInput, 'valid', loginEmailHint, '', loginEmailBadge);
             syncPasswordFieldValidation(true);
             const email = emailCheck.email;
+            const adminLogin = isAdminEmail(email);
+
+            let formattedAccessCode = '';
+            if (!adminLogin) {
+                const codeCheck = validateAccessCodeFormat(rawAccessCode);
+                if (!codeCheck.valid) {
+                    accessCodeTouched = true;
+                    setFieldValidationVisual(loginAccessCodeGroup, loginAccessCodeInput, 'invalid', loginAccessCodeHint, codeCheck.message, loginAccessCodeBadge);
+                    renderStatusBanner('login-status', codeCheck.message, 'error');
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = '<span>Sign In</span><i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>';
+                    if (window.lucide) window.lucide.createIcons();
+                    if (loginAccessCodeInput) loginAccessCodeInput.focus();
+                    return;
+                }
+                formattedAccessCode = codeCheck.code;
+                if (loginAccessCodeInput) loginAccessCodeInput.value = formattedAccessCode;
+                setFieldValidationVisual(loginAccessCodeGroup, loginAccessCodeInput, 'valid', loginAccessCodeHint, '', loginAccessCodeBadge);
+            }
 
             if (!window._supabase) {
                 renderStatusBanner('login-status', 'Authentication client failed to load. Check your network connection and refresh.', 'error');
@@ -1834,6 +2085,7 @@
                 const signedInUser = data && data.user;
                 if (!signedInUser || !signedInUser.email_confirmed_at || !validateRealEmail(signedInUser.email).valid) {
                     await window._supabase.auth.signOut().catch(() => {});
+                    try { tabAuthStorage.removeItem('erp-tab-auth'); } catch {}
                     renderStatusBanner(
                         'login-status',
                         `Access blocked: ${email} has not been verified as a real inbox yet. Please confirm the link sent to your email before signing in.`,
@@ -1843,8 +2095,24 @@
                     return;
                 }
 
+                const verifiedEmail = String(signedInUser.email || email).trim().toLowerCase();
+                if (!isAdminEmail(verifiedEmail)) {
+                    submitBtn.innerHTML = '<span>Verifying access code...</span>';
+                    const accessResult = await verifyAndClaimClientAccessCode(verifiedEmail, formattedAccessCode);
+                    if (!accessResult.ok) {
+                        await window._supabase.auth.signOut().catch(() => {});
+                        try { tabAuthStorage.removeItem('erp-tab-auth'); } catch {}
+                        accessCodeTouched = true;
+                        setFieldValidationVisual(loginAccessCodeGroup, loginAccessCodeInput, 'invalid', loginAccessCodeHint, accessResult.message, loginAccessCodeBadge);
+                        renderStatusBanner('login-status', accessResult.message, 'error');
+                        return;
+                    }
+                }
+
                 window.location.href = 'app.html';
             } catch (err) {
+                await window._supabase.auth.signOut().catch(() => {});
+                try { tabAuthStorage.removeItem('erp-tab-auth'); } catch {}
                 renderStatusBanner('login-status', formatSupabaseError(err, 'Sign in failed'), 'error');
             } finally {
                 submitBtn.disabled = false;
@@ -1853,10 +2121,42 @@
             }
         }
 
+        const regEmailInput = document.getElementById('new-client-email');
+        const regAccessCodeInput = document.getElementById('new-client-access-code');
+        const regAccessCodeWrap = document.getElementById('new-client-access-code-wrap');
+        const regAccessCodeHint = document.getElementById('new-client-access-code-hint');
+
+        function syncRegistrationCodeUI() {
+            if (!regAccessCodeInput) return;
+            const formatted = formatAccessCodeInput(regAccessCodeInput.value);
+            if (regAccessCodeInput.value !== formatted) {
+                regAccessCodeInput.value = formatted;
+            }
+            const adminReg = isAdminEmail(regEmailInput ? regEmailInput.value : '');
+            regAccessCodeInput.required = !adminReg;
+            if (regAccessCodeWrap) regAccessCodeWrap.classList.toggle('opacity-60', adminReg);
+            if (regAccessCodeHint) {
+                regAccessCodeHint.textContent = adminReg
+                    ? 'Admin account — optional'
+                    : 'XXXX-XXXX-XXXX-XXXX';
+                regAccessCodeHint.className = adminReg
+                    ? 'text-[11px] font-medium text-emerald-300'
+                    : 'text-[11px] font-mono text-slate-400';
+            }
+        }
+
+        if (regEmailInput) {
+            regEmailInput.addEventListener('input', syncRegistrationCodeUI);
+        }
+        if (regAccessCodeInput) {
+            regAccessCodeInput.addEventListener('input', syncRegistrationCodeUI);
+        }
+
         function openAdminModal() {
             renderStatusBanner('admin-status', '');
             const consentEl = document.getElementById('register-consent-checkbox');
             if (consentEl) consentEl.checked = false;
+            syncRegistrationCodeUI();
             openAnimatedModal(document.getElementById('admin-modal'));
             setTimeout(() => {
                 const emailEl = document.getElementById('new-client-email');
@@ -1872,6 +2172,7 @@
             if (event) event.preventDefault();
             const rawEmail = document.getElementById('new-client-email').value;
             const pass = document.getElementById('new-client-pass').value;
+            const rawRegCode = regAccessCodeInput ? regAccessCodeInput.value : '';
             const consentEl = document.getElementById('register-consent-checkbox');
             const submitBtn = document.getElementById('register-submit-btn');
 
@@ -1897,7 +2198,7 @@
 
             if (submitBtn) {
                 submitBtn.disabled = true;
-                submitBtn.textContent = 'Verifying Email...';
+                submitBtn.textContent = 'Verifying Email & License...';
             }
 
             const emailCheck = await verifyEmailWithServer(rawEmail);
@@ -1910,6 +2211,34 @@
                 return;
             }
             const email = emailCheck.email;
+            const adminReg = isAdminEmail(email);
+
+            let formattedRegCode = '';
+            if (!adminReg) {
+                const regCodeCheck = validateAccessCodeFormat(rawRegCode);
+                if (!regCodeCheck.valid) {
+                    renderStatusBanner('admin-status', ACCESS_DENIED_CODE_MSG, 'error');
+                    if (regAccessCodeInput) regAccessCodeInput.focus();
+                    if (submitBtn) {
+                        submitBtn.disabled = false;
+                        submitBtn.textContent = 'Create Account';
+                    }
+                    return;
+                }
+                formattedRegCode = regCodeCheck.code;
+                if (regAccessCodeInput) regAccessCodeInput.value = formattedRegCode;
+
+                const regLicenseCheck = await verifyRegistrationAccessCode(email, formattedRegCode);
+                if (!regLicenseCheck.ok) {
+                    renderStatusBanner('admin-status', regLicenseCheck.message || ACCESS_DENIED_CODE_MSG, 'error');
+                    if (regAccessCodeInput) regAccessCodeInput.focus();
+                    if (submitBtn) {
+                        submitBtn.disabled = false;
+                        submitBtn.textContent = 'Create Account';
+                    }
+                    return;
+                }
+            }
 
             if (submitBtn) {
                 submitBtn.textContent = 'Creating Account...';
@@ -1941,10 +2270,18 @@
 
                 document.getElementById('new-client-email').value = '';
                 document.getElementById('new-client-pass').value = '';
+                if (regAccessCodeInput) regAccessCodeInput.value = '';
                 consentEl.checked = false;
 
                 const loginEmailEl = document.getElementById('login-email');
-                if (loginEmailEl) loginEmailEl.value = email;
+                if (loginEmailEl) {
+                    loginEmailEl.value = email;
+                    syncEmailFieldValidation(false);
+                }
+                if (loginAccessCodeInput && formattedRegCode) {
+                    loginAccessCodeInput.value = formattedRegCode;
+                    syncAccessCodeFieldValidation(false);
+                }
 
                 if (data?.user && (!data?.session || !data.user.email_confirmed_at)) {
                     closeAnimatedModal(document.getElementById('admin-modal'), () => {

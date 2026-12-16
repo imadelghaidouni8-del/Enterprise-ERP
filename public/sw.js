@@ -1,4 +1,4 @@
-const CACHE_NAME = 'enterprise-erp-pwa-v13';
+const CACHE_NAME = 'enterprise-erp-pwa-v15';
 const APP_SHELL_ASSETS = [
   '/',
   '/index.html',

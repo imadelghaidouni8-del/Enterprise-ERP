@@ -655,6 +655,12 @@
                         <span class="sidebar-hide-collapsed">Settings &amp; Branches</span>
                     </span>
                 </button>
+                <button type="button" onclick="switchView('admin-codes')" id="nav-admin-codes" title="Admin & Access Codes" class="hidden erp-nav-item w-full min-h-[40px] flex items-center justify-between gap-2 px-3 py-2 rounded-xl border border-transparent text-slate-700 hover:text-slate-900 hover:bg-slate-900/5 dark:text-slate-200 dark:hover:text-white dark:hover:bg-white/10 font-medium text-[13px] leading-snug whitespace-nowrap">
+                    <span class="flex items-center gap-2.5">
+                        <i data-lucide="key-round" class="w-4 h-4 shrink-0 text-amber-500 dark:text-amber-300" aria-hidden="true"></i>
+                        <span class="sidebar-hide-collapsed">Admin &amp; Access Codes</span>
+                    </span>
+                </button>
             </nav>
         </div>
 
@@ -1349,6 +1355,115 @@
                 </div>
             </div>
 
+            <!-- VIEW 7: ADMIN & ACCESS CODES (Strictly Visible Only to Admin) -->
+            <div id="view-admin-codes" class="view-section hidden space-y-6">
+                <!-- Summary Metrics -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="erp-enter erp-delay-1 smoked-glass-card bg-white/75 dark:bg-white/[0.07] p-5 rounded-2xl border border-slate-900/10 dark:border-white/10 shadow-lg">
+                        <div class="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300">Total Access Codes</div>
+                        <div id="admin-stat-total" class="text-2xl font-extrabold font-mono text-slate-900 dark:text-white mt-2 tabular-nums">0</div>
+                    </div>
+                    <div class="erp-enter erp-delay-2 smoked-glass-card bg-white/75 dark:bg-white/[0.07] p-5 rounded-2xl border border-slate-900/10 dark:border-white/10 shadow-lg">
+                        <div class="text-xs font-semibold uppercase tracking-wider text-blue-700 dark:text-blue-300">Available</div>
+                        <div id="admin-stat-available" class="text-2xl font-extrabold font-mono text-blue-700 dark:text-blue-300 mt-2 tabular-nums">0</div>
+                    </div>
+                    <div class="erp-enter erp-delay-3 smoked-glass-card bg-white/75 dark:bg-white/[0.07] p-5 rounded-2xl border border-slate-900/10 dark:border-white/10 shadow-lg">
+                        <div class="text-xs font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">Bound / Active</div>
+                        <div id="admin-stat-bound" class="text-2xl font-extrabold font-mono text-emerald-700 dark:text-emerald-300 mt-2 tabular-nums">0</div>
+                    </div>
+                    <div class="erp-enter erp-delay-4 smoked-glass-card bg-white/75 dark:bg-white/[0.07] p-5 rounded-2xl border border-slate-900/10 dark:border-white/10 shadow-lg">
+                        <div class="text-xs font-semibold uppercase tracking-wider text-rose-700 dark:text-rose-300">Revoked</div>
+                        <div id="admin-stat-revoked" class="text-2xl font-extrabold font-mono text-rose-700 dark:text-rose-300 mt-2 tabular-nums">0</div>
+                    </div>
+                </div>
+
+                <!-- 16-Character License Key Generator -->
+                <div class="erp-enter erp-delay-2 smoked-glass-card bg-white/75 dark:bg-white/[0.07] p-6 rounded-2xl border border-slate-900/10 dark:border-white/10 shadow-lg dark:shadow-2xl space-y-5">
+                    <div class="flex flex-wrap items-start justify-between gap-4">
+                        <div class="space-y-1 max-w-2xl">
+                            <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-blue-700 dark:text-blue-300">
+                                <i data-lucide="shield-check" class="w-4 h-4" aria-hidden="true"></i>
+                                <span>Cryptographic License Generator</span>
+                            </div>
+                            <h4 class="text-lg font-bold text-slate-900 dark:text-white leading-snug">Generate New 16-Character Client Access Code</h4>
+                            <p class="text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+                                Creates a high-entropy license key formatted as <span class="font-mono font-semibold text-slate-900 dark:text-white">XXXX-XXXX-XXXX-XXXX</span> (unambiguous characters, excluding O, 0, I, 1). Each key permanently binds to the first verified client email on sign-in.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div id="admin-codes-error" role="alert" class="hidden rounded-xl border border-rose-200 dark:border-rose-500/30 bg-rose-50 dark:bg-rose-500/15 px-4 py-3 text-xs font-medium text-rose-700 dark:text-rose-200"></div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-[1fr_auto] gap-3 items-end">
+                        <div>
+                            <label for="admin-code-note" class="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1.5">Client Name / Shop Note (Optional)</label>
+                            <input id="admin-code-note" type="text" maxlength="120" autocomplete="off" placeholder="e.g., Atlas Store Casablanca — Karim" class="erp-input w-full h-11 bg-white/85 dark:bg-white/[0.08] border border-slate-900/10 dark:border-white/15 rounded-xl px-4 py-2 text-sm text-slate-900 dark:text-white placeholder:text-slate-500 dark:placeholder:text-slate-300/60">
+                        </div>
+                        <button id="generate-access-code-btn" type="button" onclick="generateAndSaveAccessCode()" class="ios-liquid-btn ios-liquid-primary h-11 px-5 rounded-xl text-sm font-semibold inline-flex items-center justify-center gap-2 whitespace-nowrap disabled:opacity-60 disabled:cursor-not-allowed transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg active:scale-95">
+                            <i data-lucide="key-round" class="w-4 h-4" aria-hidden="true"></i>
+                            <span>Generate New Access Code</span>
+                        </button>
+                    </div>
+
+                    <!-- Highlighted Quick-Copy Strip for Latest Generated Code -->
+                    <div id="admin-latest-code-banner" class="hidden rounded-2xl border border-emerald-300/70 dark:border-emerald-400/30 bg-emerald-50/85 dark:bg-emerald-500/12 p-4 flex flex-wrap items-center justify-between gap-4">
+                        <div class="space-y-1 min-w-0">
+                            <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">Ready to Share — Latest Generated Access Code</div>
+                            <div class="flex flex-wrap items-center gap-3">
+                                <span id="admin-latest-code-value" class="text-lg sm:text-xl font-mono font-extrabold tracking-widest text-slate-900 dark:text-white select-all"></span>
+                                <span id="admin-latest-code-note" class="text-xs font-medium text-slate-700 dark:text-slate-200"></span>
+                            </div>
+                        </div>
+                        <button id="admin-latest-copy-btn" type="button" class="ios-liquid-btn h-10 px-4 rounded-xl text-xs font-semibold inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 active:scale-95 shrink-0">
+                            <i data-lucide="copy" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                            <span>Copy Code</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Codes Management Table -->
+                <div class="erp-enter erp-delay-3 smoked-glass-card bg-white/75 dark:bg-white/[0.07] p-6 rounded-2xl border border-slate-900/10 dark:border-white/10 shadow-lg dark:shadow-2xl space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <div class="min-w-[200px]">
+                            <h4 class="font-bold text-slate-900 dark:text-white text-base leading-snug">Access Codes Directory</h4>
+                            <p class="text-xs leading-relaxed text-slate-600 dark:text-slate-300 mt-0.5">Monitor license bindings and revoke compromised or expired client keys instantly.</p>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2.5">
+                            <div class="relative">
+                                <i data-lucide="search" class="w-3.5 h-3.5 text-slate-500 dark:text-slate-300 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true"></i>
+                                <input id="admin-codes-search" type="search" oninput="renderAccessCodesTable()" placeholder="Search code, email, or note..." class="erp-input h-9 w-56 bg-white/85 dark:bg-white/[0.08] border border-slate-900/10 dark:border-white/15 rounded-xl pl-8 pr-3 text-xs text-slate-900 dark:text-white placeholder:text-slate-500 dark:placeholder:text-slate-300/60">
+                            </div>
+                            <select id="admin-codes-filter" onchange="renderAccessCodesTable()" aria-label="Filter access codes by status" class="erp-input h-9 bg-white/85 dark:bg-white/[0.08] border border-slate-900/10 dark:border-white/15 rounded-xl px-3 text-xs font-medium text-slate-900 dark:text-white">
+                                <option value="all">All Statuses</option>
+                                <option value="available">Available</option>
+                                <option value="bound">Bound / Active</option>
+                                <option value="revoked">Revoked</option>
+                            </select>
+                            <button type="button" onclick="loadAccessCodes(true)" class="ios-liquid-btn h-9 px-3.5 rounded-xl text-xs font-semibold inline-flex items-center justify-center gap-1.5 border border-slate-900/10 dark:border-white/15 bg-slate-900/5 hover:bg-slate-900/10 dark:bg-white/10 dark:hover:bg-white/15 text-slate-800 dark:text-slate-100 transition-all duration-200 active:scale-95">
+                                <i data-lucide="refresh-cw" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                                <span>Refresh</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="overflow-x-auto rounded-2xl border border-slate-900/10 dark:border-white/10">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-900/[0.04] dark:bg-white/[0.06] border-b border-slate-900/10 dark:border-white/10 text-slate-700 dark:text-slate-200 text-xs uppercase tracking-wider font-semibold whitespace-nowrap">
+                                    <th class="px-5 py-3.5">Access Code</th>
+                                    <th class="px-5 py-3.5">Status</th>
+                                    <th class="px-5 py-3.5">Bound Client Email</th>
+                                    <th class="px-5 py-3.5">Client / Shop Note</th>
+                                    <th class="px-5 py-3.5">Created</th>
+                                    <th class="px-5 py-3.5 text-right">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-codes-table-body" class="divide-y divide-slate-900/5 dark:divide-white/10 text-sm"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
         </div>
     </main>
 
@@ -1717,6 +1832,18 @@
         ) : null;
 
         const SIDEBAR_COLLAPSE_KEY = 'erp-sidebar-collapsed';
+        const ADMIN_EMAIL = 'imadelghaidouni8@gmail.com';
+        const ACCESS_CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+        let accessCodesCache = [];
+        let accessCodesLoaded = false;
+
+        function isEmailAdmin(email) {
+            return String(email || '').trim().toLowerCase() === ADMIN_EMAIL;
+        }
+
+        function isCurrentUserAdmin() {
+            return isEmailAdmin(currentUser);
+        }
 
         function isAllowedRealEmail(rawEmail) {
             const email = String(rawEmail || '').trim().toLowerCase();
@@ -2599,6 +2726,9 @@
 
         function switchView(viewName) {
             toggleMobileSidebar(false);
+            if (viewName === 'admin-codes' && !isCurrentUserAdmin()) {
+                viewName = 'reports';
+            }
             const targetName = document.getElementById(`view-${viewName}`) ? viewName : 'reports';
             document.querySelectorAll('.view-section').forEach(el => {
                 el.classList.add('hidden');
@@ -2657,6 +2787,11 @@
                     group: 'Finance & System',
                     title: 'Settings & Branches',
                     subtitle: 'Manage company preferences, branches, security, and Supabase-synced privacy controls.'
+                },
+                'admin-codes': {
+                    group: 'Administration',
+                    title: 'Admin & Access Codes',
+                    subtitle: 'Generate 16-character client license keys, track email bindings, and revoke access instantly.'
                 }
             };
             const meta = viewMeta[targetName] || viewMeta.reports;
@@ -2668,6 +2803,9 @@
             const subtitleEl = document.getElementById('page-subtitle');
             if (subtitleEl) subtitleEl.innerText = meta.subtitle;
             renderTables();
+            if (targetName === 'admin-codes' && isCurrentUserAdmin()) {
+                loadAccessCodes(!accessCodesLoaded);
+            }
         }
 
         function formatTitleCase(value) {
@@ -5344,11 +5482,450 @@
         let initializePromise = null;
         let authListenerRegistered = false;
 
+        function generateAccessCodeString() {
+            const cryptoObj = window.crypto || window.msCrypto;
+            if (!cryptoObj || typeof cryptoObj.getRandomValues !== 'function') {
+                throw new Error('Secure cryptographic generator is unavailable in this browser.');
+            }
+            const randomWords = new Uint32Array(16);
+            cryptoObj.getRandomValues(randomWords);
+            let chars = '';
+            for (let i = 0; i < 16; i++) {
+                chars += ACCESS_CODE_ALPHABET[randomWords[i] % ACCESS_CODE_ALPHABET.length];
+            }
+            return `${chars.slice(0, 4)}-${chars.slice(4, 8)}-${chars.slice(8, 12)}-${chars.slice(12, 16)}`;
+        }
+
+        function setAdminCodesError(message) {
+            const box = document.getElementById('admin-codes-error');
+            if (!box) return;
+            if (!message) {
+                box.classList.add('hidden');
+                box.textContent = '';
+                return;
+            }
+            box.textContent = message;
+            box.classList.remove('hidden');
+        }
+
+        function getAccessCodeStatusMeta(row) {
+            const rawStatus = String(row?.status || '').trim().toLowerCase();
+            const assignedEmail = String(row?.assigned_email || '').trim();
+            if (rawStatus === 'revoked') {
+                return {
+                    key: 'revoked',
+                    label: 'Revoked',
+                    badgeClass: 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-rose-50 text-rose-700 border border-rose-200 dark:bg-rose-500/15 dark:text-rose-300 dark:border-rose-400/25'
+                };
+            }
+            if (assignedEmail) {
+                return {
+                    key: 'bound',
+                    label: 'Bound / Active',
+                    badgeClass: 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-400/25'
+                };
+            }
+            return {
+                key: 'available',
+                label: 'Available',
+                badgeClass: 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-blue-50 text-blue-700 border border-blue-200 dark:bg-blue-500/15 dark:text-blue-300 dark:border-blue-400/25'
+            };
+        }
+
+        async function copyAccessCode(code, btnEl) {
+            const value = String(code || '').trim();
+            if (!value) return;
+            try {
+                if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+                    await navigator.clipboard.writeText(value);
+                } else {
+                    const tmp = document.createElement('textarea');
+                    tmp.value = value;
+                    tmp.setAttribute('readonly', '');
+                    tmp.style.position = 'fixed';
+                    tmp.style.opacity = '0';
+                    document.body.appendChild(tmp);
+                    tmp.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(tmp);
+                }
+                if (btnEl) {
+                    const original = btnEl.dataset.originalLabel || btnEl.textContent.trim();
+                    btnEl.dataset.originalLabel = original;
+                    const labelSpan = btnEl.querySelector('span');
+                    if (labelSpan) labelSpan.textContent = 'Copied!';
+                    setTimeout(() => {
+                        if (labelSpan) labelSpan.textContent = btnEl.dataset.originalLabel || 'Copy';
+                    }, 1600);
+                }
+                showAppNotification(`Copied access code ${value} to clipboard.`, 'success');
+            } catch {
+                showAppNotification('Unable to copy automatically. Please select and copy the code manually.', 'warning');
+            }
+        }
+
+        function updateAdminCodeStats() {
+            const rows = Array.isArray(accessCodesCache) ? accessCodesCache : [];
+            let available = 0;
+            let bound = 0;
+            let revoked = 0;
+            for (const row of rows) {
+                const meta = getAccessCodeStatusMeta(row);
+                if (meta.key === 'available') available++;
+                else if (meta.key === 'bound') bound++;
+                else if (meta.key === 'revoked') revoked++;
+            }
+            const totalEl = document.getElementById('admin-stat-total');
+            const availEl = document.getElementById('admin-stat-available');
+            const boundEl = document.getElementById('admin-stat-bound');
+            const revEl = document.getElementById('admin-stat-revoked');
+            if (totalEl) totalEl.textContent = String(rows.length);
+            if (availEl) availEl.textContent = String(available);
+            if (boundEl) boundEl.textContent = String(bound);
+            if (revEl) revEl.textContent = String(revoked);
+        }
+
+        function renderAccessCodesTable() {
+            const tbody = document.getElementById('admin-codes-table-body');
+            if (!tbody) return;
+            updateAdminCodeStats();
+
+            const query = String(document.getElementById('admin-codes-search')?.value || '').trim().toLowerCase();
+            const statusFilter = String(document.getElementById('admin-codes-filter')?.value || 'all').trim().toLowerCase();
+
+            const filtered = accessCodesCache.filter((row) => {
+                const meta = getAccessCodeStatusMeta(row);
+                if (statusFilter !== 'all' && meta.key !== statusFilter) return false;
+                if (!query) return true;
+                const haystack = [
+                    row.code || '',
+                    row.assigned_email || '',
+                    row.client_note || ''
+                ].join(' ').toLowerCase();
+                return haystack.includes(query);
+            });
+
+            tbody.textContent = '';
+
+            if (filtered.length === 0) {
+                const emptyTr = document.createElement('tr');
+                const emptyTd = document.createElement('td');
+                emptyTd.colSpan = 6;
+                emptyTd.className = 'px-5 py-10 text-center text-xs text-slate-600 dark:text-slate-300';
+                emptyTd.textContent = accessCodesCache.length === 0
+                    ? 'No access codes generated yet. Click "Generate New Access Code" above to create your first client key.'
+                    : 'No access codes match your search or status filter.';
+                emptyTr.appendChild(emptyTd);
+                tbody.appendChild(emptyTr);
+                return;
+            }
+
+            filtered.forEach((row) => {
+                const tr = document.createElement('tr');
+                tr.className = 'hover:bg-slate-900/[0.025] dark:hover:bg-white/[0.03] transition-colors';
+
+                // 1. Code + Copy button
+                const tdCode = document.createElement('td');
+                tdCode.className = 'px-5 py-3.5 whitespace-nowrap';
+                const codeWrap = document.createElement('div');
+                codeWrap.className = 'inline-flex items-center gap-2';
+                const codeSpan = document.createElement('span');
+                codeSpan.className = 'font-mono font-bold text-xs sm:text-sm tracking-wider text-slate-900 dark:text-white select-all';
+                codeSpan.textContent = row.code || '';
+                const copyBtn = document.createElement('button');
+                copyBtn.type = 'button';
+                copyBtn.className = 'h-7 px-2.5 rounded-lg text-[11px] font-semibold inline-flex items-center gap-1 border border-slate-900/10 dark:border-white/15 bg-slate-900/5 hover:bg-slate-900/10 dark:bg-white/10 dark:hover:bg-white/20 text-slate-700 dark:text-slate-200 transition-colors active:scale-95';
+                copyBtn.setAttribute('aria-label', `Copy access code ${row.code || ''}`);
+                const copyIcon = document.createElement('i');
+                copyIcon.setAttribute('data-lucide', 'copy');
+                copyIcon.className = 'w-3 h-3 shrink-0';
+                const copyLabel = document.createElement('span');
+                copyLabel.textContent = 'Copy';
+                copyBtn.append(copyIcon, copyLabel);
+                copyBtn.addEventListener('click', () => copyAccessCode(row.code, copyBtn));
+                codeWrap.append(codeSpan, copyBtn);
+                tdCode.appendChild(codeWrap);
+
+                // 2. Status Badge
+                const meta = getAccessCodeStatusMeta(row);
+                const tdStatus = document.createElement('td');
+                tdStatus.className = 'px-5 py-3.5 whitespace-nowrap';
+                const badge = document.createElement('span');
+                badge.className = meta.badgeClass;
+                badge.textContent = meta.label;
+                tdStatus.appendChild(badge);
+
+                // 3. Bound Client Email
+                const tdEmail = document.createElement('td');
+                tdEmail.className = 'px-5 py-3.5 whitespace-nowrap text-xs';
+                if (row.assigned_email) {
+                    const emailSpan = document.createElement('span');
+                    emailSpan.className = 'font-mono font-medium text-slate-900 dark:text-white';
+                    emailSpan.textContent = row.assigned_email;
+                    tdEmail.appendChild(emailSpan);
+                } else {
+                    const unassignSpan = document.createElement('span');
+                    unassignSpan.className = 'text-slate-500 dark:text-slate-400 italic';
+                    unassignSpan.textContent = 'Unassigned (Ready for 1st client)';
+                    tdEmail.appendChild(unassignSpan);
+                }
+
+                // 4. Client Note
+                const tdNote = document.createElement('td');
+                tdNote.className = 'px-5 py-3.5 text-xs text-slate-700 dark:text-slate-200 max-w-[240px] truncate';
+                tdNote.title = row.client_note || '';
+                tdNote.textContent = row.client_note ? row.client_note : '—';
+
+                // 5. Created At
+                const tdDate = document.createElement('td');
+                tdDate.className = 'px-5 py-3.5 whitespace-nowrap text-xs font-mono text-slate-600 dark:text-slate-300 tabular-nums';
+                const parsedDate = row.created_at ? new Date(row.created_at) : null;
+                tdDate.textContent = parsedDate && !Number.isNaN(parsedDate.getTime())
+                    ? parsedDate.toLocaleString(undefined, { year: 'numeric', month: 'short', day: '2-digit', hour: '2-digit', minute: '2-digit' })
+                    : '—';
+
+                // 6. Actions (Revoke / Restore)
+                const tdActions = document.createElement('td');
+                tdActions.className = 'px-5 py-3.5 whitespace-nowrap text-right';
+                if (meta.key !== 'revoked') {
+                    const revokeBtn = document.createElement('button');
+                    revokeBtn.type = 'button';
+                    revokeBtn.className = 'h-8 px-3 rounded-xl text-xs font-semibold inline-flex items-center justify-center gap-1.5 bg-rose-50 text-rose-700 border border-rose-200/80 hover:bg-rose-100 dark:bg-rose-500/15 dark:text-rose-300 dark:border-rose-400/25 dark:hover:bg-rose-500/25 transition-all duration-200 active:scale-95';
+                    const banIcon = document.createElement('i');
+                    banIcon.setAttribute('data-lucide', 'shield-off');
+                    banIcon.className = 'w-3.5 h-3.5';
+                    const revokeText = document.createElement('span');
+                    revokeText.textContent = 'Revoke';
+                    revokeBtn.append(banIcon, revokeText);
+                    revokeBtn.addEventListener('click', () => revokeAccessCode(row.id, row.code, row.assigned_email));
+                    tdActions.appendChild(revokeBtn);
+                } else {
+                    const restoreBtn = document.createElement('button');
+                    restoreBtn.type = 'button';
+                    restoreBtn.className = 'h-8 px-3 rounded-xl text-xs font-semibold inline-flex items-center justify-center gap-1.5 bg-emerald-50 text-emerald-700 border border-emerald-200/80 hover:bg-emerald-100 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-400/25 dark:hover:bg-emerald-500/25 transition-all duration-200 active:scale-95';
+                    const checkIcon = document.createElement('i');
+                    checkIcon.setAttribute('data-lucide', 'rotate-ccw');
+                    checkIcon.className = 'w-3.5 h-3.5';
+                    const restoreText = document.createElement('span');
+                    restoreText.textContent = 'Reactivate';
+                    restoreBtn.append(checkIcon, restoreText);
+                    restoreBtn.addEventListener('click', () => reactivateAccessCode(row.id, row.code));
+                    tdActions.appendChild(restoreBtn);
+                }
+
+                tr.append(tdCode, tdStatus, tdEmail, tdNote, tdDate, tdActions);
+                tbody.appendChild(tr);
+            });
+
+            if (window.lucide) lucide.createIcons();
+        }
+
+        async function loadAccessCodes(showErrorNotice = false) {
+            if (!isCurrentUserAdmin() || !window._supabase) return;
+            setAdminCodesError('');
+            try {
+                const { data, error } = await window._supabase
+                    .from('access_codes')
+                    .select('id, code, status, assigned_email, client_note, created_at')
+                    .order('created_at', { ascending: false });
+                if (error) throw error;
+                accessCodesCache = Array.isArray(data) ? data : [];
+                accessCodesLoaded = true;
+                renderAccessCodesTable();
+            } catch (error) {
+                const msg = /relation .*access_codes.* does not exist/i.test(error?.message || '')
+                    ? 'The public.access_codes table was not found in Supabase. Please run the updated supabase-schema.sql in your Supabase SQL Editor first.'
+                    : formatDatabaseError(error, 'load access codes');
+                setAdminCodesError(msg);
+                if (showErrorNotice) showAppNotification(msg, 'error');
+            }
+        }
+
+        async function generateAndSaveAccessCode() {
+            if (!isCurrentUserAdmin() || !window._supabase) return;
+            const noteInput = document.getElementById('admin-code-note');
+            const btn = document.getElementById('generate-access-code-btn');
+            const note = String(noteInput?.value || '').trim().slice(0, 120);
+
+            setAdminCodesError('');
+            if (btn) {
+                btn.disabled = true;
+                btn.innerHTML = '<span>Generating...</span>';
+            }
+
+            try {
+                let createdRow = null;
+                let lastError = null;
+                for (let attempt = 0; attempt < 3; attempt++) {
+                    const newCode = generateAccessCodeString();
+                    const { data, error } = await window._supabase
+                        .from('access_codes')
+                        .insert({
+                            code: newCode,
+                            status: 'active',
+                            assigned_email: null,
+                            client_note: note || null
+                        })
+                        .select('id, code, status, assigned_email, client_note, created_at')
+                        .single();
+                    if (!error && data) {
+                        createdRow = data;
+                        break;
+                    }
+                    lastError = error;
+                    if (error?.code !== '23505') break;
+                }
+
+                if (!createdRow) {
+                    throw lastError || new Error('Failed to insert generated access code.');
+                }
+
+                if (noteInput) noteInput.value = '';
+                accessCodesCache.unshift(createdRow);
+                accessCodesLoaded = true;
+                renderAccessCodesTable();
+
+                const banner = document.getElementById('admin-latest-code-banner');
+                const valEl = document.getElementById('admin-latest-code-value');
+                const noteEl = document.getElementById('admin-latest-code-note');
+                const latestCopyBtn = document.getElementById('admin-latest-copy-btn');
+                if (banner && valEl) {
+                    valEl.textContent = createdRow.code;
+                    if (noteEl) noteEl.textContent = createdRow.client_note ? `— ${createdRow.client_note}` : '';
+                    banner.classList.remove('hidden');
+                    if (latestCopyBtn) {
+                        latestCopyBtn.onclick = () => copyAccessCode(createdRow.code, latestCopyBtn);
+                    }
+                }
+
+                showAppNotification(`Generated new client access code: ${createdRow.code}`, 'success');
+            } catch (error) {
+                const msg = /relation .*access_codes.* does not exist/i.test(error?.message || '')
+                    ? 'The public.access_codes table was not found in Supabase. Please run the updated supabase-schema.sql in your Supabase SQL Editor first.'
+                    : formatDatabaseError(error, 'generate new access code');
+                setAdminCodesError(msg);
+                showAppNotification(msg, 'error');
+            } finally {
+                if (btn) {
+                    btn.disabled = false;
+                    btn.innerHTML = '<i data-lucide="key-round" class="w-4 h-4" aria-hidden="true"></i><span>Generate New Access Code</span>';
+                    if (window.lucide) lucide.createIcons();
+                }
+            }
+        }
+
+        async function revokeAccessCode(id, code, assignedEmail) {
+            if (!isCurrentUserAdmin() || !window._supabase || !id) return;
+            const targetDesc = assignedEmail
+                ? `code ${code} bound to ${assignedEmail}`
+                : `unassigned code ${code}`;
+            const confirmed = await askConfirmation(
+                `Revoke ${targetDesc}? Any client using this code will be suspended immediately.`,
+                'Revoke Client Access Code',
+                'Revoke Access'
+            );
+            if (!confirmed) return;
+
+            try {
+                const { data, error } = await window._supabase
+                    .from('access_codes')
+                    .update({ status: 'revoked' })
+                    .eq('id', id)
+                    .select('id, code, status, assigned_email, client_note, created_at')
+                    .single();
+                if (error) throw error;
+                accessCodesCache = accessCodesCache.map((row) => (row.id === id ? data : row));
+                renderAccessCodesTable();
+                showAppNotification(`Access code ${code} has been revoked.`, 'success');
+            } catch (error) {
+                showAppNotification(formatDatabaseError(error, 'revoke access code'), 'error');
+            }
+        }
+
+        async function reactivateAccessCode(id, code) {
+            if (!isCurrentUserAdmin() || !window._supabase || !id) return;
+            try {
+                const { data, error } = await window._supabase
+                    .from('access_codes')
+                    .update({ status: 'active' })
+                    .eq('id', id)
+                    .select('id, code, status, assigned_email, client_note, created_at')
+                    .single();
+                if (error) throw error;
+                accessCodesCache = accessCodesCache.map((row) => (row.id === id ? data : row));
+                renderAccessCodesTable();
+                showAppNotification(`Access code ${code} is active again.`, 'success');
+            } catch (error) {
+                showAppNotification(formatDatabaseError(error, 'reactivate access code'), 'error');
+            }
+        }
+
+        async function verifyClientLicenseAccess(email) {
+            const normalizedEmail = String(email || '').trim().toLowerCase();
+            if (!normalizedEmail) return { ok: false, reason: 'missing_email' };
+            if (isEmailAdmin(normalizedEmail)) return { ok: true, admin: true };
+            if (!window._supabase) return { ok: false, reason: 'no_client' };
+
+            try {
+                const { data: rpcData, error: rpcError } = await window._supabase.rpc('verify_client_license');
+                if (!rpcError && rpcData && typeof rpcData === 'object') {
+                    return { ok: rpcData.ok === true, reason: rpcData.reason || '' };
+                }
+                const rpcMissing = rpcError && (
+                    rpcError.code === '42883' ||
+                    rpcError.code === 'PGRST202' ||
+                    /verify_client_license/i.test(rpcError.message || '')
+                );
+                if (rpcError && !rpcMissing) {
+                    return { ok: false, reason: 'rpc_error' };
+                }
+            } catch (err) {
+                if (!/verify_client_license/i.test(err?.message || '')) {
+                    return { ok: false, reason: 'rpc_exception' };
+                }
+            }
+
+            try {
+                const { data: rows, error } = await window._supabase
+                    .from('access_codes')
+                    .select('id, status, assigned_email')
+                    .ilike('assigned_email', normalizedEmail);
+                if (error) return { ok: false, reason: 'lookup_error' };
+                const hasActive = Array.isArray(rows) && rows.some((row) => String(row.status || '').toLowerCase() === 'active');
+                return { ok: hasActive, reason: hasActive ? 'active' : 'revoked' };
+            } catch {
+                return { ok: false, reason: 'lookup_exception' };
+            }
+        }
+
+        async function rejectUnauthorizedClientSession() {
+            initializedUserId = null;
+            currentUser = '';
+            currentUserId = '';
+            const navAdminBtn = document.getElementById('nav-admin-codes');
+            if (navAdminBtn) navAdminBtn.classList.add('hidden');
+            if (window._supabase) {
+                await window._supabase.auth.signOut().catch(() => {});
+            }
+            try { tabAuthStorage.removeItem('erp-tab-auth'); } catch {}
+            window.location.replace('index.html?revoked=1');
+        }
+
         async function hydrateSessionAndRecords(sessionUser) {
             if (!sessionUser) {
                 window.location.replace('index.html');
                 return;
             }
+
+            const adminActive = isEmailAdmin(sessionUser.email);
+            if (!adminActive) {
+                const licenseCheck = await verifyClientLicenseAccess(sessionUser.email);
+                if (!licenseCheck.ok) {
+                    await rejectUnauthorizedClientSession();
+                    return;
+                }
+            }
+
             if (initializedUserId === sessionUser.id) {
                 document.documentElement.classList.remove('erp-auth-pending');
                 return;
@@ -5364,6 +5941,19 @@
             currentUser = sessionUser.email || '';
             currentUserId = sessionUser.id;
             currentUserEmailUnsubscribed = Boolean(sessionUser.user_metadata?.email_unsubscribed);
+
+            const navAdminBtn = document.getElementById('nav-admin-codes');
+            if (navAdminBtn) {
+                navAdminBtn.classList.toggle('hidden', !isCurrentUserAdmin());
+            }
+            if (!isCurrentUserAdmin()) {
+                accessCodesCache = [];
+                accessCodesLoaded = false;
+                const adminView = document.getElementById('view-admin-codes');
+                if (adminView && !adminView.classList.contains('hidden')) {
+                    switchView('reports');
+                }
+            }
 
             const rawName = String(sessionUser.user_metadata?.full_name || currentUser.split('@')[0] || 'Enterprise Profile').trim();
             const displayName = formatTitleCase(rawName.replace(/[._-]+/g, ' '));
@@ -5387,6 +5977,9 @@
             }
 
             await loadData();
+            if (isCurrentUserAdmin()) {
+                loadAccessCodes(false);
+            }
             initializedUserId = sessionUser.id;
             renderTables();
             document.documentElement.classList.remove('erp-auth-pending');
@@ -5407,6 +6000,8 @@
                     window._supabase.auth.onAuthStateChange((event, session) => {
                         if (event === 'SIGNED_OUT') {
                             initializedUserId = null;
+                            const navAdminBtn = document.getElementById('nav-admin-codes');
+                            if (navAdminBtn) navAdminBtn.classList.add('hidden');
                             try { tabAuthStorage.removeItem('erp-tab-auth'); } catch {}
                             window.location.replace('index.html');
                             return;
@@ -5572,7 +6167,13 @@
             saveModalData,
             resolveConfirmModal,
             editExpense,
-            deleteExpense
+            deleteExpense,
+            generateAndSaveAccessCode,
+            loadAccessCodes,
+            renderAccessCodesTable,
+            copyAccessCode,
+            revokeAccessCode,
+            reactivateAccessCode
         });
 
         syncQuickSearchShortcutHint();
