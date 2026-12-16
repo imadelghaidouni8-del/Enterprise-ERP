@@ -44,6 +44,14 @@
             background: linear-gradient(160deg, rgba(10, 18, 38, 0.96) 0%, rgba(6, 12, 27, 0.98) 65%, rgba(15, 31, 71, 0.94) 100%);
             box-shadow: inset 0 1px 0 rgba(147, 197, 253, 0.16), 0 32px 80px -16px rgba(2, 6, 23, 0.92);
         }
+        .cosmic-modal-card input:-webkit-autofill,
+        .cosmic-modal-card input:-webkit-autofill:hover,
+        .cosmic-modal-card input:-webkit-autofill:focus {
+            -webkit-text-fill-color: #ffffff;
+            -webkit-box-shadow: 0 0 0 1000px #0a1326 inset;
+            caret-color: #ffffff;
+            transition: background-color 9999s ease-in-out 0s;
+        }
         .erp-cta-btn,
         .ios-liquid-btn {
             position: relative;
@@ -502,7 +510,7 @@
 
     <!-- Create Account / Register Modal (Data Minimization + Explicit 18+ Legal Consent) -->
     <div id="admin-modal" role="dialog" aria-modal="true" aria-labelledby="register-modal-title" onclick="if (event.target === this) closeAdminModal()" class="erp-modal-backdrop fixed inset-0 bg-[#020612]/80 backdrop-blur-md hidden flex items-center justify-center z-50 p-4 overflow-y-auto">
-        <div class="erp-modal-dialog cosmic-modal-card backdrop-blur-2xl border border-blue-400/20 rounded-2xl w-[95%] max-w-md mx-auto p-6 max-h-[90vh] overflow-y-auto space-y-5 text-white">
+        <div class="erp-modal-dialog cosmic-modal-card backdrop-blur-2xl border border-blue-400/20 rounded-2xl w-full max-w-md mx-auto p-5 sm:p-6 max-h-[90vh] overflow-y-auto space-y-5 text-white">
             <div class="flex justify-between items-center gap-3 border-b border-white/10 pb-4">
                 <h3 id="register-modal-title" class="text-base font-bold leading-snug text-white flex items-center gap-2">
                     <i data-lucide="user-plus" class="text-blue-400 w-5 h-5 shrink-0" aria-hidden="true"></i> Create Workspace Account
@@ -1271,29 +1279,72 @@
             return { valid: true, email };
         }
 
+        async function checkDomainMxViaDoH(domain) {
+            try {
+                const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+                const timer = controller ? setTimeout(() => controller.abort(), 3000) : null;
+                const res = await fetch(
+                    `https://cloudflare-dns.com/dns-query?name=${encodeURIComponent(domain)}&type=MX`,
+                    {
+                        headers: { Accept: 'application/dns-json' },
+                        signal: controller ? controller.signal : undefined
+                    }
+                );
+                if (timer) clearTimeout(timer);
+                if (!res.ok) return { checked: false, exists: true };
+                const dnsJson = await res.json().catch(() => null);
+                if (!dnsJson || typeof dnsJson.Status !== 'number') return { checked: false, exists: true };
+                if (dnsJson.Status === 3) return { checked: true, exists: false };
+                const answers = Array.isArray(dnsJson.Answer) ? dnsJson.Answer : [];
+                const validMx = answers.some((a) => a && a.type === 15 && typeof a.data === 'string' && !/\s\.$/.test(a.data.trim()));
+                if (dnsJson.Status === 0 && !validMx) return { checked: true, exists: false };
+                return { checked: true, exists: validMx };
+            } catch {
+                return { checked: false, exists: true };
+            }
+        }
+
         async function verifyEmailWithServer(rawEmail) {
             const localCheck = validateRealEmail(rawEmail);
             if (!localCheck.valid) return localCheck;
+            const [, domain] = localCheck.email.split('@');
+
             try {
                 const response = await fetch('/api/auth/verify-email', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ email: localCheck.email })
                 });
-                const payload = await response.json().catch(() => null);
-                if (!response.ok || (payload && payload.valid === false)) {
-                    return {
-                        valid: false,
-                        email: localCheck.email,
-                        message: (payload && payload.message) || 'This email domain or address could not be verified as real.'
-                    };
-                }
-                if (payload && payload.valid) {
+                const contentType = (response.headers.get('content-type') || '').toLowerCase();
+                const payload = contentType.includes('application/json')
+                    ? await response.json().catch(() => null)
+                    : null;
+
+                if (payload && typeof payload.valid === 'boolean') {
+                    if (!payload.valid) {
+                        return {
+                            valid: false,
+                            email: localCheck.email,
+                            message: payload.message || 'This email domain or address could not be verified as real.'
+                        };
+                    }
                     return { valid: true, email: payload.email || localCheck.email };
                 }
             } catch {
-                // If network fails temporarily, enforce client-side strict real-email checks
+                // Static/serverless hosts without /api/auth/verify-email fall through to DoH + strict client checks
             }
+
+            if (!KNOWN_REAL_PROVIDERS.has(domain)) {
+                const dohResult = await checkDomainMxViaDoH(domain);
+                if (dohResult.checked && !dohResult.exists) {
+                    return {
+                        valid: false,
+                        email: localCheck.email,
+                        message: `The email domain "${domain}" does not exist or has no active mail servers to receive real emails.`
+                    };
+                }
+            }
+
             return localCheck;
         }
 
