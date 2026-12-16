@@ -1,5 +1,6 @@
 import express from 'express';
 import path from 'path';
+import dns from 'node:dns/promises';
 import { fileURLToPath } from 'url';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -47,7 +48,198 @@ function getSupabaseServerConfig() {
   return { resolvedUrl, resolvedKey, serviceRoleKey };
 }
 
-app.use(express.json());
+app.use(express.json({ limit: '16kb' }));
+
+const SERVER_EMAIL_REGEX = /^[a-z0-9](?:[a-z0-9._%+-]{0,62}[a-z0-9])?@(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,24}$/;
+const SERVER_DISPOSABLE_DOMAINS = new Set([
+  'tempmail.com', 'temp-mail.org', 'temp-mail.io', 'temp-mail.ru', 'tmpmail.org', 'tmpmail.net',
+  '10minutemail.com', '10minutemail.net', '10minutemail.org',
+  'mailinator.com', 'mailinator.net', 'mailinator.org', 'mailinator2.com',
+  'guerrillamail.com', 'guerrillamail.net', 'guerrillamail.org', 'guerrillamail.biz', 'guerrillamail.de', 'guerrillamail.info', 'guerrillamailblock.com',
+  'sharklasers.com', 'grr.la', 'pokemail.net', 'spam4.me',
+  'yopmail.com', 'yopmail.fr', 'yopmail.net', 'cool.fr.nf', 'jetable.fr.nf', 'nospam.ze.tc', 'nomail.xl.cx',
+  'test.com', 'test.org', 'test.net', 'example.com', 'example.org', 'example.net',
+  'fake.com', 'fake.org', 'fake.net', 'fakeinbox.com', 'fakemail.net', 'fakemailgenerator.com',
+  'maildrop.cc', 'trashmail.com', 'trashmail.net', 'trashmail.org', 'throwawaymail.com', 'throwaway.email',
+  'dispostable.com', 'getnada.com', 'nada.email', 'mohmal.com', 'mintemail.com', 'burnermail.io',
+  'tempr.email', 'emailondeck.com', 'spamgourmet.com', 'mailnesia.com', 'mytemp.email', 'incognitomail.org',
+  'invalid.com', 'noemail.com', 'none.com', 'null.com', 'asdf.com', 'qwerty.com', 'localhost.com',
+  'mailcatch.com', 'inboxkitten.com', 'harakirimail.com', 'tempinbox.com', 'crazymailing.com', 'dropmail.me',
+  'emailfake.com', 'generator.email', 'guerrillamail.org', 'mail-temporaire.fr', 'moakt.com', 'tempmailo.com'
+]);
+const SERVER_RESERVED_TLDS = new Set([
+  'test', 'example', 'invalid', 'localhost', 'local', 'lan', 'home', 'internal', 'arpa', 'fake', 'dummy'
+]);
+const SERVER_KNOWN_PROVIDERS = new Set([
+  'gmail.com', 'googlemail.com', 'outlook.com', 'hotmail.com', 'hotmail.fr', 'hotmail.co.uk',
+  'live.com', 'live.fr', 'msn.com', 'yahoo.com', 'yahoo.fr', 'yahoo.co.uk',
+  'icloud.com', 'me.com', 'mac.com', 'proton.me', 'protonmail.com', 'pm.me',
+  'zoho.com', 'zohomail.com', 'aol.com', 'gmx.com', 'gmx.fr', 'gmx.net',
+  'yandex.com', 'tutanota.com', 'tuta.io', 'fastmail.com', 'hey.com'
+]);
+const SERVER_TYPO_DOMAINS = {
+  'gamil.com': 'gmail.com',
+  'gmial.com': 'gmail.com',
+  'gnail.com': 'gmail.com',
+  'gmai.com': 'gmail.com',
+  'gmail.co': 'gmail.com',
+  'gmail.cm': 'gmail.com',
+  'gmail.om': 'gmail.com',
+  'gmal.com': 'gmail.com',
+  'hotmal.com': 'hotmail.com',
+  'hotmai.com': 'hotmail.com',
+  'outlok.com': 'outlook.com',
+  'outllok.com': 'outlook.com',
+  'yaho.com': 'yahoo.com',
+  'yhoo.com': 'yahoo.com',
+  'iclod.com': 'icloud.com'
+};
+const FAKE_LOCAL_WORDS = new Set([
+  'test', 'testing', 'testuser', 'testaccount', 'fake', 'fakemail', 'fakeuser', 'dummy',
+  'sample', 'example', 'admin', 'root', 'noreply', 'no-reply', 'null', 'none',
+  'user', 'user123', 'random', 'anonymous', 'anon', 'spam', 'trash', 'temp',
+  'tempmail', 'demo', 'trial', 'guest', 'nobody', 'someone', 'anything', 'whatever',
+  'nothing', 'asdf', 'asdfgh', 'qwerty', 'azerty', 'zxcvbn', 'qazwsx', 'abcdef',
+  'abcdefg', '123456', '1234567', '12345678', '654321'
+]);
+const FAKE_SLDS = new Set([
+  'fake', 'test', 'testing', 'dummy', 'tempmail', 'throwaway', 'disposable',
+  'sample', 'noreply', 'no-reply', 'example', 'asdf', 'qwerty', 'spam', 'trash', 'temp'
+]);
+const mxCache = new Map();
+
+function validateLocalUsernameRules(localPart, domain) {
+  const baseLocal = localPart.split('+')[0];
+  const strippedAlphaNum = baseLocal.replace(/\./g, '');
+  const isGmail = domain === 'gmail.com' || domain === 'googlemail.com';
+
+  if (isGmail) {
+    if (!/^[a-z0-9.]+$/.test(baseLocal) || baseLocal.startsWith('.') || baseLocal.endsWith('.') || baseLocal.includes('..')) {
+      return 'Invalid Gmail address. Gmail usernames only allow letters (a-z), numbers (0-9), and single dots (.).';
+    }
+    if (strippedAlphaNum.length < 6 || strippedAlphaNum.length > 30) {
+      return 'Invalid Gmail address. Real Gmail usernames must be between 6 and 30 characters long.';
+    }
+    if (!/[a-z]/.test(strippedAlphaNum)) {
+      return 'Invalid Gmail address. Real Gmail accounts must contain at least one letter.';
+    }
+  } else {
+    if (strippedAlphaNum.length < 2) {
+      return 'Invalid email username. Please enter a real email address.';
+    }
+    if (SERVER_KNOWN_PROVIDERS.has(domain) && /^\d+$/.test(strippedAlphaNum)) {
+      return `Invalid email address on "${domain}". Please use a real account username.`;
+    }
+  }
+
+  const alphaNoTrailingDigits = strippedAlphaNum.replace(/\d+$/, '');
+  if (
+    FAKE_LOCAL_WORDS.has(strippedAlphaNum) ||
+    FAKE_LOCAL_WORDS.has(baseLocal) ||
+    FAKE_LOCAL_WORDS.has(alphaNoTrailingDigits)
+  ) {
+    return 'Random, test, or placeholder email addresses are not permitted. Please use your real email account.';
+  }
+  if (/(.)\1{4,}/.test(strippedAlphaNum)) {
+    return 'This email looks randomly generated. Please enter your real email address.';
+  }
+  if (/^(?:qwerty|azerty|asdf|zxcv|qazwsx|12345|abcdef)/i.test(strippedAlphaNum) || /[bcdfghjklmnpqrstvwxz]{7,}/.test(strippedAlphaNum)) {
+    return 'This email looks like a random or non-existent address. Please enter a real email account.';
+  }
+  return '';
+}
+
+async function resolveDomainHasMx(domain) {
+  const now = Date.now();
+  const cached = mxCache.get(domain);
+  if (cached && cached.expiresAt > now) {
+    return cached.result;
+  }
+
+  if (mxCache.size > 500) {
+    mxCache.clear();
+  }
+
+  const lookupPromise = dns.resolveMx(domain).then((records) => {
+    const validRecords = Array.isArray(records)
+      ? records.filter((r) => r && typeof r.exchange === 'string' && r.exchange.trim() !== '' && r.exchange.trim() !== '.')
+      : [];
+    return { exists: validRecords.length > 0, transient: false };
+  }).catch((err) => {
+    const code = err && err.code ? String(err.code) : '';
+    if (code === 'ENOTFOUND' || code === 'ENODATA' || code === 'NXDOMAIN' || code === 'EREFUSED') {
+      return { exists: false, transient: false };
+    }
+    return { exists: false, transient: true };
+  });
+
+  const timeoutPromise = new Promise((resolve) => {
+    setTimeout(() => resolve({ exists: false, transient: true }), 3500);
+  });
+
+  const result = await Promise.race([lookupPromise, timeoutPromise]);
+  if (!result.transient) {
+    mxCache.set(domain, { result, expiresAt: now + 10 * 60 * 1000 });
+  }
+  return result;
+}
+
+app.post('/api/auth/verify-email', async (req, res) => {
+  const rawEmail = req.body && typeof req.body.email === 'string' ? req.body.email : '';
+  const email = rawEmail.trim().toLowerCase();
+
+  if (!email || email.length > 254 || email.includes('..') || !SERVER_EMAIL_REGEX.test(email)) {
+    res.status(400).json({ valid: false, message: 'Please enter a valid email address (for example, name@gmail.com).' });
+    return;
+  }
+
+  const [localPart, domain] = email.split('@');
+  const labels = domain.split('.');
+  const tld = labels[labels.length - 1] || '';
+  const sld = labels[labels.length - 2] || '';
+
+  if (SERVER_RESERVED_TLDS.has(tld) || /(.)\1{2,}/.test(tld)) {
+    res.status(400).json({ valid: false, message: `The domain "${domain}" is not a valid public email domain.` });
+    return;
+  }
+  if (SERVER_TYPO_DOMAINS[domain]) {
+    res.status(400).json({ valid: false, message: `Invalid email provider "${domain}". Did you mean "${SERVER_TYPO_DOMAINS[domain]}"?` });
+    return;
+  }
+  for (const blocked of SERVER_DISPOSABLE_DOMAINS) {
+    if (domain === blocked || domain.endsWith(`.${blocked}`)) {
+      res.status(400).json({ valid: false, message: `Disposable or temporary email domains ("${domain}") are blocked. Please use a real email account.` });
+      return;
+    }
+  }
+  if (!SERVER_KNOWN_PROVIDERS.has(domain)) {
+    if (sld.length < 2 || /^\d+$/.test(sld) || FAKE_SLDS.has(sld) || /(tempmail|throwaway|disposable|fakemail|mailinator|yopmail)/i.test(domain)) {
+      res.status(400).json({ valid: false, message: `Please use a real email provider (such as Gmail, Outlook, Yahoo, iCloud) or a verified company domain.` });
+      return;
+    }
+  }
+
+  const localError = validateLocalUsernameRules(localPart, domain);
+  if (localError) {
+    res.status(400).json({ valid: false, message: localError });
+    return;
+  }
+
+  if (!SERVER_KNOWN_PROVIDERS.has(domain)) {
+    const mxResult = await resolveDomainHasMx(domain);
+    if (!mxResult.exists) {
+      res.status(400).json({
+        valid: false,
+        message: mxResult.transient
+          ? `Could not verify active mail servers for "${domain}". Please check your domain spelling or use a real Gmail/Outlook account.`
+          : `The email domain "${domain}" does not exist or has no active mail servers to receive real emails.`
+      });
+      return;
+    }
+  }
+
+  res.json({ valid: true, email, domain });
+});
 
 app.get('/config.js', (_req, res) => {
   res.type('application/javascript');

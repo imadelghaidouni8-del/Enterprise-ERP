@@ -4,12 +4,35 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Enterprise Business Management System</title>
-    <link rel="icon" type="image/jpeg" href="/assets/aistudio/WhatsApp_Image_2026-12-11_at_23.00.11_38322de4.jpeg">
+    <meta name="description" content="Enterprise-ERP Workspace for inventory, stock movements, client credits, and live DH profit analytics.">
+    <meta name="theme-color" content="#050a18">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="ERP System">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/svg+xml" href="/icon.svg">
+    <link rel="icon" type="image/png" sizes="192x192" href="/pwa-192x192.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <script>
+        document.documentElement.classList.add('erp-auth-pending');
         (function () {
+            try {
+                if (/[?#].*(?:access_token|refresh_token|code=)/i.test(window.location.href)) {
+                    window.location.replace('index.html');
+                    return;
+                }
+                if (!window.sessionStorage || !window.sessionStorage.getItem('erp-tab-auth')) {
+                    window.location.replace('index.html');
+                    return;
+                }
+            } catch (e) {
+                window.location.replace('index.html');
+                return;
+            }
             try {
                 var savedTheme = localStorage.getItem('erp-theme');
                 var useDark = savedTheme ? savedTheme === 'dark' : true;
@@ -52,6 +75,10 @@
             background-color: #0b1120;
             background-image: linear-gradient(165deg, #090d16 0%, #0f172a 48%, #172554 84%, #1e3a8a 100%);
             background-attachment: fixed;
+        }
+        html.erp-auth-pending body {
+            opacity: 0 !important;
+            pointer-events: none !important;
         }
         .lucide {
             stroke-width: 1.75;
@@ -683,6 +710,10 @@
                 </div>
             </div>
             <div class="flex items-center gap-2.5 shrink-0">
+                <button type="button" data-pwa-install-btn onclick="triggerPWAInstall()" class="ios-liquid-btn h-10 px-3.5 rounded-xl text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 border border-blue-500/25 bg-blue-500/10 hover:bg-blue-500/20 text-blue-700 dark:border-blue-400/30 dark:bg-blue-500/15 dark:hover:bg-blue-500/25 dark:text-blue-100 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg active:scale-95">
+                    <i data-lucide="download" class="w-4 h-4" aria-hidden="true"></i>
+                    <span data-pwa-install-label>Install App</span>
+                </button>
                 <button type="button" onclick="openMovementModal('out')" class="ios-liquid-btn ios-liquid-primary h-10 px-4 rounded-xl text-sm font-semibold inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg active:scale-95">
                     <i data-lucide="arrow-up-right" class="w-4 h-4" aria-hidden="true"></i>
                     <span>Quick Sale</span>
@@ -1601,6 +1632,7 @@
 
     <script src="/config.js" onerror="window.__ERP_CONFIG__ = window.__ERP_CONFIG__ || {}"></script>
     <script src="/legal-compliance.js"></script>
+    <script src="/pwa-install.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <!-- Application Engine Logic -->
     <script type="module">
@@ -1640,6 +1672,36 @@
             runtimeConfig.SUPABASE_ANON_KEY ||
             runtimeConfig.supabaseAnonKey ||
             'sb_publishable_ERHHRievlxVNKf2A7-aswA_O9tZebRS';
+        function getTabSessionStorage() {
+            const memoryStore = {};
+            try {
+                if (window.localStorage) {
+                    const keysToRemove = [];
+                    for (let i = 0; i < window.localStorage.length; i++) {
+                        const k = window.localStorage.key(i);
+                        if (k && (k === 'erp-tab-auth' || /^sb-.*-auth-token/.test(k))) {
+                            keysToRemove.push(k);
+                        }
+                    }
+                    keysToRemove.forEach((k) => window.localStorage.removeItem(k));
+                }
+            } catch {
+                // Ignore localStorage access restrictions
+            }
+            try {
+                const probeKey = '__erp_ss_probe__';
+                window.sessionStorage.setItem(probeKey, '1');
+                window.sessionStorage.removeItem(probeKey);
+                return window.sessionStorage;
+            } catch {
+                return {
+                    getItem: (k) => (k in memoryStore ? memoryStore[k] : null),
+                    setItem: (k, v) => { memoryStore[k] = String(v); },
+                    removeItem: (k) => { delete memoryStore[k]; }
+                };
+            }
+        }
+        const tabAuthStorage = getTabSessionStorage();
         window._supabase = window.supabase ? window.supabase.createClient(
             SUPABASE_URL,
             SUPABASE_ANON_KEY,
@@ -1647,12 +1709,35 @@
                 auth: {
                     persistSession: true,
                     autoRefreshToken: true,
-                    detectSessionInUrl: true
+                    detectSessionInUrl: false,
+                    storageKey: 'erp-tab-auth',
+                    storage: tabAuthStorage
                 }
             }
         ) : null;
 
         const SIDEBAR_COLLAPSE_KEY = 'erp-sidebar-collapsed';
+
+        function isAllowedRealEmail(rawEmail) {
+            const email = String(rawEmail || '').trim().toLowerCase();
+            if (!email || email.length > 254 || email.includes('..')) return false;
+            if (!/^[a-z0-9](?:[a-z0-9._%+-]{0,62}[a-z0-9])?@(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,24}$/.test(email)) return false;
+            const [localPart, domain] = email.split('@');
+            const blockedDomains = new Set([
+                'tempmail.com', 'temp-mail.org', '10minutemail.com', 'mailinator.com',
+                'guerrillamail.com', 'yopmail.com', 'test.com', 'example.com', 'fake.com',
+                'trashmail.com', 'throwawaymail.com', 'getnada.com', 'mohmal.com'
+            ]);
+            if (blockedDomains.has(domain)) return false;
+            if (domain === 'gmail.com' || domain === 'googlemail.com') {
+                const base = localPart.split('+')[0];
+                const core = base.replace(/\./g, '');
+                if (!/^[a-z0-9.]+$/.test(base) || base.startsWith('.') || base.endsWith('.') || core.length < 6 || core.length > 30 || !/[a-z]/.test(core)) {
+                    return false;
+                }
+            }
+            return true;
+        }
 
         function syncThemeToggleUI() {
             const isDark = document.documentElement.classList.contains('dark');
@@ -5228,7 +5313,8 @@
                 }
 
                 await window._supabase.auth.signOut().catch(() => {});
-                window.location.href = 'index.html?deleted=1';
+                try { tabAuthStorage.removeItem('erp-tab-auth'); } catch {}
+                window.location.replace('index.html?deleted=1');
             } catch (error) {
                 setDeleteAccountError(formatDatabaseError(error, 'permanently delete account and data'));
                 if (btn) {
@@ -5247,7 +5333,8 @@
                         return;
                     }
                 }
-                window.location.href = 'index.html';
+                try { tabAuthStorage.removeItem('erp-tab-auth'); } catch {}
+                window.location.replace('index.html');
             } catch (error) {
                 showAppNotification(formatDatabaseError(error, 'sign out'), 'error');
             }
@@ -5259,11 +5346,19 @@
 
         async function hydrateSessionAndRecords(sessionUser) {
             if (!sessionUser) {
-                window.location.href = 'index.html';
+                window.location.replace('index.html');
                 return;
             }
             if (initializedUserId === sessionUser.id) {
+                document.documentElement.classList.remove('erp-auth-pending');
                 return;
+            }
+
+            if (initializedUserId && initializedUserId !== sessionUser.id) {
+                for (const module of dataModules) {
+                    appData[module] = [];
+                    loadedRecordIds[module].clear();
+                }
             }
 
             currentUser = sessionUser.email || '';
@@ -5294,6 +5389,7 @@
             await loadData();
             initializedUserId = sessionUser.id;
             renderTables();
+            document.documentElement.classList.remove('erp-auth-pending');
         }
 
         async function initializeApp() {
@@ -5311,14 +5407,25 @@
                     window._supabase.auth.onAuthStateChange((event, session) => {
                         if (event === 'SIGNED_OUT') {
                             initializedUserId = null;
-                            window.location.href = 'index.html';
+                            try { tabAuthStorage.removeItem('erp-tab-auth'); } catch {}
+                            window.location.replace('index.html');
                             return;
                         }
-                        if ((event === 'INITIAL_SESSION' || event === 'SIGNED_IN') && session?.user && initializedUserId !== session.user.id) {
-                            hydrateSessionAndRecords(session.user).catch(error => {
-                                console.error('Unable to synchronize Supabase data on auth change:', error);
-                                showAppNotification(formatDatabaseError(error, 'load application data from Supabase'), 'error');
-                            });
+                        if ((event === 'INITIAL_SESSION' || event === 'SIGNED_IN') && session?.user) {
+                            if (!session.user.email_confirmed_at || !isAllowedRealEmail(session.user.email)) {
+                                initializedUserId = null;
+                                window._supabase.auth.signOut().catch(() => {}).finally(() => {
+                                    try { tabAuthStorage.removeItem('erp-tab-auth'); } catch {}
+                                    window.location.replace('index.html?unverified=1');
+                                });
+                                return;
+                            }
+                            if (initializedUserId !== session.user.id) {
+                                hydrateSessionAndRecords(session.user).catch(error => {
+                                    console.error('Unable to synchronize Supabase data on auth change:', error);
+                                    showAppNotification(formatDatabaseError(error, 'load application data from Supabase'), 'error');
+                                });
+                            }
                         }
                     });
                 }
@@ -5326,7 +5433,8 @@
                 const { data: { session }, error: sessionError } = await window._supabase.auth.getSession();
                 if (sessionError) throw sessionError;
                 if (!session) {
-                    window.location.href = 'index.html';
+                    try { tabAuthStorage.removeItem('erp-tab-auth'); } catch {}
+                    window.location.replace('index.html');
                     return;
                 }
 
@@ -5334,7 +5442,9 @@
                 const { data: { user }, error: userError } = await window._supabase.auth.getUser();
                 if (userError) {
                     if (/jwt|token|session|expired|invalid|unauthorized/i.test(userError.message || '')) {
-                        throw userError;
+                        try { tabAuthStorage.removeItem('erp-tab-auth'); } catch {}
+                        window.location.replace('index.html');
+                        return;
                     }
                     if (!activeUser) throw userError;
                 } else if (user) {
@@ -5342,7 +5452,15 @@
                 }
 
                 if (!activeUser) {
-                    window.location.href = 'index.html';
+                    try { tabAuthStorage.removeItem('erp-tab-auth'); } catch {}
+                    window.location.replace('index.html');
+                    return;
+                }
+
+                if (!activeUser.email_confirmed_at || !isAllowedRealEmail(activeUser.email)) {
+                    await window._supabase.auth.signOut().catch(() => {});
+                    try { tabAuthStorage.removeItem('erp-tab-auth'); } catch {}
+                    window.location.replace('index.html?unverified=1');
                     return;
                 }
 
