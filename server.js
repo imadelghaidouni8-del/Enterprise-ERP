@@ -328,6 +328,14 @@ app.post('/api/account/delete', async (req, res) => {
   }
 });
 
+app.get('/vendor/jspdf.umd.min.js', (_req, res) => {
+  res.sendFile(path.join(__dirname, 'node_modules', 'jspdf', 'dist', 'jspdf.umd.min.js'));
+});
+
+app.get('/vendor/jspdf.plugin.autotable.min.js', (_req, res) => {
+  res.sendFile(path.join(__dirname, 'node_modules', 'jspdf-autotable', 'dist', 'jspdf.plugin.autotable.min.js'));
+});
+
 app.use(express.static(path.join(__dirname, 'public')));
 
 app.use(express.static(staticDir, {
