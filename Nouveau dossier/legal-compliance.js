@@ -192,17 +192,17 @@
         modal.setAttribute('role', 'dialog');
         modal.setAttribute('aria-modal', 'true');
         modal.setAttribute('aria-labelledby', 'erp-legal-modal-title');
-        modal.className = 'erp-modal-backdrop fixed inset-0 bg-slate-950/75 dark:bg-[#090d16]/85 backdrop-blur-md hidden flex items-center justify-center z-[70] p-4 overflow-y-auto no-print';
+        modal.className = 'erp-modal-backdrop fixed inset-0 bg-stone-950/75 dark:bg-[#1c1917]/85 backdrop-blur-md hidden flex items-center justify-center z-[70] p-4 overflow-y-auto no-print';
         modal.addEventListener('click', (event) => {
             if (event.target === modal) closeLegalModal();
         });
 
         modal.innerHTML = `
-            <div class="erp-modal-dialog backdrop-blur-2xl bg-white/95 dark:bg-[#0f172a]/95 rounded-2xl shadow-2xl w-[95%] max-w-2xl mx-auto p-6 max-h-[88vh] flex flex-col border border-slate-900/15 dark:border-white/15 text-slate-900 dark:text-slate-100">
-                <div class="flex items-start justify-between gap-3 border-b border-slate-900/10 dark:border-white/10 pb-4 shrink-0">
+            <div class="erp-modal-dialog backdrop-blur-2xl bg-white dark:bg-stone-900/95 rounded-2xl shadow-lg w-[95%] max-w-2xl mx-auto p-6 max-h-[88vh] flex flex-col border border-slate-200/80 dark:border-white/10 text-[#0f172a] dark:text-[#fafaf9]">
+                <div class="flex items-start justify-between gap-3 border-b border-slate-200/80 dark:border-white/10 pb-4 shrink-0">
                     <div>
-                        <h3 id="erp-legal-modal-title" class="text-lg font-bold leading-snug text-slate-900 dark:text-white">Legal &amp; Compliance</h3>
-                        <p id="erp-legal-modal-updated" class="text-xs text-slate-600 dark:text-slate-300 mt-0.5"></p>
+                        <h3 id="erp-legal-modal-title" class="text-lg font-bold leading-snug text-[#0f172a] dark:text-[#fafaf9]">Legal &amp; Compliance</h3>
+                        <p id="erp-legal-modal-updated" class="text-xs text-slate-500 dark:text-[#a8a29e] mt-0.5"></p>
                     </div>
                     <button id="erp-legal-close-btn" type="button" onclick="closeLegalModal()" class="h-9 w-9 -mr-1.5 rounded-xl inline-flex items-center justify-center text-slate-600 hover:text-slate-900 hover:bg-slate-900/5 dark:text-slate-300 dark:hover:text-white dark:hover:bg-white/10 transition-colors shrink-0" aria-label="Close legal policy modal">
                         <i data-lucide="x" class="w-5 h-5" aria-hidden="true"></i>
@@ -254,8 +254,8 @@
             const isActive = tabBtn.getAttribute('data-legal-tab') === key;
             tabBtn.setAttribute('aria-selected', isActive ? 'true' : 'false');
             tabBtn.className = isActive
-                ? 'h-8 px-3 rounded-lg text-xs font-semibold border border-blue-500/40 bg-blue-500/15 text-blue-900 dark:text-blue-200 transition-colors'
-                : 'h-8 px-3 rounded-lg text-xs font-semibold border border-slate-900/10 dark:border-white/10 bg-slate-900/5 dark:bg-white/5 text-slate-700 dark:text-slate-300 hover:bg-slate-900/10 dark:hover:bg-white/10 transition-colors';
+                ? 'h-8 px-3 rounded-lg text-xs font-semibold border border-amber-500/40 bg-amber-500/15 text-amber-800 dark:text-amber-300 transition-colors'
+                : 'h-8 px-3 rounded-lg text-xs font-semibold border border-slate-200/80 dark:border-white/10 bg-slate-50 dark:bg-white/[0.04] text-slate-600 dark:text-[#a8a29e] hover:bg-slate-100 dark:hover:bg-white/10 transition-colors';
         });
 
         if (modal._closeTimer) {
@@ -296,7 +296,7 @@
         banner.id = 'erp-cookie-banner';
         banner.setAttribute('role', 'region');
         banner.setAttribute('aria-label', 'Cookie and storage consent');
-        banner.className = 'fixed bottom-4 left-1/2 -translate-x-1/2 z-[60] w-[calc(100%-2rem)] max-w-3xl backdrop-blur-2xl bg-white/95 dark:bg-[#0f172a]/95 border border-slate-900/15 dark:border-white/15 rounded-2xl shadow-2xl p-4 sm:p-5 text-slate-900 dark:text-slate-100 hidden no-print';
+        banner.className = 'fixed bottom-4 left-1/2 -translate-x-1/2 z-[60] w-[calc(100%-2rem)] max-w-3xl backdrop-blur-2xl bg-white dark:bg-stone-900/95 border border-slate-200/80 dark:border-white/10 rounded-2xl shadow-lg p-4 sm:p-5 text-[#0f172a] dark:text-[#fafaf9] hidden no-print';
 
         const existing = getCookieConsent();
         const prefChecked = existing ? Boolean(existing.preferences) : false;
@@ -306,12 +306,12 @@
                 <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
                     <div class="space-y-1 flex-1 min-w-0">
                         <div class="flex items-center gap-2">
-                            <i data-lucide="shield-check" class="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" aria-hidden="true"></i>
-                            <h2 class="text-sm font-bold text-slate-900 dark:text-white">Privacy &amp; Storage Preferences</h2>
+                            <i data-lucide="shield-check" class="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" aria-hidden="true"></i>
+                            <h2 class="text-sm font-bold text-[#0f172a] dark:text-[#fafaf9]">Privacy &amp; Storage Preferences</h2>
                         </div>
-                        <p class="text-xs leading-relaxed text-slate-700 dark:text-slate-200">
+                        <p class="text-xs leading-relaxed text-slate-600 dark:text-[#a8a29e]">
                             Enterprise-ERP uses strictly necessary storage for secure sign-in and optional preference storage for your theme and layout. Zero third-party ads or tracking cookies are used.
-                            <button type="button" onclick="openLegalModal('cookies')" class="underline font-semibold text-blue-700 dark:text-blue-300 hover:opacity-80 ml-1">Cookie Policy</button>
+                            <button type="button" onclick="openLegalModal('cookies')" class="underline font-semibold text-amber-700 dark:text-amber-400 hover:opacity-80 ml-1">Cookie Policy</button>
                         </p>
                     </div>
                     <div class="flex flex-wrap items-center gap-2 shrink-0">

@@ -4,14 +4,14 @@
 --
 -- Note on ERP feature fields:
 --   All inventory, movement, customer return (avoir), client credit,
---   supplier debt (fournisseurs), daily cash drawer (La Caisse), and expense
---   fields are stored dynamically inside `public.erp_records.record` (JSONB).
+--   supplier debt (fournisseurs), daily cash drawer (La Caisse), employee/payroll,
+--   and expense fields are stored dynamically inside `public.erp_records.record` (JSONB).
 -- ============================================================================
 
 create table if not exists public.erp_records (
     id uuid primary key default gen_random_uuid(),
     user_id uuid not null references auth.users (id) on delete cascade,
-    module text not null check (module in ('inventory', 'sales', 'orders', 'movements', 'branches', 'expenses', 'settings', 'suppliers', 'credits', 'analytics')),
+    module text not null check (module in ('inventory', 'sales', 'orders', 'movements', 'branches', 'expenses', 'employees', 'settings', 'suppliers', 'credits', 'analytics')),
     record jsonb not null,
     created_at timestamptz not null default now(),
     updated_at timestamptz not null default now()
@@ -45,7 +45,7 @@ begin
             );
     end if;
 
-    -- Drop any prior module check constraint regardless of auto-generated name
+    -- Drop any prior module check constraint or policies regardless of auto-generated name
     for v_conname in
         select c.conname
           from pg_constraint c
@@ -62,7 +62,7 @@ end $$;
 
 alter table public.erp_records
     add constraint erp_records_module_check
-    check (module in ('inventory', 'sales', 'orders', 'movements', 'branches', 'expenses', 'settings', 'suppliers', 'credits', 'analytics'));
+    check (module in ('inventory', 'sales', 'orders', 'movements', 'branches', 'expenses', 'employees', 'settings', 'suppliers', 'credits', 'analytics'));
 
 create index if not exists erp_records_user_module_idx
     on public.erp_records (user_id, module);
@@ -160,16 +160,33 @@ alter table public.access_codes add column if not exists assigned_email text;
 alter table public.access_codes add column if not exists client_note text;
 alter table public.access_codes add column if not exists created_at timestamptz not null default now();
 
-alter table public.access_codes drop constraint if exists access_codes_status_check;
+do $$
+declare
+    v_conname text;
+begin
+    for v_conname in
+        select c.conname
+          from pg_constraint c
+          join pg_class t on t.oid = c.conrelid
+          join pg_namespace n on n.oid = t.relnamespace
+         where n.nspname = 'public'
+           and t.relname = 'access_codes'
+           and c.contype = 'c'
+           and pg_get_constraintdef(c.oid) ilike '%status%'
+    loop
+        execute format('alter table public.access_codes drop constraint if exists %I', v_conname);
+    end loop;
+end $$;
+
 alter table public.access_codes
     add constraint access_codes_status_check
-    check (status in ('active', 'revoked'));
+    check (status::text in ('active', 'revoked'));
 
 create index if not exists access_codes_code_idx
     on public.access_codes (code);
 
 create index if not exists access_codes_assigned_email_idx
-    on public.access_codes (lower(assigned_email));
+    on public.access_codes (lower(assigned_email::text));
 
 create index if not exists access_codes_created_at_idx
     on public.access_codes (created_at desc);
@@ -189,7 +206,7 @@ drop policy if exists "Clients can read their own bound access code" on public.a
 create policy "Clients can read their own bound access code"
     on public.access_codes for select
     to authenticated
-    using (lower(coalesce(assigned_email, '')) = lower(coalesce(auth.jwt() ->> 'email', '')));
+    using (lower(coalesce(assigned_email::text, '')) = lower(coalesce(auth.jwt() ->> 'email', '')));
 
 -- Atomically verifies a 16-character access code and permanently binds it on first client use
 create or replace function public.verify_and_claim_access_code(p_code text)
@@ -226,7 +243,7 @@ begin
     select *
       into v_row
       from public.access_codes
-     where upper(btrim(code)) = v_code
+     where upper(btrim(code::text)) = v_code
      for update;
 
     if not found then
@@ -237,7 +254,7 @@ begin
         );
     end if;
 
-    if v_row.status <> 'active' then
+    if coalesce(v_row.status::text, '') <> 'active' then
         return jsonb_build_object(
             'ok', false,
             'reason', 'revoked',
@@ -245,8 +262,8 @@ begin
         );
     end if;
 
-    if v_row.assigned_email is not null and btrim(v_row.assigned_email) <> '' then
-        if lower(btrim(v_row.assigned_email)) <> v_email then
+    if v_row.assigned_email is not null and btrim(v_row.assigned_email::text) <> '' then
+        if lower(btrim(v_row.assigned_email::text)) <> v_email then
             return jsonb_build_object(
                 'ok', false,
                 'reason', 'already_claimed',
@@ -254,14 +271,14 @@ begin
             );
         end if;
 
-        return jsonb_build_object('ok', true, 'newly_bound', false, 'code', v_row.code);
+        return jsonb_build_object('ok', true, 'newly_bound', false, 'code', v_row.code::text);
     end if;
 
     update public.access_codes
        set assigned_email = v_email
-     where id = v_row.id;
+     where id::text = v_row.id::text;
 
-    return jsonb_build_object('ok', true, 'newly_bound', true, 'code', v_row.code);
+    return jsonb_build_object('ok', true, 'newly_bound', true, 'code', v_row.code::text);
 end;
 $$;
 
@@ -295,9 +312,9 @@ begin
     select *
       into v_row
       from public.access_codes
-     where upper(btrim(code)) = v_code;
+     where upper(btrim(code::text)) = v_code;
 
-    if not found or v_row.status <> 'active' then
+    if not found or coalesce(v_row.status::text, '') <> 'active' then
         return jsonb_build_object(
             'ok', false,
             'reason', 'invalid_or_revoked',
@@ -305,8 +322,8 @@ begin
         );
     end if;
 
-    if v_row.assigned_email is not null and btrim(v_row.assigned_email) <> '' then
-        if lower(btrim(v_row.assigned_email)) <> v_email then
+    if v_row.assigned_email is not null and btrim(v_row.assigned_email::text) <> '' then
+        if lower(btrim(v_row.assigned_email::text)) <> v_email then
             return jsonb_build_object(
                 'ok', false,
                 'reason', 'already_claimed',
@@ -315,7 +332,7 @@ begin
         end if;
     end if;
 
-    return jsonb_build_object('ok', true, 'code', v_row.code);
+    return jsonb_build_object('ok', true, 'code', v_row.code::text);
 end;
 $$;
 
@@ -343,8 +360,8 @@ begin
     if exists (
         select 1
           from public.access_codes
-         where lower(btrim(coalesce(assigned_email, ''))) = v_email
-           and status = 'active'
+         where lower(btrim(coalesce(assigned_email::text, ''))) = v_email
+           and status::text = 'active'
     ) then
         return jsonb_build_object('ok', true, 'admin', false);
     end if;
