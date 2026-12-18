@@ -2,6 +2,7 @@ import express from 'express';
 import path from 'path';
 import dns from 'node:dns/promises';
 import { fileURLToPath } from 'url';
+import { GoogleGenAI } from '@google/genai';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -48,7 +49,52 @@ function getSupabaseServerConfig() {
   return { resolvedUrl, resolvedKey, serviceRoleKey };
 }
 
-app.use(express.json({ limit: '16kb' }));
+function getGeminiApiKey() {
+  const candidates = [
+    process.env.GEMINI_API_KEY,
+    process.env.VITE_GEMINI_API_KEY
+  ];
+  for (const raw of candidates) {
+    if (typeof raw === 'string' && raw.trim()) {
+      return raw.trim();
+    }
+  }
+  return '';
+}
+
+const verifiedTokenCache = new Map();
+async function verifySupabaseBearerToken(authHeader) {
+  const match = String(authHeader || '').match(/^Bearer\s+(.+)$/i);
+  if (!match || !match[1]) return null;
+  const accessToken = match[1].trim();
+  const now = Date.now();
+  const cached = verifiedTokenCache.get(accessToken);
+  if (cached && cached.expiresAt > now) {
+    return cached.user;
+  }
+
+  const { resolvedUrl, resolvedKey } = getSupabaseServerConfig();
+  try {
+    const userRes = await fetch(`${resolvedUrl}/auth/v1/user`, {
+      headers: {
+        apikey: resolvedKey,
+        Authorization: `Bearer ${accessToken}`
+      }
+    });
+    if (!userRes.ok) return null;
+    const authUser = await userRes.json();
+    if (!authUser || !authUser.id) return null;
+    if (verifiedTokenCache.size > 200) {
+      verifiedTokenCache.clear();
+    }
+    verifiedTokenCache.set(accessToken, { user: authUser, expiresAt: now + 60 * 1000 });
+    return authUser;
+  } catch {
+    return null;
+  }
+}
+
+app.use(express.json({ limit: '256kb' }));
 
 const SERVER_EMAIL_REGEX = /^[a-z0-9](?:[a-z0-9._%+-]{0,62}[a-z0-9])?@(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,24}$/;
 const SERVER_DISPOSABLE_DOMAINS = new Set([
@@ -328,12 +374,156 @@ app.post('/api/account/delete', async (req, res) => {
   }
 });
 
+app.post('/api/ai/advisor', async (req, res) => {
+  const authUser = await verifySupabaseBearerToken(req.headers.authorization);
+  if (!authUser) {
+    res.status(401).json({ error: 'Please sign in to your Enterprise-ERP account to use the AI Advisor.' });
+    return;
+  }
+
+  const geminiApiKey = getGeminiApiKey();
+  if (!geminiApiKey) {
+    res.status(503).json({
+      errorCode: 'GEMINI_NOT_CONFIGURED',
+      error: 'Gemini AI Advisor is not configured yet. Add GEMINI_API_KEY in Settings > Secrets or your deployment environment variables and try again.'
+    });
+    return;
+  }
+
+  const rawQuestion = req.body && typeof req.body.question === 'string' ? req.body.question.trim() : '';
+  if (!rawQuestion) {
+    res.status(400).json({ error: 'Please enter a question or pick one of the quick insights.' });
+    return;
+  }
+  const question = rawQuestion.slice(0, 2000);
+
+  const rawHistory = Array.isArray(req.body?.history) ? req.body.history : [];
+  const cleanHistory = rawHistory
+    .slice(-10)
+    .filter((m) => m && typeof m.text === 'string' && m.text.trim())
+    .map((m) => ({
+      role: m.role === 'assistant' ? 'assistant' : 'user',
+      text: m.text.trim().slice(0, 3000)
+    }));
+
+  let contextJson = '{}';
+  try {
+    const serialized = JSON.stringify(req.body?.erpContext ?? {});
+    contextJson = serialized.length > 60000 ? `${serialized.slice(0, 60000)}...` : serialized;
+  } catch {
+    contextJson = '{}';
+  }
+
+  const systemInstruction = [
+    'You are the Enterprise-ERP AI Business & Financial Advisor, an expert Moroccan Retail & Warehouse Financial Analyst.',
+    'Language rule: Always reply in the exact language of the user\'s latest question (Arabic / Moroccan Darija, French, or English).',
+    'Accuracy rule: Base every figure, product name, debt, profit, and recommendation strictly on the live ERP JSON snapshot provided in the prompt. Use DH (Moroccan Dirham) for all currency numbers (e.g., 1 250,00 DH or 1,250.00 DH). Never invent products, customers, or amounts that are absent from the snapshot. If a section is empty, clearly mention it.',
+    'Style rule: Be concise, practical, structured with short headings/bullet points, and action-oriented for busy shop and warehouse owners.'
+  ].join('\n');
+
+  const inputTurns = [];
+  for (const msg of cleanHistory) {
+    if (msg.role === 'assistant') {
+      inputTurns.push({
+        type: 'model_output',
+        content: [{ type: 'text', text: msg.text }]
+      });
+    } else {
+      inputTurns.push({
+        type: 'user_input',
+        content: [{ type: 'text', text: msg.text }]
+      });
+    }
+  }
+
+  inputTurns.push({
+    type: 'user_input',
+    content: [{
+      type: 'text',
+      text: `Live ERP Business Data Snapshot (DH):\n\`\`\`json\n${contextJson}\n\`\`\`\n\nOwner Question:\n${question}`
+    }]
+  });
+
+  const ai = new GoogleGenAI({
+    apiKey: geminiApiKey,
+    httpOptions: { headers: { 'User-Agent': 'aistudio-build' } }
+  });
+
+  const maxAttempts = 2;
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    try {
+      const interaction = await ai.interactions.create({
+        model: 'gemini-4-hydrogen',
+        input: inputTurns,
+        system_instruction: systemInstruction,
+        generation_config: { thinking_level: 'low' },
+        store: false
+      });
+
+      const replyText = typeof interaction.output_text === 'string' ? interaction.output_text.trim() : '';
+      if (!replyText) {
+        res.status(502).json({ error: 'The AI Advisor returned an empty response. Please try asking again.' });
+        return;
+      }
+
+      res.json({
+        reply: replyText,
+        model: 'gemini-4-hydrogen',
+        generatedAt: new Date().toISOString()
+      });
+      return;
+    } catch (error) {
+      const statusCode = Number(error?.status || error?.statusCode || 0);
+      const errMsg = String(error?.message || error || 'Gemini API error');
+      const isTransient = statusCode >= 500 || statusCode === 429 || /network|timeout|ECONNRESET/i.test(errMsg);
+
+      if (attempt < maxAttempts && isTransient) {
+        await new Promise((r) => setTimeout(r, 650));
+        continue;
+      }
+
+      console.error('Gemini AI Advisor error:', statusCode || 500, errMsg);
+
+      if (statusCode === 400 && /API_KEY_INVALID|API key not valid/i.test(errMsg)) {
+        res.status(502).json({
+          errorCode: 'API_KEY_INVALID',
+          error: 'The configured Gemini API key appears invalid. Please verify GEMINI_API_KEY in Settings > Secrets.'
+        });
+        return;
+      }
+      if (statusCode === 403 || /PERMISSION_DENIED/i.test(errMsg)) {
+        res.status(403).json({
+          errorCode: 'PERMISSION_DENIED',
+          error: 'Gemini API access was denied. Please check your API key permissions in Settings > Secrets.'
+        });
+        return;
+      }
+      if (statusCode === 429 || /RESOURCE_EXHAUSTED|quota/i.test(errMsg)) {
+        res.status(429).json({
+          errorCode: 'RESOURCE_EXHAUSTED',
+          error: 'AI Advisor request quota reached temporarily. Please wait a moment and try again.'
+        });
+        return;
+      }
+
+      res.status(502).json({
+        error: 'Unable to reach Gemini AI Advisor right now. Please try again in a moment.'
+      });
+      return;
+    }
+  }
+});
+
 app.get('/vendor/jspdf.umd.min.js', (_req, res) => {
   res.sendFile(path.join(__dirname, 'node_modules', 'jspdf', 'dist', 'jspdf.umd.min.js'));
 });
 
 app.get('/vendor/jspdf.plugin.autotable.min.js', (_req, res) => {
   res.sendFile(path.join(__dirname, 'node_modules', 'jspdf-autotable', 'dist', 'jspdf.plugin.autotable.min.js'));
+});
+
+app.get('/vendor/zxing.min.js', (_req, res) => {
+  res.sendFile(path.join(__dirname, 'node_modules', '@zxing', 'library', 'umd', 'index.min.js'));
 });
 
 app.use(express.static(path.join(__dirname, 'public')));

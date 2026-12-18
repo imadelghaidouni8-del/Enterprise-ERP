@@ -5,13 +5,14 @@
 -- Note on ERP feature fields:
 --   All inventory, movement, customer return (avoir), client credit,
 --   supplier debt (fournisseurs), daily cash drawer (La Caisse), employee/payroll,
---   and expense fields are stored dynamically inside `public.erp_records.record` (JSONB).
+--   POS daily closing Z-reports (pos_closings), and expense fields are stored
+--   dynamically inside `public.erp_records.record` (JSONB).
 -- ============================================================================
 
 create table if not exists public.erp_records (
     id uuid primary key default gen_random_uuid(),
     user_id uuid not null references auth.users (id) on delete cascade,
-    module text not null check (module in ('inventory', 'sales', 'orders', 'movements', 'branches', 'expenses', 'employees', 'settings', 'suppliers', 'credits', 'analytics')),
+    module text not null check (module in ('inventory', 'sales', 'orders', 'movements', 'branches', 'expenses', 'employees', 'pos_closings', 'settings', 'suppliers', 'credits', 'analytics')),
     record jsonb not null,
     created_at timestamptz not null default now(),
     updated_at timestamptz not null default now()
@@ -62,7 +63,7 @@ end $$;
 
 alter table public.erp_records
     add constraint erp_records_module_check
-    check (module in ('inventory', 'sales', 'orders', 'movements', 'branches', 'expenses', 'employees', 'settings', 'suppliers', 'credits', 'analytics'));
+    check (module in ('inventory', 'sales', 'orders', 'movements', 'branches', 'expenses', 'employees', 'pos_closings', 'settings', 'suppliers', 'credits', 'analytics'));
 
 create index if not exists erp_records_user_module_idx
     on public.erp_records (user_id, module);

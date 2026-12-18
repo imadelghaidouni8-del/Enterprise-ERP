@@ -1,14 +1,15 @@
-const CACHE_NAME = 'enterprise-erp-pwa-v17';
+const CACHE_NAME = 'enterprise-erp-pwa-v21';
 const APP_SHELL_ASSETS = [
   '/',
   '/index.html',
   '/app.html',
   '/legal-compliance.js',
-  '/pwa-install.js',
   '/vendor/jspdf.umd.min.js',
   '/vendor/jspdf.plugin.autotable.min.js',
+  '/vendor/zxing.min.js',
   '/manifest.json',
-  '/icon.svg',
+  '/logo.png',
+  '/favicon-32x32.png',
   '/pwa-192x192.png',
   '/pwa-512x512.png',
   '/pwa-maskable-512x512.png',

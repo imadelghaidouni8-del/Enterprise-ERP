@@ -12,8 +12,9 @@
     <meta name="apple-mobile-web-app-title" content="ERP System">
     <link rel="manifest" href="/manifest.json">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-    <link rel="icon" type="image/svg+xml" href="/icon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="192x192" href="/pwa-192x192.png">
+    <link rel="shortcut icon" href="/favicon-32x32.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -37,19 +38,19 @@
             background-color: #0f172a;
         }
         .cosmic-glass-card {
-            background: rgba(28, 25, 23, 0.65);
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 24px 64px -16px rgba(0, 0, 0, 0.65);
+            background: rgba(15, 23, 42, 0.75);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 25px 50px -12px rgba(2, 6, 23, 0.75);
         }
         .cosmic-modal-card {
-            background: rgba(28, 25, 23, 0.94);
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 32px 80px -16px rgba(0, 0, 0, 0.85);
+            background: rgba(15, 23, 42, 0.94);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 32px 80px -16px rgba(2, 6, 23, 0.88);
         }
         .cosmic-modal-card input:-webkit-autofill,
         .cosmic-modal-card input:-webkit-autofill:hover,
         .cosmic-modal-card input:-webkit-autofill:focus {
-            -webkit-text-fill-color: #fafaf9;
+            -webkit-text-fill-color: #f8fafc;
             -webkit-box-shadow: 0 0 0 1000px #0f172a inset;
-            caret-color: #fafaf9;
+            caret-color: #f8fafc;
             transition: background-color 9999s ease-in-out 0s;
         }
         .erp-cta-btn,
@@ -73,10 +74,14 @@
         }
         .ios-liquid-cobalt,
         .ios-liquid-primary {
-            background: linear-gradient(180deg, #d97706 0%, #b45309 62%, #92400e 100%);
-            border: 1px solid rgba(251, 191, 36, 0.34);
-            color: #fafaf9;
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 12px 26px -10px rgba(120, 53, 15, 0.72);
+            background: linear-gradient(180deg, #3b82f6 0%, #2563eb 62%, #1d4ed8 100%);
+            border: 1px solid rgba(96, 165, 250, 0.42);
+            color: #ffffff;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 12px 26px -10px rgba(37, 99, 235, 0.65);
+        }
+        .ios-liquid-cobalt:hover:not(:disabled),
+        .ios-liquid-primary:hover:not(:disabled) {
+            background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
         }
         .ios-liquid-emerald {
             background: linear-gradient(180deg, #10b981 0%, #059669 100%);
@@ -85,20 +90,20 @@
             box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26), 0 12px 24px -8px rgba(5, 150, 105, 0.5);
         }
         .ios-liquid-glass {
-            background: rgba(41, 37, 36, 0.75);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            color: #fafaf9;
+            background: rgba(30, 41, 59, 0.78);
+            border: 1px solid rgba(148, 163, 184, 0.24);
+            color: #f8fafc;
             box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
         }
         #erp-cookie-banner,
         #erp-legal-modal .erp-modal-dialog {
-            background: rgba(28, 25, 23, 0.96) !important;
-            border-color: rgba(255, 255, 255, 0.12) !important;
-            color: #fafaf9 !important;
+            background: rgba(15, 23, 42, 0.96) !important;
+            border-color: rgba(51, 65, 85, 0.65) !important;
+            color: #f8fafc !important;
         }
         #erp-cookie-banner button.underline,
         #erp-legal-modal button.underline {
-            color: #f59e0b !important;
+            color: #38bdf8 !important;
         }
         @keyframes erpLogoEmerge {
             0% {
@@ -188,8 +193,8 @@
             transition: border-color 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1), background-color 200ms ease;
         }
         .erp-float-input:focus {
-            border-color: rgba(245, 158, 11, 0.72);
-            box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.16);
+            border-color: rgba(59, 130, 246, 0.78);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.18);
         }
         .erp-float-label {
             position: absolute;
@@ -198,7 +203,7 @@
             transform: translateY(-50%);
             font-size: 0.875rem;
             line-height: 1;
-            color: #a8a29e;
+            color: #94a3b8;
             pointer-events: none;
             transform-origin: left center;
             transition: top 190ms cubic-bezier(0.22, 1, 0.36, 1), transform 190ms cubic-bezier(0.22, 1, 0.36, 1), font-size 190ms cubic-bezier(0.22, 1, 0.36, 1), color 190ms ease;
@@ -211,12 +216,12 @@
             font-size: 0.6875rem;
             font-weight: 600;
             letter-spacing: 0.02em;
-            color: #fbbf24;
+            color: #38bdf8;
         }
         .erp-float-input:-webkit-autofill,
         .erp-float-input:-webkit-autofill:hover,
         .erp-float-input:-webkit-autofill:focus {
-            -webkit-text-fill-color: #fafaf9;
+            -webkit-text-fill-color: #f8fafc;
             transition: background-color 9999s ease-in-out 0s;
         }
         .erp-field-icon {
@@ -269,29 +274,19 @@
             }
         }
         :focus-visible {
-            outline: 2px solid #f59e0b;
+            outline: 2px solid #3b82f6;
             outline-offset: 2px;
         }
     </style>
 </head>
-<body class="bg-[#1c1917] text-[#fafaf9] min-h-screen font-sans antialiased overflow-x-hidden selection:bg-amber-500/30 selection:text-white">
+<body class="bg-[#0f172a] text-slate-100 min-h-screen font-sans antialiased overflow-x-hidden selection:bg-blue-500/30 selection:text-white">
 
-    <!-- Luxury Branded Entrance Sequence (1.1s Smoked-Bronze Curtain Reveal) -->
-    <div id="erp-entrance-curtain" aria-hidden="true" class="erp-curtain fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#1c1917]" style="background-image: radial-gradient(circle at 50% 42%, rgba(120, 53, 15, 0.42), transparent 58%), linear-gradient(160deg, #1c1917 0%, #292524 58%, #1c1917 100%);">
+    <!-- Luxury Branded Entrance Sequence (1.1s Deep Navy & Electric Blue Curtain Reveal) -->
+    <div id="erp-entrance-curtain" aria-hidden="true" class="erp-curtain fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#0f172a]" style="background-image: radial-gradient(circle at 50% 42%, rgba(2, 132, 199, 0.36), transparent 58%), linear-gradient(160deg, #0f172a 0%, #1e293b 58%, #0f172a 100%);">
         <div class="erp-curtain-logo relative flex flex-col items-center">
-            <div class="relative overflow-hidden rounded-3xl p-5">
-                <div class="pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 erp-curtain-sweep" style="background: linear-gradient(105deg, transparent 0%, rgba(245, 158, 11, 0.45) 48%, rgba(250, 250, 249, 0.35) 58%, transparent 100%);"></div>
-                <svg viewBox="0 0 120 156" class="relative w-16 h-20 sm:w-20 sm:h-24 overflow-visible drop-shadow-[0_12px_28px_rgba(120,53,15,0.5)]">
-                    <path d="M18 142 V48 L58 13 V52.5" fill="none" stroke="#fafaf9" stroke-width="6.8" stroke-linecap="square" stroke-linejoin="miter" />
-                    <path d="M46 142 V63 L86 28 V67.5" fill="none" stroke="#e7e5e4" stroke-width="6.8" stroke-linecap="square" stroke-linejoin="miter" />
-                    <path d="M74 142 V78 L102 53.5 V142" fill="none" stroke="#a8a29e" stroke-width="6.8" stroke-linecap="square" stroke-linejoin="miter" />
-                    <path d="M18 142 H102" fill="none" stroke="#fafaf9" stroke-width="6.8" stroke-linecap="square" />
-                    <polygon points="90,145.25 105.25,145.25 105.25,130" fill="#f59e0b" />
-                </svg>
-            </div>
-            <div class="mt-2 text-center">
-                <div class="text-base sm:text-lg font-extrabold tracking-[0.26em] text-[#fafaf9] uppercase">ENTERPRISE-ERP</div>
-                <div class="text-[10px] font-medium tracking-[0.34em] text-amber-300/85 uppercase mt-1">Global Operations</div>
+            <div class="relative overflow-hidden rounded-3xl p-2">
+                <div class="pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 erp-curtain-sweep z-10" style="background: linear-gradient(105deg, transparent 0%, rgba(56, 189, 248, 0.4) 48%, rgba(248, 250, 252, 0.3) 58%, transparent 100%);"></div>
+                <img src="/logo.png" alt="Enterprise-ERP logo" class="relative w-36 h-36 sm:w-44 sm:h-44 rounded-2xl object-cover border border-slate-700/60 shadow-[0_12px_32px_rgba(37,99,235,0.45)]" />
             </div>
         </div>
     </div>
@@ -309,59 +304,55 @@
         })();
     </script>
 
-    <a href="#login-form" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[80] focus:px-4 focus:py-2 focus:rounded-xl focus:bg-amber-600 focus:text-white focus:font-bold focus:text-xs focus:shadow-xl">Skip to sign-in form</a>
+    <a href="#login-form" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[80] focus:px-4 focus:py-2 focus:rounded-xl focus:bg-blue-600 focus:text-white focus:font-bold focus:text-xs focus:shadow-xl">Skip to sign-in form</a>
 
-    <!-- Full-Viewport Charcoal-Taupe & Warm Bronze Ambient Wave Background -->
+    <!-- Full-Viewport Deep Midnight-Navy & Cyan Ambient Wave Background -->
     <canvas id="erp-wave-canvas" aria-hidden="true" class="fixed inset-0 w-full h-full block z-0 pointer-events-none"></canvas>
 
-    <!-- Warm Bronze Vignette Scrim -->
-    <div aria-hidden="true" class="pointer-events-none fixed inset-0 z-[1]" style="background: radial-gradient(circle at 50% 42%, rgba(120, 53, 15, 0.22) 0%, rgba(28, 25, 23, 0.15) 56%, rgba(12, 10, 9, 0.55) 100%);"></div>
+    <!-- Cool Blue / Cyan Ambient Vignette Scrim -->
+    <div aria-hidden="true" class="pointer-events-none fixed inset-0 z-[1]" style="background: radial-gradient(circle at 50% 42%, rgba(2, 132, 199, 0.22) 0%, rgba(15, 23, 42, 0.18) 56%, rgba(2, 6, 23, 0.58) 100%);"></div>
 
     <!-- Floating Unified Interface Layer -->
     <div class="relative z-10 min-h-screen w-full flex flex-col justify-between px-5 py-5 sm:px-8 sm:py-7 lg:px-12">
 
-        <!-- Top Navigation Bar: Brand Mark + PWA Install Trigger -->
-        <header class="erp-enter erp-delay-1 w-full max-w-6xl mx-auto flex items-center justify-between gap-3">
-            <div class="flex items-center gap-3 min-w-0">
-                <div class="w-9 h-9 rounded-xl bg-stone-900/70 backdrop-blur-xl border border-white/10 text-[#fafaf9] flex items-center justify-center shrink-0">
-                    <svg viewBox="0 0 120 156" role="img" aria-label="Enterprise-ERP emblem" class="w-5 h-6 overflow-visible">
-                        <path d="M18 142 V48 L58 13 V52.5" fill="none" stroke="#fafaf9" stroke-width="9.5" stroke-linecap="square" stroke-linejoin="miter" />
-                        <path d="M46 142 V63 L86 28 V67.5" fill="none" stroke="#e7e5e4" stroke-width="9.5" stroke-linecap="square" stroke-linejoin="miter" />
-                        <path d="M74 142 V78 L102 53.5 V142" fill="none" stroke="#a8a29e" stroke-width="9.5" stroke-linecap="square" stroke-linejoin="miter" />
-                        <path d="M18 142 H102" fill="none" stroke="#fafaf9" stroke-width="9.5" stroke-linecap="square" />
-                        <polygon points="90,145.25 105.25,145.25 105.25,130" fill="#f59e0b" />
-                    </svg>
+        <!-- Top Navigation Bar: Brand Mark -->
+        <header class="erp-enter erp-delay-1 w-full max-w-6xl mx-auto flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3 min-w-0 flex-1">
+                <svg class="w-9 h-9 shrink-0 text-[#38bdf8]" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M7 31V9.5L18 4.5V31" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M18 12.5L29 16.5V31" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M11 13.5H14.5M11 18H14.5M11 22.5H14.5M21.5 19.5H25M21.5 24H25" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M4.5 31H31.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+                </svg>
+                <div class="flex flex-col leading-none min-w-0">
+                    <!-- Click this title 12 times quickly to reveal registration shortcut -->
+                    <span id="secret-title" class="text-base font-bold tracking-wider text-white uppercase whitespace-nowrap cursor-pointer select-none">ENTERPRISE-ERP</span>
+                    <span class="text-[10px] font-semibold tracking-widest uppercase text-blue-300/80 whitespace-nowrap mt-1">MANAGE &amp; PROFIT</span>
                 </div>
-                <!-- Click this title 12 times quickly to reveal registration shortcut -->
-                <span id="secret-title" class="text-base font-extrabold tracking-tight text-[#fafaf9] cursor-pointer select-none truncate">Enterprise-ERP</span>
             </div>
 
             <div class="flex items-center gap-2 shrink-0">
-                <button id="secret-admin-btn" type="button" onclick="openAdminModal()" class="h-9 w-9 rounded-xl inline-flex items-center justify-center text-[#a8a29e] hover:text-[#fafaf9] bg-stone-900/65 hover:bg-stone-800/80 border border-white/10 backdrop-blur-2xl transition-all duration-200 hidden" title="Client Account Registration" aria-label="Open Client Account Registration">
+                <button id="secret-admin-btn" type="button" onclick="openAdminModal()" class="h-9 w-9 rounded-xl inline-flex items-center justify-center text-slate-300 hover:text-white bg-slate-900/75 hover:bg-slate-800/85 border border-slate-700/60 backdrop-blur-2xl transition-all duration-200 hidden" title="Client Account Registration" aria-label="Open Client Account Registration">
                     <i data-lucide="user-plus" class="w-4 h-4" aria-hidden="true"></i>
-                </button>
-                <button type="button" data-pwa-install-btn onclick="triggerPWAInstall()" class="erp-cta-btn h-9 px-3.5 rounded-xl bg-stone-900/65 hover:bg-stone-800/80 border border-white/10 text-[#fafaf9] text-xs font-semibold inline-flex items-center gap-1.5 backdrop-blur-2xl">
-                    <i data-lucide="download" class="w-3.5 h-3.5 text-amber-400" aria-hidden="true"></i>
-                    <span data-pwa-install-label>Install App</span>
                 </button>
             </div>
         </header>
 
-        <!-- Main Stage: Smoked-Glass Sign-In Card -->
+        <!-- Main Stage: Frosted-Slate Sign-In Card -->
         <main aria-label="Enterprise ERP Sign In" class="w-full max-w-6xl mx-auto my-auto py-6 sm:py-8 flex items-center justify-center">
-            <section class="cosmic-glass-card erp-enter erp-delay-2 w-full max-w-[400px] bg-stone-900/65 backdrop-blur-2xl border border-white/10 rounded-2xl p-7 sm:p-8">
+            <section class="cosmic-glass-card erp-enter erp-delay-2 w-full max-w-[400px] bg-slate-900/75 backdrop-blur-2xl border border-slate-700/60 rounded-2xl shadow-2xl p-7 sm:p-8">
                 <div class="mb-6 text-center">
-                    <h1 class="text-2xl sm:text-3xl font-extrabold text-[#fafaf9] tracking-tight leading-tight">Sign In</h1>
-                    <p class="text-xs sm:text-sm text-[#a8a29e] mt-1.5">Access your Enterprise-ERP financial &amp; stock workspace.</p>
+                    <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight leading-tight">Sign In</h1>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-1.5">Access your Enterprise-ERP financial &amp; stock workspace.</p>
                 </div>
 
                 <form id="login-form" onsubmit="handleLogin(event)" class="space-y-4">
                     <div class="erp-enter erp-delay-3">
                         <div id="login-email-group" class="erp-float-group" data-field-state="idle">
-                            <span class="erp-field-icon pointer-events-none absolute inset-y-0 left-3.5 flex items-center text-[#a8a29e] z-10">
+                            <span class="erp-field-icon pointer-events-none absolute inset-y-0 left-3.5 flex items-center text-slate-400 z-10">
                                 <i data-lucide="mail" class="w-4 h-4" aria-hidden="true"></i>
                             </span>
-                            <input id="login-email" type="email" autocomplete="email" autocapitalize="none" required placeholder=" " class="erp-float-input w-full h-14 bg-stone-950/55 hover:bg-stone-950/70 focus:bg-stone-950/85 border border-white/10 rounded-xl pl-10 pr-10 pt-5 pb-1.5 text-sm text-[#fafaf9] placeholder-transparent focus:outline-none">
+                            <input id="login-email" type="email" autocomplete="email" autocapitalize="none" required placeholder=" " class="erp-float-input w-full h-14 bg-slate-950/60 hover:bg-slate-950/75 focus:bg-slate-950/90 border border-slate-700/60 rounded-xl pl-10 pr-10 pt-5 pb-1.5 text-sm text-slate-100 placeholder-transparent focus:outline-none">
                             <label for="login-email" class="erp-float-label">Email address</label>
                             <span id="login-email-badge" aria-hidden="true" class="pointer-events-none absolute inset-y-0 right-3.5 flex items-center opacity-0 transition-opacity duration-200"></span>
                         </div>
@@ -370,18 +361,18 @@
 
                     <div class="erp-enter erp-delay-4">
                         <div id="login-password-group" class="erp-float-group" data-field-state="idle">
-                            <span class="erp-field-icon pointer-events-none absolute inset-y-0 left-3.5 flex items-center text-[#a8a29e] z-10">
+                            <span class="erp-field-icon pointer-events-none absolute inset-y-0 left-3.5 flex items-center text-slate-400 z-10">
                                 <i data-lucide="lock" class="w-4 h-4" aria-hidden="true"></i>
                             </span>
-                            <input id="login-password" type="password" autocomplete="current-password" required placeholder=" " class="erp-float-input w-full h-14 bg-stone-950/55 hover:bg-stone-950/70 focus:bg-stone-950/85 border border-white/10 rounded-xl pl-10 pr-11 pt-5 pb-1.5 text-sm text-[#fafaf9] placeholder-transparent focus:outline-none">
+                            <input id="login-password" type="password" autocomplete="current-password" required placeholder=" " class="erp-float-input w-full h-14 bg-slate-950/60 hover:bg-slate-950/75 focus:bg-slate-950/90 border border-slate-700/60 rounded-xl pl-10 pr-11 pt-5 pb-1.5 text-sm text-slate-100 placeholder-transparent focus:outline-none">
                             <label for="login-password" class="erp-float-label">Password</label>
-                            <button type="button" id="toggle-login-password" onclick="togglePasswordVisibility('login-password', this)" class="absolute inset-y-0 right-1.5 my-auto h-8 w-8 rounded-lg inline-flex items-center justify-center text-[#a8a29e] hover:text-[#fafaf9] transition-colors z-10" aria-label="Show password">
+                            <button type="button" id="toggle-login-password" onclick="togglePasswordVisibility('login-password', this)" class="absolute inset-y-0 right-1.5 my-auto h-8 w-8 rounded-lg inline-flex items-center justify-center text-slate-400 hover:text-white transition-colors z-10" aria-label="Show password">
                                 <i data-lucide="eye" class="w-4 h-4" aria-hidden="true"></i>
                             </button>
                         </div>
                         <div class="mt-1.5 px-1 flex items-center justify-between gap-2">
                             <span id="login-password-hint" class="text-[11px] font-medium text-red-400 leading-snug"></span>
-                            <button type="button" onclick="openForgotPasswordModal()" class="ml-auto text-xs font-medium text-amber-400 hover:text-amber-300 transition-colors whitespace-nowrap">
+                            <button type="button" onclick="openForgotPasswordModal()" class="ml-auto text-xs font-medium text-sky-400 hover:text-sky-300 transition-colors whitespace-nowrap">
                                 Forgot password?
                             </button>
                         </div>
@@ -389,16 +380,16 @@
 
                     <div id="login-access-code-wrap" class="erp-enter erp-delay-4 transition-opacity duration-200">
                         <div id="login-access-code-group" class="erp-float-group" data-field-state="idle">
-                            <span class="erp-field-icon pointer-events-none absolute inset-y-0 left-3.5 flex items-center text-[#a8a29e] z-10">
+                            <span class="erp-field-icon pointer-events-none absolute inset-y-0 left-3.5 flex items-center text-slate-400 z-10">
                                 <i data-lucide="key-round" class="w-4 h-4" aria-hidden="true"></i>
                             </span>
-                            <input id="login-access-code" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="19" required placeholder=" " class="erp-float-input w-full h-14 bg-stone-950/55 hover:bg-stone-950/70 focus:bg-stone-950/85 border border-white/10 rounded-xl pl-10 pr-10 pt-5 pb-1.5 text-sm font-mono tracking-wider uppercase text-[#fafaf9] placeholder-transparent focus:outline-none">
+                            <input id="login-access-code" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="19" required placeholder=" " class="erp-float-input w-full h-14 bg-slate-950/60 hover:bg-slate-950/75 focus:bg-slate-950/90 border border-slate-700/60 rounded-xl pl-10 pr-10 pt-5 pb-1.5 text-sm font-mono tracking-wider uppercase text-slate-100 placeholder-transparent focus:outline-none">
                             <label for="login-access-code" class="erp-float-label">16-Character Access Code</label>
                             <span id="login-access-code-badge" aria-hidden="true" class="pointer-events-none absolute inset-y-0 right-3.5 flex items-center opacity-0 transition-opacity duration-200"></span>
                         </div>
                         <div class="mt-1.5 px-1 flex items-center justify-between gap-2">
                             <span id="login-access-code-hint" class="hidden text-[11px] font-medium text-red-400 leading-snug"></span>
-                            <span id="login-access-code-format" class="ml-auto text-[11px] font-mono text-[#a8a29e] leading-snug">Format: XXXX-XXXX-XXXX-XXXX</span>
+                            <span id="login-access-code-format" class="ml-auto text-[11px] font-mono text-slate-400 leading-snug">Format: XXXX-XXXX-XXXX-XXXX</span>
                         </div>
                     </div>
 
@@ -419,22 +410,22 @@
                     </div>
                 </form>
 
-                <div aria-label="Security certifications" class="erp-enter erp-delay-6 mt-4 flex items-center justify-center gap-3 text-[11px] font-medium text-[#a8a29e]">
+                <div aria-label="Security certifications" class="erp-enter erp-delay-6 mt-4 flex items-center justify-center gap-3 text-[11px] font-medium text-slate-400">
                     <span class="inline-flex items-center gap-1.5 whitespace-nowrap">
                         <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-400 shrink-0" aria-hidden="true"></i>
                         <span>SOC2 Compliant</span>
                     </span>
-                    <span class="text-white/20" aria-hidden="true">·</span>
+                    <span class="text-slate-600" aria-hidden="true">·</span>
                     <span class="inline-flex items-center gap-1.5 whitespace-nowrap">
-                        <i data-lucide="lock" class="w-3.5 h-3.5 text-amber-400 shrink-0" aria-hidden="true"></i>
+                        <i data-lucide="lock" class="w-3.5 h-3.5 text-sky-400 shrink-0" aria-hidden="true"></i>
                         <span>256-bit SSL Encrypted</span>
                     </span>
                 </div>
 
-                <div class="erp-enter erp-delay-6 mt-5 pt-4 border-t border-white/10 text-center">
-                    <p class="text-xs text-[#a8a29e]">
+                <div class="erp-enter erp-delay-6 mt-5 pt-4 border-t border-slate-700/60 text-center">
+                    <p class="text-xs text-slate-400">
                         Don't have an Enterprise-ERP account?
-                        <button type="button" onclick="openAdminModal()" class="font-semibold text-amber-400 hover:text-amber-300 underline underline-offset-4 transition-colors ml-1">
+                        <button type="button" onclick="openAdminModal()" class="font-semibold text-sky-400 hover:text-sky-300 underline underline-offset-4 transition-colors ml-1">
                             Create account
                         </button>
                     </p>
@@ -443,32 +434,32 @@
         </main>
 
         <!-- Subtle Legal & Company Transparency Footer -->
-        <footer aria-label="Legal and company information" class="w-full max-w-6xl mx-auto pt-2 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-[#a8a29e]">
+        <footer aria-label="Legal and company information" class="w-full max-w-6xl mx-auto pt-2 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-400">
             <nav aria-label="Legal policies" class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
-                <button type="button" onclick="openLegalModal('privacy')" class="hover:text-[#fafaf9] underline-offset-4 hover:underline transition-colors">Privacy</button>
-                <span class="text-white/20" aria-hidden="true">·</span>
-                <button type="button" onclick="openLegalModal('terms')" class="hover:text-[#fafaf9] underline-offset-4 hover:underline transition-colors">Terms</button>
-                <span class="text-white/20" aria-hidden="true">·</span>
-                <button type="button" onclick="openLegalModal('refund')" class="hover:text-[#fafaf9] underline-offset-4 hover:underline transition-colors">Refunds</button>
-                <span class="text-white/20" aria-hidden="true">·</span>
-                <button type="button" onclick="openLegalModal('cookies')" class="hover:text-[#fafaf9] underline-offset-4 hover:underline transition-colors">Cookies</button>
-                <span class="text-white/20" aria-hidden="true">·</span>
-                <button type="button" onclick="openCookieSettings()" class="hover:text-[#fafaf9] underline-offset-4 hover:underline transition-colors">Cookie Settings</button>
+                <button type="button" onclick="openLegalModal('privacy')" class="hover:text-white underline-offset-4 hover:underline transition-colors">Privacy</button>
+                <span class="text-slate-600" aria-hidden="true">·</span>
+                <button type="button" onclick="openLegalModal('terms')" class="hover:text-white underline-offset-4 hover:underline transition-colors">Terms</button>
+                <span class="text-slate-600" aria-hidden="true">·</span>
+                <button type="button" onclick="openLegalModal('refund')" class="hover:text-white underline-offset-4 hover:underline transition-colors">Refunds</button>
+                <span class="text-slate-600" aria-hidden="true">·</span>
+                <button type="button" onclick="openLegalModal('cookies')" class="hover:text-white underline-offset-4 hover:underline transition-colors">Cookies</button>
+                <span class="text-slate-600" aria-hidden="true">·</span>
+                <button type="button" onclick="openCookieSettings()" class="hover:text-white underline-offset-4 hover:underline transition-colors">Cookie Settings</button>
             </nav>
-            <p class="text-[#a8a29e]">
-                Enterprise Global SARL · <span class="font-mono text-stone-300">support@enterprise-erp.ma</span>
+            <p class="text-slate-400">
+                Enterprise Global SARL · <span class="font-mono text-slate-300">support@enterprise-erp.ma</span>
             </p>
         </footer>
     </div>
 
     <!-- Forgot Password Recovery Modal -->
-    <div id="forgot-password-modal" role="dialog" aria-modal="true" aria-labelledby="forgot-modal-title" onclick="if (event.target === this) closeForgotPasswordModal()" class="erp-modal-backdrop fixed inset-0 bg-black/75 backdrop-blur-md hidden flex items-center justify-center z-50 p-4 overflow-y-auto">
-        <div class="erp-modal-dialog cosmic-modal-card bg-stone-900/95 backdrop-blur-2xl border border-white/10 rounded-2xl w-[95%] max-w-md mx-auto p-6 max-h-[90vh] overflow-y-auto space-y-5 text-[#fafaf9]">
-            <div class="flex justify-between items-center gap-3 border-b border-white/10 pb-4">
-                <h3 id="forgot-modal-title" class="text-base font-bold leading-snug text-[#fafaf9] flex items-center gap-2">
-                    <i data-lucide="key-round" class="text-amber-400 w-5 h-5 shrink-0" aria-hidden="true"></i> Reset Password
+    <div id="forgot-password-modal" role="dialog" aria-modal="true" aria-labelledby="forgot-modal-title" onclick="if (event.target === this) closeForgotPasswordModal()" class="erp-modal-backdrop fixed inset-0 bg-slate-950/75 backdrop-blur-md hidden flex items-center justify-center z-50 p-4 overflow-y-auto">
+        <div class="erp-modal-dialog cosmic-modal-card bg-slate-900/95 backdrop-blur-2xl border border-slate-700/60 rounded-2xl shadow-2xl w-[95%] max-w-md mx-auto p-6 max-h-[90vh] overflow-y-auto space-y-5 text-slate-100">
+            <div class="flex justify-between items-center gap-3 border-b border-slate-700/60 pb-4">
+                <h3 id="forgot-modal-title" class="text-base font-bold leading-snug text-white flex items-center gap-2">
+                    <i data-lucide="key-round" class="text-sky-400 w-5 h-5 shrink-0" aria-hidden="true"></i> Reset Password
                 </h3>
-                <button type="button" onclick="closeForgotPasswordModal()" class="h-9 w-9 -mr-1.5 rounded-xl inline-flex items-center justify-center text-[#a8a29e] hover:text-[#fafaf9] hover:bg-white/10 transition-all duration-200 active:scale-95" aria-label="Close password recovery modal">
+                <button type="button" onclick="closeForgotPasswordModal()" class="h-9 w-9 -mr-1.5 rounded-xl inline-flex items-center justify-center text-slate-400 hover:text-white hover:bg-white/10 transition-all duration-200 active:scale-95" aria-label="Close password recovery modal">
                     <i data-lucide="x" class="w-5 h-5" aria-hidden="true"></i>
                 </button>
             </div>
@@ -477,12 +468,12 @@
 
             <!-- Step 1: Request recovery email -->
             <form id="forgot-request-form" onsubmit="handlePasswordResetRequest(event)" class="space-y-4">
-                <p class="text-xs text-[#a8a29e] leading-relaxed">
+                <p class="text-xs text-slate-400 leading-relaxed">
                     Enter your company email address and we'll send a verification link to reset your credentials.
                 </p>
                 <div>
-                    <label for="reset-email" class="block text-xs font-semibold text-stone-200 mb-1.5">Email address</label>
-                    <input id="reset-email" type="email" autocomplete="email" autocapitalize="none" required placeholder="you@company.com" class="w-full h-11 bg-stone-950/70 focus:bg-stone-950 border border-white/10 focus:border-amber-500 focus:ring-4 focus:ring-amber-500/20 rounded-xl px-4 text-sm text-[#fafaf9] placeholder:text-stone-500 transition-all duration-200 focus:outline-none">
+                    <label for="reset-email" class="block text-xs font-semibold text-slate-200 mb-1.5">Email address</label>
+                    <input id="reset-email" type="email" autocomplete="email" autocapitalize="none" required placeholder="you@company.com" class="w-full h-11 bg-slate-950/70 focus:bg-slate-950 border border-slate-700/60 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/20 rounded-xl px-4 text-sm text-slate-100 placeholder:text-slate-500 transition-all duration-200 focus:outline-none">
                 </div>
                 <div class="flex flex-col-reverse sm:flex-row gap-3 pt-1">
                     <button type="button" onclick="closeForgotPasswordModal()" class="erp-cta-btn ios-liquid-glass w-full sm:w-1/3 h-10 px-4 rounded-xl font-semibold text-sm inline-flex items-center justify-center">
@@ -496,16 +487,16 @@
 
             <!-- Step 2: Set new password after clicking recovery link -->
             <form id="forgot-update-form" onsubmit="handlePasswordUpdate(event)" class="space-y-4 hidden">
-                <p class="text-xs text-[#a8a29e] leading-relaxed">
+                <p class="text-xs text-slate-400 leading-relaxed">
                     Recovery link verified. Choose a new password (minimum 6 characters) for your account.
                 </p>
                 <div>
-                    <label for="reset-new-password" class="block text-xs font-semibold text-stone-200 mb-1.5">New Password</label>
-                    <input id="reset-new-password" type="password" autocomplete="new-password" minlength="6" required placeholder="Minimum 6 characters" class="w-full h-11 bg-stone-950/70 focus:bg-stone-950 border border-white/10 focus:border-amber-500 focus:ring-4 focus:ring-amber-500/20 rounded-xl px-4 text-sm text-[#fafaf9] placeholder:text-stone-500 transition-all duration-200 focus:outline-none">
+                    <label for="reset-new-password" class="block text-xs font-semibold text-slate-200 mb-1.5">New Password</label>
+                    <input id="reset-new-password" type="password" autocomplete="new-password" minlength="6" required placeholder="Minimum 6 characters" class="w-full h-11 bg-slate-950/70 focus:bg-slate-950 border border-slate-700/60 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/20 rounded-xl px-4 text-sm text-slate-100 placeholder:text-slate-500 transition-all duration-200 focus:outline-none">
                 </div>
                 <div>
-                    <label for="reset-confirm-password" class="block text-xs font-semibold text-stone-200 mb-1.5">Confirm Password</label>
-                    <input id="reset-confirm-password" type="password" autocomplete="new-password" minlength="6" required placeholder="Re-enter new password" class="w-full h-11 bg-stone-950/70 focus:bg-stone-950 border border-white/10 focus:border-amber-500 focus:ring-4 focus:ring-amber-500/20 rounded-xl px-4 text-sm text-[#fafaf9] placeholder:text-stone-500 transition-all duration-200 focus:outline-none">
+                    <label for="reset-confirm-password" class="block text-xs font-semibold text-slate-200 mb-1.5">Confirm Password</label>
+                    <input id="reset-confirm-password" type="password" autocomplete="new-password" minlength="6" required placeholder="Re-enter new password" class="w-full h-11 bg-slate-950/70 focus:bg-slate-950 border border-slate-700/60 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/20 rounded-xl px-4 text-sm text-slate-100 placeholder:text-slate-500 transition-all duration-200 focus:outline-none">
                 </div>
                 <button id="reset-update-btn" type="submit" class="erp-cta-btn ios-liquid-emerald w-full h-11 px-4 rounded-xl disabled:opacity-60 disabled:cursor-not-allowed font-semibold text-sm inline-flex items-center justify-center">
                     Update Password
@@ -522,38 +513,38 @@
     </div>
 
     <!-- Create Account / Register Modal -->
-    <div id="admin-modal" role="dialog" aria-modal="true" aria-labelledby="register-modal-title" onclick="if (event.target === this) closeAdminModal()" class="erp-modal-backdrop fixed inset-0 bg-black/75 backdrop-blur-md hidden flex items-center justify-center z-50 p-4 overflow-y-auto">
-        <div class="erp-modal-dialog cosmic-modal-card bg-stone-900/95 backdrop-blur-2xl border border-white/10 rounded-2xl w-full max-w-md mx-auto p-5 sm:p-6 max-h-[90vh] overflow-y-auto space-y-5 text-[#fafaf9]">
-            <div class="flex justify-between items-center gap-3 border-b border-white/10 pb-4">
-                <h3 id="register-modal-title" class="text-base font-bold leading-snug text-[#fafaf9] flex items-center gap-2">
-                    <i data-lucide="user-plus" class="text-amber-400 w-5 h-5 shrink-0" aria-hidden="true"></i> Create Workspace Account
+    <div id="admin-modal" role="dialog" aria-modal="true" aria-labelledby="register-modal-title" onclick="if (event.target === this) closeAdminModal()" class="erp-modal-backdrop fixed inset-0 bg-slate-950/75 backdrop-blur-md hidden flex items-center justify-center z-50 p-4 overflow-y-auto">
+        <div class="erp-modal-dialog cosmic-modal-card bg-slate-900/95 backdrop-blur-2xl border border-slate-700/60 rounded-2xl shadow-2xl w-full max-w-md mx-auto p-5 sm:p-6 max-h-[90vh] overflow-y-auto space-y-5 text-slate-100">
+            <div class="flex justify-between items-center gap-3 border-b border-slate-700/60 pb-4">
+                <h3 id="register-modal-title" class="text-base font-bold leading-snug text-white flex items-center gap-2">
+                    <i data-lucide="user-plus" class="text-sky-400 w-5 h-5 shrink-0" aria-hidden="true"></i> Create Workspace Account
                 </h3>
-                <button type="button" onclick="closeAdminModal()" class="h-9 w-9 -mr-1.5 rounded-xl inline-flex items-center justify-center text-[#a8a29e] hover:text-[#fafaf9] hover:bg-white/10 transition-all duration-200 active:scale-95" aria-label="Close account creation modal"><i data-lucide="x" class="w-5 h-5" aria-hidden="true"></i></button>
+                <button type="button" onclick="closeAdminModal()" class="h-9 w-9 -mr-1.5 rounded-xl inline-flex items-center justify-center text-slate-400 hover:text-white hover:bg-white/10 transition-all duration-200 active:scale-95" aria-label="Close account creation modal"><i data-lucide="x" class="w-5 h-5" aria-hidden="true"></i></button>
             </div>
             <form id="admin-register-form" onsubmit="createClientAccount(event)" class="space-y-4">
-                <p class="text-xs text-[#a8a29e] leading-relaxed">
+                <p class="text-xs text-slate-400 leading-relaxed">
                     Registration requires a real email address, password, and a valid 16-character license code issued by your administrator.
                 </p>
                 <div id="admin-status" role="status" aria-live="polite" class="hidden rounded-xl px-4 py-3 text-xs font-medium border leading-relaxed"></div>
                 <div>
-                    <label for="new-client-email" class="block text-xs font-semibold text-stone-200 mb-1.5">Email address</label>
-                    <input id="new-client-email" type="email" autocomplete="email" autocapitalize="none" required placeholder="client@company.com" class="w-full h-11 bg-stone-950/70 focus:bg-stone-950 border border-white/10 focus:border-amber-500 focus:ring-4 focus:ring-amber-500/20 rounded-xl px-4 text-sm text-[#fafaf9] placeholder:text-stone-500 transition-all duration-200 focus:outline-none">
+                    <label for="new-client-email" class="block text-xs font-semibold text-slate-200 mb-1.5">Email address</label>
+                    <input id="new-client-email" type="email" autocomplete="email" autocapitalize="none" required placeholder="client@company.com" class="w-full h-11 bg-slate-950/70 focus:bg-slate-950 border border-slate-700/60 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/20 rounded-xl px-4 text-sm text-slate-100 placeholder:text-slate-500 transition-all duration-200 focus:outline-none">
                 </div>
                 <div>
-                    <label for="new-client-pass" class="block text-xs font-semibold text-stone-200 mb-1.5">Password (minimum 6 characters)</label>
-                    <input id="new-client-pass" type="password" autocomplete="new-password" minlength="6" required placeholder="Choose a strong password" class="w-full h-11 bg-stone-950/70 focus:bg-stone-950 border border-white/10 focus:border-amber-500 focus:ring-4 focus:ring-amber-500/20 rounded-xl px-4 text-sm text-[#fafaf9] placeholder:text-stone-500 transition-all duration-200 focus:outline-none">
+                    <label for="new-client-pass" class="block text-xs font-semibold text-slate-200 mb-1.5">Password (minimum 6 characters)</label>
+                    <input id="new-client-pass" type="password" autocomplete="new-password" minlength="6" required placeholder="Choose a strong password" class="w-full h-11 bg-slate-950/70 focus:bg-slate-950 border border-slate-700/60 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/20 rounded-xl px-4 text-sm text-slate-100 placeholder:text-slate-500 transition-all duration-200 focus:outline-none">
                 </div>
                 <div id="new-client-access-code-wrap">
                     <div class="flex items-center justify-between gap-2 mb-1.5">
-                        <label for="new-client-access-code" class="block text-xs font-semibold text-stone-200">16-Character Access Code</label>
-                        <span id="new-client-access-code-hint" class="text-[11px] font-mono text-[#a8a29e]">XXXX-XXXX-XXXX-XXXX</span>
+                        <label for="new-client-access-code" class="block text-xs font-semibold text-slate-200">16-Character Access Code</label>
+                        <span id="new-client-access-code-hint" class="text-[11px] font-mono text-slate-400">XXXX-XXXX-XXXX-XXXX</span>
                     </div>
-                    <input id="new-client-access-code" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="19" required placeholder="A7K9-M2P4-X8W3-R5N6" class="w-full h-11 bg-stone-950/70 focus:bg-stone-950 border border-white/10 focus:border-amber-500 focus:ring-4 focus:ring-amber-500/20 rounded-xl px-4 text-sm font-mono tracking-wider uppercase text-[#fafaf9] placeholder:text-stone-500 transition-all duration-200 focus:outline-none">
+                    <input id="new-client-access-code" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="19" required placeholder="A7K9-M2P4-X8W3-R5N6" class="w-full h-11 bg-slate-950/70 focus:bg-slate-950 border border-slate-700/60 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/20 rounded-xl px-4 text-sm font-mono tracking-wider uppercase text-slate-100 placeholder:text-slate-500 transition-all duration-200 focus:outline-none">
                 </div>
-                <label for="register-consent-checkbox" class="flex items-start gap-2.5 rounded-xl border border-white/10 bg-stone-950/45 p-3 text-xs text-stone-300 leading-relaxed cursor-pointer">
-                    <input id="register-consent-checkbox" type="checkbox" required class="mt-0.5 h-4 w-4 rounded border-white/25 bg-stone-900 accent-amber-500 text-amber-500 focus:ring-amber-400 shrink-0">
+                <label for="register-consent-checkbox" class="flex items-start gap-2.5 rounded-xl border border-slate-700/60 bg-slate-950/50 p-3 text-xs text-slate-300 leading-relaxed cursor-pointer">
+                    <input id="register-consent-checkbox" type="checkbox" required class="mt-0.5 h-4 w-4 rounded border-slate-600 bg-slate-900 accent-blue-500 text-blue-500 focus:ring-blue-400 shrink-0">
                     <span>
-                        I agree to the <button type="button" onclick="openLegalModal('terms')" class="underline font-semibold text-amber-400 hover:text-amber-300">Terms of Service</button> and <button type="button" onclick="openLegalModal('privacy')" class="underline font-semibold text-amber-400 hover:text-amber-300">Privacy Policy</button>, and confirm I am 18 years or older.
+                        I agree to the <button type="button" onclick="openLegalModal('terms')" class="underline font-semibold text-sky-400 hover:text-sky-300">Terms of Service</button> and <button type="button" onclick="openLegalModal('privacy')" class="underline font-semibold text-sky-400 hover:text-sky-300">Privacy Policy</button>, and confirm I am 18 years or older.
                     </span>
                 </label>
                 <button id="register-submit-btn" type="submit" class="erp-cta-btn ios-liquid-emerald w-full h-11 px-4 rounded-xl font-semibold text-sm inline-flex items-center justify-center">
@@ -564,18 +555,18 @@
     </div>
 
     <!-- Glassmorphic Email Verification Screen Modal -->
-    <div id="verification-modal" role="dialog" aria-modal="true" aria-labelledby="verification-modal-title" onclick="if (event.target === this) closeVerificationModal()" class="erp-modal-backdrop fixed inset-0 bg-black/80 backdrop-blur-md hidden flex items-center justify-center z-50 p-4 overflow-y-auto">
-        <div class="erp-modal-dialog cosmic-modal-card bg-stone-900/95 backdrop-blur-2xl border border-white/10 rounded-2xl w-[95%] max-w-md mx-auto p-6 sm:p-8 max-h-[90vh] overflow-y-auto space-y-5 text-[#fafaf9] text-center relative">
-            <button type="button" onclick="closeVerificationModal()" class="h-9 w-9 rounded-xl inline-flex items-center justify-center absolute top-4 right-4 text-[#a8a29e] hover:text-[#fafaf9] hover:bg-white/10 transition-all duration-200 active:scale-95" aria-label="Close verification dialog">
+    <div id="verification-modal" role="dialog" aria-modal="true" aria-labelledby="verification-modal-title" onclick="if (event.target === this) closeVerificationModal()" class="erp-modal-backdrop fixed inset-0 bg-slate-950/80 backdrop-blur-md hidden flex items-center justify-center z-50 p-4 overflow-y-auto">
+        <div class="erp-modal-dialog cosmic-modal-card bg-slate-900/95 backdrop-blur-2xl border border-slate-700/60 rounded-2xl shadow-2xl w-[95%] max-w-md mx-auto p-6 sm:p-8 max-h-[90vh] overflow-y-auto space-y-5 text-slate-100 text-center relative">
+            <button type="button" onclick="closeVerificationModal()" class="h-9 w-9 rounded-xl inline-flex items-center justify-center absolute top-4 right-4 text-slate-400 hover:text-white hover:bg-white/10 transition-all duration-200 active:scale-95" aria-label="Close verification dialog">
                 <i data-lucide="x" class="w-5 h-5" aria-hidden="true"></i>
             </button>
             <div class="w-14 h-14 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center mx-auto">
                 <i data-lucide="mail-check" class="w-7 h-7" aria-hidden="true"></i>
             </div>
             <div class="space-y-2">
-                <h3 id="verification-modal-title" class="text-lg font-extrabold tracking-tight text-[#fafaf9]">Confirm your real email</h3>
-                <p class="text-xs sm:text-sm text-[#a8a29e] leading-relaxed">
-                    Verification link sent to <strong id="verification-target-email" class="text-amber-400 font-semibold break-all"></strong>. Please check your real inbox and click the confirmation link before signing in.
+                <h3 id="verification-modal-title" class="text-lg font-extrabold tracking-tight text-white">Confirm your real email</h3>
+                <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                    Verification link sent to <strong id="verification-target-email" class="text-sky-400 font-semibold break-all"></strong>. Please check your real inbox and click the confirmation link before signing in.
                 </p>
             </div>
             <div id="verification-status" role="status" aria-live="polite" class="hidden rounded-xl px-4 py-3 text-xs font-medium border leading-relaxed text-left"></div>
@@ -594,7 +585,6 @@
 
     <script src="/config.js" onerror="window.__ERP_CONFIG__ = window.__ERP_CONFIG__ || {}"></script>
     <script src="/legal-compliance.js"></script>
-    <script src="/pwa-install.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script type="module">
         // Live 3D Sculpted Liquid Blue Silk Wave Engine
@@ -699,18 +689,18 @@
                 const osc3 = Math.sin(time * 0.68 + 1.1) * m;
                 const osc4 = Math.cos(time * 0.34 + 2.0) * m;
 
-                // 1. Deep Charcoal-Taupe Ambient Base (#1c1917 -> #292524) with Warm Bronze Glow (#78350f)
+                // 1. Deep Midnight-Navy & Slate Ambient Base (#0f172a -> #1e293b) with Cool Cyan / Blue Glow (#0284c7 / #2563eb)
                 const baseGrad = ctx.createLinearGradient(0, 0, w, h);
-                baseGrad.addColorStop(0, '#1c1917');
-                baseGrad.addColorStop(0.5, '#292524');
-                baseGrad.addColorStop(1, '#1c1917');
+                baseGrad.addColorStop(0, '#0f172a');
+                baseGrad.addColorStop(0.5, '#1e293b');
+                baseGrad.addColorStop(1, '#0f172a');
                 ctx.fillStyle = baseGrad;
                 ctx.fillRect(0, 0, w, h);
 
                 const leftGlow = ctx.createRadialGradient(w * 0.12 + parallaxX * 0.25, h * 0.42 + parallaxY * 0.25, 0, w * 0.16, h * 0.45, Math.max(w, h) * 0.52);
-                leftGlow.addColorStop(0, 'rgba(120, 53, 15, 0.44)');
-                leftGlow.addColorStop(0.48, 'rgba(146, 64, 14, 0.18)');
-                leftGlow.addColorStop(1, 'rgba(28, 25, 23, 0)');
+                leftGlow.addColorStop(0, 'rgba(37, 99, 235, 0.36)');
+                leftGlow.addColorStop(0.48, 'rgba(2, 132, 199, 0.18)');
+                leftGlow.addColorStop(1, 'rgba(15, 23, 42, 0)');
                 ctx.fillStyle = leftGlow;
                 ctx.fillRect(0, 0, w, h);
 
@@ -722,16 +712,16 @@
                     h * 0.48,
                     Math.max(w, h) * 0.46
                 );
-                rightPocketGlow.addColorStop(0, 'rgba(180, 83, 9, 0.36)');
-                rightPocketGlow.addColorStop(0.45, 'rgba(120, 53, 15, 0.22)');
-                rightPocketGlow.addColorStop(1, 'rgba(28, 25, 23, 0)');
+                rightPocketGlow.addColorStop(0, 'rgba(2, 132, 199, 0.34)');
+                rightPocketGlow.addColorStop(0.45, 'rgba(37, 99, 235, 0.22)');
+                rightPocketGlow.addColorStop(1, 'rgba(15, 23, 42, 0)');
                 ctx.fillStyle = rightPocketGlow;
                 ctx.fillRect(0, 0, w, h);
 
                 const centerGlow = ctx.createRadialGradient(w * 0.5, h * 0.38, 0, w * 0.5, h * 0.44, Math.max(w, h) * 0.46);
-                centerGlow.addColorStop(0, 'rgba(120, 53, 15, 0.28)');
-                centerGlow.addColorStop(0.55, 'rgba(41, 37, 36, 0.12)');
-                centerGlow.addColorStop(1, 'rgba(28, 25, 23, 0)');
+                centerGlow.addColorStop(0, 'rgba(37, 99, 235, 0.26)');
+                centerGlow.addColorStop(0.55, 'rgba(30, 41, 59, 0.14)');
+                centerGlow.addColorStop(1, 'rgba(15, 23, 42, 0)');
                 ctx.fillStyle = centerGlow;
                 ctx.fillRect(0, 0, w, h);
 
@@ -743,7 +733,7 @@
                     y: ny * h + dy + py1
                 });
 
-                // 2. Sculpted Charcoal-Bronze Silk Body
+                // 2. Sculpted Deep Navy & Cobalt Silk Body
                 const outerFlank = sampleChain([
                     [pt(0.39, -0.08, osc1 * 8, 0), pt(0.24, 0.02, osc2 * 10, osc1 * 8), pt(0.11, 0.22, osc3 * 12, osc2 * 8), pt(0.13, 0.50, osc1 * 10, osc3 * 10)],
                     [pt(0.13, 0.50, osc1 * 10, osc3 * 10), pt(0.16, 0.78, osc2 * 10, osc1 * 8), pt(0.44, 1.03, osc3 * 12, osc4 * 8), pt(0.86, 0.96, osc4 * 10, osc1 * 10)],
@@ -757,7 +747,7 @@
                 ], 26);
 
                 ctx.save();
-                ctx.shadowColor = 'rgba(12, 10, 9, 0.72)';
+                ctx.shadowColor = 'rgba(2, 6, 23, 0.75)';
                 ctx.shadowBlur = 42;
                 ctx.beginPath();
                 ctx.moveTo(outerFlank[0].x, outerFlank[0].y);
@@ -766,11 +756,11 @@
                 ctx.closePath();
 
                 const bodyGrad = ctx.createLinearGradient(w * 0.1, h * 0.25, w * 0.92, h * 0.88);
-                bodyGrad.addColorStop(0, '#292524');
-                bodyGrad.addColorStop(0.28, '#1c1917');
-                bodyGrad.addColorStop(0.58, '#451a03');
-                bodyGrad.addColorStop(0.82, '#78350f');
-                bodyGrad.addColorStop(1, '#1c1917');
+                bodyGrad.addColorStop(0, '#1e293b');
+                bodyGrad.addColorStop(0.28, '#0f172a');
+                bodyGrad.addColorStop(0.58, '#172554');
+                bodyGrad.addColorStop(0.82, '#1e40af');
+                bodyGrad.addColorStop(1, '#0f172a');
                 ctx.fillStyle = bodyGrad;
                 ctx.fill();
                 ctx.restore();
@@ -791,15 +781,15 @@
 
                     const crest = Math.sin(f * Math.PI * 6.5);
                     if (f < 0.08) {
-                        ctx.strokeStyle = 'rgba(251, 191, 36, 0.34)';
+                        ctx.strokeStyle = 'rgba(56, 189, 248, 0.36)';
                         ctx.lineWidth = 1.6;
                     } else if (crest > 0.25) {
                         const alpha = 0.06 + 0.18 * (1 - f) * crest;
-                        ctx.strokeStyle = `rgba(217, 119, 6, ${alpha.toFixed(3)})`;
+                        ctx.strokeStyle = `rgba(59, 130, 246, ${alpha.toFixed(3)})`;
                         ctx.lineWidth = 1.05;
                     } else {
                         const alpha = 0.18 + 0.24 * (1 - f * 0.5);
-                        ctx.strokeStyle = `rgba(12, 10, 9, ${alpha.toFixed(3)})`;
+                        ctx.strokeStyle = `rgba(2, 6, 23, ${alpha.toFixed(3)})`;
                         ctx.lineWidth = 1.25;
                     }
                     ctx.stroke();
@@ -827,7 +817,7 @@
                 ], 40);
 
                 ctx.save();
-                ctx.shadowColor = 'rgba(12, 10, 9, 0.85)';
+                ctx.shadowColor = 'rgba(2, 6, 23, 0.85)';
                 ctx.shadowBlur = 52;
                 ctx.shadowOffsetX = -10;
                 ctx.shadowOffsetY = 18;
@@ -842,11 +832,11 @@
                     w * 0.72 + osc1 * 14, h * 0.24 + osc2 * 10, w * 0.02,
                     w * 0.64, h * 0.34, Math.max(w, h) * 0.56
                 );
-                crestGrad.addColorStop(0, '#b45309');
-                crestGrad.addColorStop(0.22, '#78350f');
-                crestGrad.addColorStop(0.48, '#44403c');
-                crestGrad.addColorStop(0.75, '#292524');
-                crestGrad.addColorStop(1, '#1c1917');
+                crestGrad.addColorStop(0, '#0284c7');
+                crestGrad.addColorStop(0.22, '#1d4ed8');
+                crestGrad.addColorStop(0.48, '#1e3a8a');
+                crestGrad.addColorStop(0.75, '#1e293b');
+                crestGrad.addColorStop(1, '#0f172a');
                 ctx.fillStyle = crestGrad;
                 ctx.fill();
                 ctx.restore();
@@ -865,7 +855,7 @@
                     const rimCurve = Math.exp(-Math.pow((f - 0.03) / 0.04, 2));
                     const alpha = highlightCurve * 0.18 + rimCurve * 0.3;
                     if (alpha > 0.02) {
-                        ctx.strokeStyle = `rgba(253, 230, 138, ${alpha.toFixed(3)})`;
+                        ctx.strokeStyle = `rgba(186, 230, 253, ${alpha.toFixed(3)})`;
                         ctx.lineWidth = rimCurve > 0.3 ? 2.2 : 1.5;
                         ctx.stroke();
                     }
@@ -878,20 +868,20 @@
 
                 ctx.globalCompositeOperation = 'screen';
                 const lipGrad = ctx.createLinearGradient(w * 0.62, h * 0.05, w * 0.92, h * 0.52);
-                lipGrad.addColorStop(0, 'rgba(245, 158, 11, 0.15)');
-                lipGrad.addColorStop(0.45, 'rgba(251, 191, 36, 0.56)');
-                lipGrad.addColorStop(0.72, 'rgba(254, 243, 199, 0.65)');
-                lipGrad.addColorStop(1, 'rgba(180, 83, 9, 0.28)');
+                lipGrad.addColorStop(0, 'rgba(56, 189, 248, 0.18)');
+                lipGrad.addColorStop(0.45, 'rgba(59, 130, 246, 0.55)');
+                lipGrad.addColorStop(0.72, 'rgba(224, 242, 254, 0.65)');
+                lipGrad.addColorStop(1, 'rgba(2, 132, 199, 0.28)');
                 strokeSmoothPath(lipCurve);
                 ctx.strokeStyle = lipGrad;
                 ctx.lineWidth = 4;
                 ctx.lineCap = 'round';
-                ctx.shadowColor = 'rgba(217, 119, 6, 0.72)';
+                ctx.shadowColor = 'rgba(56, 189, 248, 0.72)';
                 ctx.shadowBlur = 16;
                 ctx.stroke();
 
                 strokeSmoothPath(lipCurve);
-                ctx.strokeStyle = 'rgba(180, 83, 9, 0.28)';
+                ctx.strokeStyle = 'rgba(37, 99, 235, 0.28)';
                 ctx.lineWidth = 20;
                 ctx.shadowBlur = 28;
                 ctx.stroke();
@@ -914,7 +904,7 @@
                 ], 48);
 
                 ctx.save();
-                ctx.shadowColor = 'rgba(12, 10, 9, 0.8)';
+                ctx.shadowColor = 'rgba(2, 6, 23, 0.82)';
                 ctx.shadowBlur = 38;
                 ctx.shadowOffsetY = -12;
                 ctx.beginPath();
@@ -924,10 +914,10 @@
                 ctx.closePath();
 
                 const fgGrad = ctx.createLinearGradient(w * 0.25, h * 0.65, w * 0.95, h * 0.95);
-                fgGrad.addColorStop(0, '#292524');
-                fgGrad.addColorStop(0.38, '#78350f');
-                fgGrad.addColorStop(0.7, '#451a03');
-                fgGrad.addColorStop(1, '#1c1917');
+                fgGrad.addColorStop(0, '#1e293b');
+                fgGrad.addColorStop(0.38, '#1d4ed8');
+                fgGrad.addColorStop(0.7, '#0c4a6e');
+                fgGrad.addColorStop(1, '#0f172a');
                 ctx.fillStyle = fgGrad;
                 ctx.fill();
                 ctx.restore();
@@ -943,11 +933,11 @@
                     strokeSmoothPath(ridgePts);
                     const glow = k === 0 ? 0.68 : (1 - f) * 0.18;
                     ctx.strokeStyle = k === 0
-                        ? 'rgba(253, 230, 138, 0.65)'
-                        : `rgba(217, 119, 6, ${glow.toFixed(3)})`;
+                        ? 'rgba(186, 230, 253, 0.68)'
+                        : `rgba(56, 189, 248, ${glow.toFixed(3)})`;
                     ctx.lineWidth = k === 0 ? 2.2 : 1.05;
                     if (k === 0) {
-                        ctx.shadowColor = 'rgba(245, 158, 11, 0.65)';
+                        ctx.shadowColor = 'rgba(56, 189, 248, 0.65)';
                         ctx.shadowBlur = 12;
                     } else {
                         ctx.shadowBlur = 0;
@@ -1403,7 +1393,7 @@
             const styles = {
                 error: 'bg-red-500/15 border-red-500/35 text-red-200',
                 success: 'bg-emerald-500/15 border-emerald-500/35 text-emerald-200',
-                info: 'bg-amber-500/15 border-amber-500/35 text-amber-200'
+                info: 'bg-blue-500/15 border-blue-500/35 text-blue-200'
             };
             statusEl.className = `rounded-xl px-4 py-3 text-xs font-medium border leading-relaxed ${styles[type] || styles.info}`;
             statusEl.textContent = message;
@@ -1436,7 +1426,7 @@
                 update: 'Set New Password',
                 complete: 'Password Updated'
             };
-            titleEl.innerHTML = `<i data-lucide="key-round" class="text-amber-400 w-5 h-5 shrink-0" aria-hidden="true"></i> ${titles[mode] || 'Reset Password'}`;
+            titleEl.innerHTML = `<i data-lucide="key-round" class="text-sky-400 w-5 h-5 shrink-0" aria-hidden="true"></i> ${titles[mode] || 'Reset Password'}`;
             if (window.lucide) window.lucide.createIcons();
         }
 
@@ -1680,7 +1670,7 @@
                     loginAccessCodeFormat.className = 'ml-auto text-[11px] font-medium text-emerald-400 leading-snug';
                 } else {
                     loginAccessCodeFormat.textContent = 'Format: XXXX-XXXX-XXXX-XXXX';
-                    loginAccessCodeFormat.className = 'ml-auto text-[11px] font-mono text-[#a8a29e] leading-snug';
+                    loginAccessCodeFormat.className = 'ml-auto text-[11px] font-mono text-slate-400 leading-snug';
                 }
             }
             if (adminDetected) {
@@ -2127,7 +2117,7 @@
                     : 'XXXX-XXXX-XXXX-XXXX';
                 regAccessCodeHint.className = adminReg
                     ? 'text-[11px] font-medium text-emerald-400'
-                    : 'text-[11px] font-mono text-[#a8a29e]';
+                    : 'text-[11px] font-mono text-slate-400';
             }
         }
 
