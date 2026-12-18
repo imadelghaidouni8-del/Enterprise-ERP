@@ -347,14 +347,24 @@
                 </div>
 
                 <form id="login-form" onsubmit="handleLogin(event)" class="space-y-4">
-                    <div class="erp-enter erp-delay-3">
+                    <div class="erp-enter erp-delay-3 relative">
                         <div id="login-email-group" class="erp-float-group" data-field-state="idle">
                             <span class="erp-field-icon pointer-events-none absolute inset-y-0 left-3.5 flex items-center text-slate-400 z-10">
                                 <i data-lucide="mail" class="w-4 h-4" aria-hidden="true"></i>
                             </span>
-                            <input id="login-email" type="email" autocomplete="email" autocapitalize="none" required placeholder=" " class="erp-float-input w-full h-14 bg-slate-950/60 hover:bg-slate-950/75 focus:bg-slate-950/90 border border-slate-700/60 rounded-xl pl-10 pr-10 pt-5 pb-1.5 text-sm text-slate-100 placeholder-transparent focus:outline-none">
+                            <input id="login-email" type="email" autocomplete="email" autocapitalize="none" required placeholder=" " class="erp-float-input w-full h-14 bg-slate-950/60 hover:bg-slate-950/75 focus:bg-slate-950/90 border border-slate-700/60 rounded-xl pl-10 pr-20 pt-5 pb-1.5 text-sm text-slate-100 placeholder-transparent focus:outline-none">
                             <label for="login-email" class="erp-float-label">Email address</label>
-                            <span id="login-email-badge" aria-hidden="true" class="pointer-events-none absolute inset-y-0 right-3.5 flex items-center opacity-0 transition-opacity duration-200"></span>
+                            <button type="button" id="login-email-badge" onclick="toggleEmailBarcodePreview()" aria-expanded="false" aria-controls="login-email-barcode-preview" title="Interactive barcode preview" aria-label="Toggle email barcode preview" class="absolute inset-y-0 right-2.5 my-auto h-8 px-2 rounded-lg border border-slate-700/70 bg-slate-900/90 hover:bg-blue-600/20 hover:border-sky-400/60 text-sky-400 flex items-center gap-1.5 transition-all duration-200 active:scale-95 z-10 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"></button>
+                        </div>
+                        <div id="login-email-barcode-preview" role="region" aria-label="Barcode preview" class="hidden mt-2 p-3 rounded-xl bg-slate-950/95 border border-slate-700/70 shadow-xl backdrop-blur-xl space-y-2">
+                            <div class="flex items-center justify-between gap-2">
+                                <span id="login-barcode-state-label" class="text-[10px] font-bold uppercase tracking-wider text-sky-300">Account Barcode Preview</span>
+                                <div class="flex items-center gap-1.5">
+                                    <button type="button" id="login-barcode-copy-btn" onclick="copyLoginBarcodeValue()" class="h-6 px-2 rounded-md text-[10px] font-semibold bg-blue-600/20 hover:bg-blue-600/35 border border-blue-400/35 text-sky-200 transition-colors">Copy</button>
+                                    <button type="button" onclick="closeEmailBarcodePreview()" class="h-6 w-6 rounded-md inline-flex items-center justify-center text-slate-400 hover:text-white hover:bg-slate-800 transition-colors" aria-label="Close barcode preview">&times;</button>
+                                </div>
+                            </div>
+                            <div id="login-barcode-svg-wrap" class="rounded-lg bg-white px-3 py-2 flex flex-col items-center justify-center overflow-hidden"></div>
                         </div>
                         <p id="login-email-hint" class="hidden mt-1.5 px-1 text-[11px] font-medium text-red-400 leading-snug"></p>
                     </div>
@@ -1642,7 +1652,9 @@
                 }
             }
             if (badgeEl) {
-                if (state === 'valid') {
+                if (badgeEl.id === 'login-email-badge') {
+                    renderEmailBarcodeBadge(inputEl.value, state);
+                } else if (state === 'valid') {
                     badgeEl.innerHTML = '<i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>';
                     badgeEl.classList.remove('opacity-0');
                     if (window.lucide) window.lucide.createIcons();
@@ -1653,6 +1665,112 @@
                 } else {
                     badgeEl.innerHTML = '';
                     badgeEl.classList.add('opacity-0');
+                }
+            }
+        }
+
+        function buildDeterministicBarcodeBars(value, barCount = 24) {
+            const seedText = (String(value || '').trim().toUpperCase()) || 'ENTERPRISE-ERP';
+            let hash = 2166136261;
+            for (let i = 0; i < seedText.length; i++) {
+                hash ^= seedText.charCodeAt(i);
+                hash = Math.imul(hash, 16777619);
+            }
+            const widths = [];
+            for (let i = 0; i < barCount; i++) {
+                const ch = seedText.charCodeAt(i % seedText.length);
+                const bit = ((hash >>> (i % 24)) ^ ch ^ (i * 7)) & 3;
+                widths.push(bit === 0 ? 1 : bit === 1 ? 2 : bit === 2 ? 1.5 : 2.5);
+            }
+            return { seedText, widths };
+        }
+
+        function renderEmailBarcodeBadge(rawValue = '', state = 'idle') {
+            const trimmed = String(rawValue || '').trim();
+            const { seedText, widths } = buildDeterministicBarcodeBars(trimmed, 14);
+            if (loginEmailBadge) {
+                let x = 1;
+                const rects = widths.slice(0, 11).map((w, idx) => {
+                    const barW = w >= 2 ? 2 : 1.2;
+                    const rect = `<rect x="${x}" y="2" width="${barW}" height="14" rx="0.4" fill="currentColor"/>`;
+                    x += barW + (idx % 2 === 0 ? 1.4 : 1.9);
+                    return rect;
+                }).join('');
+                const dotColor = state === 'valid'
+                    ? 'bg-emerald-400'
+                    : state === 'invalid'
+                        ? 'bg-red-400'
+                        : 'bg-sky-400';
+                const iconColor = state === 'valid'
+                    ? 'text-emerald-300'
+                    : state === 'invalid'
+                        ? 'text-red-300'
+                        : 'text-sky-300';
+                loginEmailBadge.innerHTML = `<svg viewBox="0 0 ${Math.ceil(x + 1)} 18" class="w-8 h-4 ${iconColor}" aria-hidden="true">${rects}</svg><span class="w-1.5 h-1.5 rounded-full ${dotColor} shrink-0"></span>`;
+            }
+
+            const previewWrap = document.getElementById('login-barcode-svg-wrap');
+            const stateLabelEl = document.getElementById('login-barcode-state-label');
+            if (previewWrap) {
+                const { widths: fullWidths } = buildDeterministicBarcodeBars(trimmed, 36);
+                let bx = 6;
+                const fullRects = fullWidths.map((w, idx) => {
+                    const barW = w >= 2.2 ? 3 : w >= 1.5 ? 2 : 1.2;
+                    const h = (idx < 2 || idx > fullWidths.length - 3) ? 34 : 29;
+                    const rect = `<rect x="${bx}" y="4" width="${barW}" height="${h}" fill="#0f172a"/>`;
+                    bx += barW + (idx % 3 === 0 ? 2.4 : 1.6);
+                    return rect;
+                }).join('');
+                const totalW = Math.ceil(bx + 6);
+                const safeDisplay = seedText.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+                previewWrap.innerHTML = `<svg viewBox="0 0 ${totalW} 40" class="w-full max-w-[260px] h-10" aria-hidden="true">${fullRects}</svg><span class="mt-1 text-[10px] font-mono tracking-widest text-slate-800 truncate max-w-full">${safeDisplay}</span>`;
+            }
+            if (stateLabelEl) {
+                if (state === 'valid') {
+                    stateLabelEl.textContent = 'Verified Email Barcode';
+                    stateLabelEl.className = 'text-[10px] font-bold uppercase tracking-wider text-emerald-400';
+                } else if (state === 'invalid') {
+                    stateLabelEl.textContent = 'Invalid Format Preview';
+                    stateLabelEl.className = 'text-[10px] font-bold uppercase tracking-wider text-red-400';
+                } else {
+                    stateLabelEl.textContent = trimmed ? 'Live Email Barcode Preview' : 'Sample ERP Barcode Preview';
+                    stateLabelEl.className = 'text-[10px] font-bold uppercase tracking-wider text-sky-300';
+                }
+            }
+        }
+
+        function closeEmailBarcodePreview() {
+            const panel = document.getElementById('login-email-barcode-preview');
+            if (panel) panel.classList.add('hidden');
+            if (loginEmailBadge) loginEmailBadge.setAttribute('aria-expanded', 'false');
+        }
+
+        function toggleEmailBarcodePreview() {
+            const panel = document.getElementById('login-email-barcode-preview');
+            if (!panel) return;
+            const willOpen = panel.classList.contains('hidden');
+            if (willOpen) {
+                syncEmailFieldValidation(false);
+                panel.classList.remove('hidden');
+                if (loginEmailBadge) loginEmailBadge.setAttribute('aria-expanded', 'true');
+            } else {
+                closeEmailBarcodePreview();
+            }
+        }
+
+        async function copyLoginBarcodeValue() {
+            const btn = document.getElementById('login-barcode-copy-btn');
+            const textToCopy = (loginEmailInput && loginEmailInput.value.trim()) || 'ENTERPRISE-ERP';
+            try {
+                await navigator.clipboard.writeText(textToCopy);
+                if (btn) {
+                    btn.textContent = 'Copied!';
+                    setTimeout(() => { btn.textContent = 'Copy'; }, 1400);
+                }
+            } catch {
+                if (btn) {
+                    btn.textContent = 'Ready';
+                    setTimeout(() => { btn.textContent = 'Copy'; }, 1200);
                 }
             }
         }
@@ -1741,6 +1859,7 @@
         }
 
         if (loginEmailInput) {
+            renderEmailBarcodeBadge(loginEmailInput.value, 'idle');
             loginEmailInput.addEventListener('input', () => {
                 setLoginResendVisible(false);
                 syncEmailFieldValidation(false);
@@ -1750,6 +1869,15 @@
                 syncEmailFieldValidation(true);
             });
         }
+        document.addEventListener('click', (event) => {
+            const panel = document.getElementById('login-email-barcode-preview');
+            if (!panel || panel.classList.contains('hidden')) return;
+            if (panel.contains(event.target) || (loginEmailBadge && loginEmailBadge.contains(event.target))) return;
+            closeEmailBarcodePreview();
+        });
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') closeEmailBarcodePreview();
+        });
         if (loginPasswordInput) {
             loginPasswordInput.addEventListener('input', () => syncPasswordFieldValidation(false));
             loginPasswordInput.addEventListener('blur', () => {
@@ -2280,6 +2408,9 @@
 
         Object.assign(window, {
             togglePasswordVisibility,
+            toggleEmailBarcodePreview,
+            closeEmailBarcodePreview,
+            copyLoginBarcodeValue,
             openAdminModal,
             closeAdminModal,
             openVerificationModal,

@@ -228,11 +228,14 @@
             body.printing-invoice #invoice-print-sheet {
                 padding: 0 !important;
                 margin: 0 auto !important;
-                max-width: 720px !important;
+                width: 100% !important;
+                max-width: 192mm !important;
                 background: white !important;
                 color: #0f172a !important;
                 border: 0 !important;
                 box-shadow: none !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
             }
             body.printing-thermal > *:not(#thermal-print-sheet),
             body.printing-thermal main,
@@ -1829,14 +1832,32 @@
                     <!-- Left Column: Company Preferences & Branches -->
                     <div class="flex flex-col gap-5">
                         <div class="erp-enter erp-delay-1 smoked-glass-card bg-white border border-slate-200/80 shadow-sm dark:bg-slate-900/75 dark:backdrop-blur-2xl dark:border-slate-700/60 dark:shadow-2xl p-5 sm:p-6 rounded-2xl space-y-4">
-                            <h4 class="font-bold text-[#0f172a] dark:text-white text-base leading-snug">Company Preferences</h4>
-                            <div>
-                                <label for="setting-company" class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1.5">Company Name</label>
-                                <input id="setting-company" type="text" autocomplete="off" value="Enterprise Global SARL" class="erp-input w-full h-10 bg-slate-50 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-700/60 rounded-xl px-4 py-2 text-sm text-[#0f172a] dark:text-white">
-                            </div>
-                            <div>
-                                <label for="setting-currency" class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1.5">Currency Display</label>
-                                <input id="setting-currency" type="text" autocomplete="off" value="DH (Moroccan Dirham)" class="erp-input w-full h-10 bg-slate-50 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-700/60 rounded-xl px-4 py-2 text-sm text-[#0f172a] dark:text-white">
+                            <h4 class="font-bold text-[#0f172a] dark:text-white text-base leading-snug">Company Preferences &amp; Fiscal Identity</h4>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                                <div class="sm:col-span-2">
+                                    <label for="setting-company" class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1.5">Company Name</label>
+                                    <input id="setting-company" type="text" autocomplete="off" value="Enterprise Global SARL" class="erp-input w-full h-10 bg-slate-50 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-700/60 rounded-xl px-4 py-2 text-sm text-[#0f172a] dark:text-white">
+                                </div>
+                                <div>
+                                    <label for="setting-ice" class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1.5">Company ICE (15 Digits)</label>
+                                    <input id="setting-ice" type="text" autocomplete="off" maxlength="25" placeholder="e.g. 001234567000089" class="erp-input w-full h-10 bg-slate-50 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-700/60 rounded-xl px-4 py-2 text-sm font-mono text-[#0f172a] dark:text-white placeholder:font-sans placeholder:text-slate-400 dark:placeholder:text-slate-500">
+                                </div>
+                                <div>
+                                    <label for="setting-rc" class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1.5">RC / IF / Patente (Optional)</label>
+                                    <input id="setting-rc" type="text" autocomplete="off" placeholder="e.g. RC 48291 · IF 12345678" class="erp-input w-full h-10 bg-slate-50 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-700/60 rounded-xl px-4 py-2 text-sm text-[#0f172a] dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500">
+                                </div>
+                                <div>
+                                    <label for="setting-phone" class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1.5">Company Phone</label>
+                                    <input id="setting-phone" type="text" autocomplete="off" placeholder="+212 6 00 00 00 00" class="erp-input w-full h-10 bg-slate-50 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-700/60 rounded-xl px-4 py-2 text-sm font-mono text-[#0f172a] dark:text-white placeholder:font-sans placeholder:text-slate-400 dark:placeholder:text-slate-500">
+                                </div>
+                                <div>
+                                    <label for="setting-currency" class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1.5">Currency Display</label>
+                                    <input id="setting-currency" type="text" autocomplete="off" value="DH (Moroccan Dirham)" class="erp-input w-full h-10 bg-slate-50 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-700/60 rounded-xl px-4 py-2 text-sm text-[#0f172a] dark:text-white">
+                                </div>
+                                <div class="sm:col-span-2">
+                                    <label for="setting-address" class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1.5">Business Address (Shown on A4 Invoices &amp; Delivery Notes)</label>
+                                    <input id="setting-address" type="text" autocomplete="off" placeholder="e.g. Bd Mohammed V, Casablanca, Morocco" class="erp-input w-full h-10 bg-slate-50 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-700/60 rounded-xl px-4 py-2 text-sm text-[#0f172a] dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500">
+                                </div>
                             </div>
                             <button type="button" onclick="saveCompanyPreferences()" class="ios-liquid-btn ios-liquid-primary h-9 px-4 rounded-xl text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 transition-colors active:scale-95">Save Company Preferences</button>
                         </div>
@@ -1926,8 +1947,8 @@
                                 <dd id="legal-operator-name" class="font-semibold text-[#0f172a] dark:text-white mt-0.5">Enterprise Global SARL</dd>
                             </div>
                             <div class="py-1">
-                                <dt class="font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider text-[10px]">Support &amp; Privacy Contact</dt>
-                                <dd class="font-mono font-semibold text-[#0f172a] dark:text-white mt-0.5 break-all">support@enterprise-erp.ma</dd>
+                                <dt class="font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider text-[10px]">Fiscal ICE</dt>
+                                <dd id="legal-operator-ice" class="font-mono font-semibold text-[#0f172a] dark:text-white mt-0.5">Not configured</dd>
                             </div>
                             <div class="py-1">
                                 <dt class="font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider text-[10px]">Jurisdiction &amp; Currency</dt>
@@ -2534,23 +2555,57 @@
         </div>
     </div>
 
-    <!-- Printable Invoice / Receipt Modal -->
-    <div id="invoice-modal" role="dialog" aria-modal="true" aria-labelledby="invoice-modal-title" onclick="if (event.target === this) closeInvoiceModal()" class="erp-modal-backdrop fixed inset-0 bg-slate-950/75 dark:bg-[#0f172a]/85 backdrop-blur-md hidden flex items-center justify-center z-50 p-4 overflow-y-auto">
-        <div id="invoice-modal-dialog" class="erp-modal-dialog smoked-glass-card bg-white dark:bg-slate-900/95 rounded-2xl shadow-xl w-[95%] max-w-2xl mx-auto p-6 max-h-[92vh] overflow-y-auto space-y-5 border border-slate-200/80 dark:border-slate-700/60">
-            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/80 dark:border-slate-700/60 pb-4 no-print">
-                <h3 id="invoice-modal-title" class="text-lg font-bold leading-snug text-[#0f172a] dark:text-white flex items-center gap-2 min-w-0 flex-1">
-                    <i data-lucide="file-text" class="w-5 h-5 text-blue-600 dark:text-sky-400 shrink-0" aria-hidden="true"></i>
-                    <span>Sales Invoice / Receipt</span>
-                </h3>
-                <div class="flex items-center gap-2.5 shrink-0">
-                    <button type="button" onclick="printInvoiceModal()" class="ios-liquid-btn ios-liquid-primary h-10 px-4 rounded-xl text-sm font-semibold inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 transition-colors active:scale-95">
-                        <i data-lucide="printer" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
-                        <span>Print / Save PDF</span>
+    <!-- Printable A4 Invoice (Facture) & Delivery Note (Bon de Livraison) Modal -->
+    <div id="invoice-modal" role="dialog" aria-modal="true" aria-labelledby="invoice-modal-title" onclick="if (event.target === this) closeInvoiceModal()" class="erp-modal-backdrop fixed inset-0 bg-slate-950/75 dark:bg-[#0f172a]/85 backdrop-blur-md hidden flex items-center justify-center z-50 p-3 sm:p-4 overflow-y-auto">
+        <div id="invoice-modal-dialog" class="erp-modal-dialog smoked-glass-card bg-white dark:bg-slate-900/95 rounded-2xl shadow-xl w-[96%] max-w-4xl mx-auto p-4 sm:p-6 max-h-[94vh] overflow-y-auto space-y-4 border border-slate-200/80 dark:border-slate-700/60">
+            <!-- Modal Header & Document Type Switcher -->
+            <div class="flex flex-col md:flex-row md:flex-wrap md:items-center md:justify-between gap-3 border-b border-slate-200/80 dark:border-slate-700/60 pb-4 no-print">
+                <div class="flex flex-wrap items-center gap-3 min-w-0 flex-1">
+                    <h3 id="invoice-modal-title" class="text-base sm:text-lg font-bold leading-snug text-[#0f172a] dark:text-white flex items-center gap-2 whitespace-nowrap">
+                        <i data-lucide="file-text" class="w-5 h-5 text-blue-600 dark:text-sky-400 shrink-0" aria-hidden="true"></i>
+                        <span>A4 Document &amp; ICE</span>
+                    </h3>
+                    <div id="invoice-doc-type-switch" class="inline-flex rounded-xl bg-slate-100 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-700/60 p-1 shrink-0" role="group" aria-label="Document Type">
+                        <button id="invoice-type-facture-btn" type="button" onclick="setInvoiceDocType('facture')" class="h-8 px-3 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap bg-blue-600 text-white shadow-sm">Invoice (Facture)</button>
+                        <button id="invoice-type-bl-btn" type="button" onclick="setInvoiceDocType('bl')" class="h-8 px-3 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap text-slate-600 dark:text-slate-400 hover:text-[#0f172a] dark:hover:text-white">Delivery Note (BL)</button>
+                    </div>
+                    <label id="invoice-bl-prices-wrap" class="hidden inline-flex items-center gap-2 text-xs font-medium text-slate-600 dark:text-slate-300 cursor-pointer select-none whitespace-nowrap">
+                        <input id="invoice-bl-show-prices" type="checkbox" onchange="toggleInvoiceBlPrices()" class="h-4 w-4 rounded border-slate-400 text-blue-600 focus:ring-blue-500">
+                        <span>Show prices on BL</span>
+                    </label>
+                </div>
+                <div class="flex flex-wrap items-center gap-2 shrink-0">
+                    <button type="button" onclick="exportInvoiceModalPdf()" class="ios-liquid-btn h-9 px-3.5 rounded-xl text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 border border-slate-200/80 dark:border-slate-700/60 bg-slate-100 hover:bg-slate-200/70 dark:bg-white/[0.08] dark:hover:bg-white/15 text-[#0f172a] dark:text-white transition-colors active:scale-95">
+                        <i data-lucide="download" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+                        <span>Save A4 PDF</span>
                     </button>
-                    <button type="button" onclick="closeInvoiceModal()" class="h-9 w-9 -mr-1 rounded-xl inline-flex items-center justify-center text-slate-500 hover:text-[#0f172a] hover:bg-slate-100 dark:text-slate-400 dark:hover:text-white dark:hover:bg-white/10 transition-colors active:scale-95 shrink-0" aria-label="Close invoice modal"><i data-lucide="x" class="w-5 h-5" aria-hidden="true"></i></button>
+                    <button type="button" onclick="printInvoiceModal()" class="ios-liquid-btn ios-liquid-primary h-9 px-4 rounded-xl text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 transition-colors active:scale-95">
+                        <i data-lucide="printer" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+                        <span>Print A4</span>
+                    </button>
+                    <button type="button" onclick="closeInvoiceModal()" class="h-9 w-9 rounded-xl inline-flex items-center justify-center text-slate-500 hover:text-[#0f172a] hover:bg-slate-100 dark:text-slate-400 dark:hover:text-white dark:hover:bg-white/10 transition-colors active:scale-95 shrink-0" aria-label="Close invoice modal"><i data-lucide="x" class="w-5 h-5" aria-hidden="true"></i></button>
                 </div>
             </div>
-            <!-- Crisp White Print-Ready Sheet -->
+
+            <!-- Optional Client ICE & Delivery Address Strip (Live Updates Sheet + Persists to Order) -->
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end rounded-xl border border-slate-200/80 dark:border-slate-700/60 bg-slate-50/80 dark:bg-slate-950/45 p-3 no-print">
+                <div class="sm:col-span-4">
+                    <label for="invoice-client-ice-input" class="block text-[11px] font-semibold text-slate-600 dark:text-slate-400 mb-1">Client ICE (15 Digits, Optional)</label>
+                    <input id="invoice-client-ice-input" type="text" maxlength="25" oninput="refreshInvoicePreviewFromInputs()" placeholder="e.g. 002345678000012" class="erp-input w-full h-9 bg-white dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-700/60 rounded-lg px-3 py-1.5 text-xs font-mono text-[#0f172a] dark:text-white placeholder:font-sans">
+                </div>
+                <div class="sm:col-span-6">
+                    <label for="invoice-client-address-input" class="block text-[11px] font-semibold text-slate-600 dark:text-slate-400 mb-1">Client / Delivery Address (Optional)</label>
+                    <input id="invoice-client-address-input" type="text" maxlength="160" oninput="refreshInvoicePreviewFromInputs()" placeholder="Street, industrial zone, or city..." class="erp-input w-full h-9 bg-white dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-700/60 rounded-lg px-3 py-1.5 text-xs text-[#0f172a] dark:text-white">
+                </div>
+                <div class="sm:col-span-2">
+                    <button type="button" id="invoice-save-meta-btn" onclick="saveInvoiceClientMeta()" class="w-full h-9 px-3 rounded-lg text-xs font-semibold inline-flex items-center justify-center gap-1 whitespace-nowrap bg-blue-600/15 hover:bg-blue-600/25 text-blue-700 dark:text-sky-300 border border-blue-500/30 transition-colors active:scale-95">
+                        <i data-lucide="save" class="w-3.5 h-3.5 shrink-0"></i>
+                        <span>Save</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Crisp White A4 Print-Ready Sheet -->
             <div id="invoice-print-sheet" class="bg-white text-slate-900 rounded-xl border border-slate-200 p-6 sm:p-8 space-y-6"></div>
         </div>
     </div>
@@ -4823,9 +4878,9 @@
                                 <td class="px-5 py-3.5 text-right">
                                     <div class="inline-flex items-center justify-end gap-1.5 flex-nowrap">
                                         ${payBtn}
-                                        <button type="button" onclick="openInvoiceModal(${index})" class="h-8 px-2.5 rounded-lg text-xs font-semibold inline-flex items-center justify-center gap-1 whitespace-nowrap shrink-0 bg-slate-100 text-[#0f172a] border border-slate-200/80 hover:bg-slate-200/70 dark:bg-white/[0.07] dark:text-white dark:border-slate-700/60 dark:hover:bg-white/15 transition-colors active:scale-95">
-                                            <i data-lucide="printer" class="w-3.5 h-3.5"></i>
-                                            <span>Receipt</span>
+                                        <button type="button" onclick="openInvoiceModal(${index})" class="h-8 px-2.5 rounded-lg text-xs font-semibold inline-flex items-center justify-center gap-1 whitespace-nowrap shrink-0 bg-slate-100 text-[#0f172a] border border-slate-200/80 hover:bg-slate-200/70 dark:bg-white/[0.07] dark:text-white dark:border-slate-700/60 dark:hover:bg-white/15 transition-colors active:scale-95" title="Open Printable A4 Invoice / Delivery Note">
+                                            <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+                                            <span>Invoice / BL</span>
                                         </button>
                                     </div>
                                 </td>
@@ -4873,7 +4928,7 @@
                             <div class="flex items-center gap-3 shrink-0">
                                 <span class="text-xs font-mono tabular-nums text-slate-500 dark:text-slate-400 whitespace-nowrap">${escapeExpenseText(ev.date)}</span>
                                 <span class="font-mono font-bold tabular-nums text-emerald-600 dark:text-emerald-400 whitespace-nowrap">+${formatDH(ev.amount)}</span>
-                                <button type="button" onclick="openInvoiceModal(${ev.index})" class="h-8 px-2.5 rounded-lg text-xs font-semibold inline-flex items-center justify-center whitespace-nowrap shrink-0 bg-slate-100 text-[#0f172a] border border-slate-200/80 hover:bg-slate-200/70 dark:bg-white/[0.07] dark:text-white dark:border-slate-700/60 dark:hover:bg-white/15 transition-colors active:scale-95">Receipt</button>
+                                <button type="button" onclick="openInvoiceModal(${ev.index})" class="h-8 px-2.5 rounded-lg text-xs font-semibold inline-flex items-center justify-center whitespace-nowrap shrink-0 bg-slate-100 text-[#0f172a] border border-slate-200/80 hover:bg-slate-200/70 dark:bg-white/[0.07] dark:text-white dark:border-slate-700/60 dark:hover:bg-white/15 transition-colors active:scale-95">Invoice / BL</button>
                             </div>
                         </div>
                     `).join('');
@@ -5203,9 +5258,9 @@
 
                 const receiptBtn = isIn
                     ? ''
-                    : `<button type="button" onclick="openInvoiceModal(${index})" class="h-8 px-2.5 rounded-lg text-xs font-semibold inline-flex items-center justify-center gap-1 whitespace-nowrap shrink-0 bg-slate-100 text-[#0f172a] border border-slate-200/80 hover:bg-slate-200/70 dark:bg-white/[0.07] dark:text-white dark:border-slate-700/60 dark:hover:bg-white/15 transition-colors active:scale-95" title="${isReturn ? 'Open Printable Credit Note' : 'Open Printable Invoice / Receipt'}">
-                            <i data-lucide="printer" class="w-3.5 h-3.5"></i>
-                            <span>${isReturn ? 'Credit Note' : 'Receipt'}</span>
+                    : `<button type="button" onclick="openInvoiceModal(${index})" class="h-8 px-2.5 rounded-lg text-xs font-semibold inline-flex items-center justify-center gap-1 whitespace-nowrap shrink-0 bg-slate-100 text-[#0f172a] border border-slate-200/80 hover:bg-slate-200/70 dark:bg-white/[0.07] dark:text-white dark:border-slate-700/60 dark:hover:bg-white/15 transition-colors active:scale-95" title="${isReturn ? 'Open Printable A4 Credit Note' : 'Open Printable A4 Invoice / Delivery Note'}">
+                            <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+                            <span>${isReturn ? 'Credit Note' : 'Invoice / BL'}</span>
                        </button>`;
 
                 const discountVal = Math.max(0, parseNumericValue(mov.discount, 0));
@@ -5405,16 +5460,27 @@
 
             const prefs = appData.settings[0];
             const legalOpEl = document.getElementById('legal-operator-name');
+            const legalIceEl = document.getElementById('legal-operator-ice');
             if (prefs) {
                 const companyInput = document.getElementById('setting-company');
                 const currencyInput = document.getElementById('setting-currency');
+                const iceInput = document.getElementById('setting-ice');
+                const rcInput = document.getElementById('setting-rc');
+                const phoneInput = document.getElementById('setting-phone');
+                const addressInput = document.getElementById('setting-address');
                 const printCompany = document.getElementById('print-company-name');
                 if (companyInput && prefs.companyName) companyInput.value = prefs.companyName;
                 if (currencyInput && prefs.currencyDisplay) currencyInput.value = prefs.currencyDisplay;
+                if (iceInput) iceInput.value = prefs.companyIce || '';
+                if (rcInput) rcInput.value = prefs.companyRc || '';
+                if (phoneInput) phoneInput.value = prefs.companyPhone || '';
+                if (addressInput) addressInput.value = prefs.companyAddress || '';
                 if (printCompany && prefs.companyName) printCompany.innerText = String(prefs.companyName).toUpperCase();
                 if (legalOpEl && prefs.companyName) legalOpEl.textContent = prefs.companyName;
-            } else if (legalOpEl) {
-                legalOpEl.textContent = 'Enterprise Global SARL';
+                if (legalIceEl) legalIceEl.textContent = prefs.companyIce ? prefs.companyIce : 'Not configured';
+            } else {
+                if (legalOpEl) legalOpEl.textContent = 'Enterprise Global SARL';
+                if (legalIceEl) legalIceEl.textContent = 'Not configured';
             }
             syncEmailPreferenceUI();
 
@@ -7341,9 +7407,18 @@
         }
 
         function getPdfCompanyMeta() {
-            const rawCompany = appData.settings[0]?.companyName || document.getElementById('setting-company')?.value || 'ENTERPRISE GLOBAL SARL';
+            const prefs = appData.settings[0] || {};
+            const rawCompany = prefs.companyName || document.getElementById('setting-company')?.value || 'ENTERPRISE GLOBAL SARL';
+            const rawIce = prefs.companyIce ?? document.getElementById('setting-ice')?.value ?? '';
+            const rawRc = prefs.companyRc ?? document.getElementById('setting-rc')?.value ?? '';
+            const rawPhone = prefs.companyPhone ?? document.getElementById('setting-phone')?.value ?? '';
+            const rawAddress = prefs.companyAddress ?? document.getElementById('setting-address')?.value ?? '';
             return {
                 companyName: String(rawCompany).trim().toUpperCase() || 'ENTERPRISE GLOBAL SARL',
+                companyIce: String(rawIce).trim(),
+                companyRc: String(rawRc).trim(),
+                companyPhone: String(rawPhone).trim(),
+                companyAddress: String(rawAddress).trim(),
                 generatedBy: currentUser || 'Authorized Profile',
                 generatedAt: new Date().toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' })
             };
@@ -8036,8 +8111,16 @@
         async function saveCompanyPreferences() {
             const companyInput = document.getElementById('setting-company');
             const currencyInput = document.getElementById('setting-currency');
+            const iceInput = document.getElementById('setting-ice');
+            const rcInput = document.getElementById('setting-rc');
+            const phoneInput = document.getElementById('setting-phone');
+            const addressInput = document.getElementById('setting-address');
             const companyName = companyInput ? companyInput.value.trim() : '';
             const currencyDisplay = currencyInput ? currencyInput.value.trim() : '';
+            const companyIce = iceInput ? iceInput.value.trim() : '';
+            const companyRc = rcInput ? rcInput.value.trim() : '';
+            const companyPhone = phoneInput ? phoneInput.value.trim() : '';
+            const companyAddress = addressInput ? addressInput.value.trim() : '';
 
             if (!companyName) {
                 showAppNotification('Please enter a company name before saving preferences.', 'error');
@@ -8049,6 +8132,10 @@
                 ...existingPrefs,
                 companyName,
                 currencyDisplay: currencyDisplay || 'DH (Moroccan Dirham)',
+                companyIce,
+                companyRc,
+                companyPhone,
+                companyAddress,
                 updatedAt: new Date().toISOString()
             };
 
@@ -8059,7 +8146,7 @@
                     await createRecord('settings', { id: 'company-prefs', ...payload });
                 }
                 renderTables();
-                showAppNotification('Company preferences saved to Supabase.', 'success');
+                showAppNotification('Company preferences and fiscal ICE saved to Supabase.', 'success');
             } catch (error) {
                 console.error('Unable to save company preferences:', error);
                 showAppNotification(formatDatabaseError(error, 'save company preferences'), 'error');
@@ -9239,36 +9326,250 @@
             }
         }
 
-        function openInvoiceModal(index) {
+        let activeInvoiceContext = null;
+        let activeInvoiceDocType = 'facture';
+        let activeInvoiceShowBlPrices = true;
+
+        function buildInvoiceContextFromIndex(index) {
             const mov = appData.movements[index];
-            if (!mov || (mov.type !== 'out' && mov.type !== 'return')) return;
-            const sheetEl = document.getElementById('invoice-print-sheet');
-            const modalEl = document.getElementById('invoice-modal');
-            if (!sheetEl || !modalEl) return;
+            if (!mov || (mov.type !== 'out' && mov.type !== 'return')) return null;
 
             const isReturn = mov.type === 'return';
-            const info = getMovementPaymentInfo(mov);
-            const qty = parseNumericValue(mov.quantity, 0);
-            const unitPrice = parseNumericValue(mov.unitPrice, 0);
-            const companyFromSettings = appData.settings[0]?.companyName || document.getElementById('setting-company')?.value || 'ENTERPRISE GLOBAL SARL';
-            const companyName = String(companyFromSettings).trim().toUpperCase();
-            const invoiceRef = mov.invoiceRef ? String(mov.invoiceRef).toUpperCase() : `${isReturn ? 'AV' : 'INV'}-${String(mov.id || index).slice(-6).toUpperCase()}`;
+            const rawRef = mov.invoiceRef ? String(mov.invoiceRef).trim() : '';
+            const matchingIndices = [];
+            if (rawRef) {
+                appData.movements.forEach((entry, idx) => {
+                    if (entry && entry.type === mov.type && String(entry.invoiceRef || '').trim().toUpperCase() === rawRef.toUpperCase()) {
+                        matchingIndices.push(idx);
+                    }
+                });
+            }
+            const groupIndices = matchingIndices.length > 0 ? matchingIndices : [index];
+            const groupMovs = groupIndices.map(i => appData.movements[i]).filter(Boolean);
+
+            const skuById = new Map();
+            const skuByName = new Map();
+            appData.inventory.forEach(item => {
+                const p = getNormalizedProduct(item);
+                if (p.id !== null && p.id !== undefined && p.sku) skuById.set(String(p.id), p.sku);
+                if (p.name && p.sku) skuByName.set(p.name.trim().toLowerCase(), p.sku);
+            });
+
+            let subtotal = 0;
+            let discount = 0;
+            let total = 0;
+            let amountPaid = 0;
+            let remainingDebt = 0;
+            const history = [];
+            const notesSet = new Set();
+
+            const items = groupMovs.map(entry => {
+                const info = getMovementPaymentInfo(entry);
+                const qty = Math.max(0, parseNumericValue(entry.quantity, 0));
+                const unitPrice = Math.max(0, parseNumericValue(entry.unitPrice, 0));
+                const lineSubtotal = Math.round(qty * unitPrice * 100) / 100;
+                const matchedSku = entry.sku
+                    || (entry.productId !== undefined && entry.productId !== null ? skuById.get(String(entry.productId)) : '')
+                    || skuByName.get(String(entry.productName || '').trim().toLowerCase())
+                    || '';
+                subtotal = Math.round((subtotal + lineSubtotal) * 100) / 100;
+                discount = Math.round((discount + info.discount) * 100) / 100;
+                total = Math.round((total + info.total) * 100) / 100;
+                amountPaid = Math.round((amountPaid + info.amountPaid) * 100) / 100;
+                remainingDebt = Math.round((remainingDebt + info.remainingDebt) * 100) / 100;
+                if (Array.isArray(info.history)) {
+                    info.history.forEach(h => history.push(h));
+                }
+                if (entry.notes && String(entry.notes).trim()) {
+                    notesSet.add(String(entry.notes).trim());
+                }
+                return {
+                    productName: formatTitleCase(entry.productName),
+                    sku: String(matchedSku || '').trim(),
+                    unitType: entry.unitType || 'pc',
+                    qty,
+                    unitPrice,
+                    lineSubtotal,
+                    priceTier: info.priceTier
+                };
+            });
+
+            const baseInfo = getMovementPaymentInfo(mov);
+            let status = 'paid';
+            if (isReturn) {
+                status = 'return';
+            } else if (remainingDebt > 0.005) {
+                status = amountPaid > 0.005 ? 'partial' : 'credit';
+            }
+
+            const baseRef = rawRef ? rawRef.toUpperCase() : `${isReturn ? 'AV' : 'INV'}-${String(mov.id || index).slice(-6).toUpperCase()}`;
             const formattedDate = mov.timestamp
                 ? new Date(mov.timestamp).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' })
                 : (mov.date || localDateString());
-            const clientName = mov.partyName ? formatTitleCase(mov.partyName) : 'Walk-In Client';
-            const statusText = isReturn
-                ? 'RETURN / CREDIT NOTE'
-                : (info.status === 'paid' ? 'PAID IN FULL' : (info.status === 'partial' ? 'PARTIAL PAYMENT' : 'UNPAID / CREDIT'));
-            const statusPillClass = isReturn
-                ? 'bg-amber-50 text-amber-800 border-amber-200'
-                : (info.status === 'paid'
-                    ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
-                    : (info.status === 'partial' ? 'bg-amber-50 text-amber-700 border-amber-200' : 'bg-red-50 text-red-700 border-red-200'));
-            const subtotal = Math.round(qty * unitPrice * 100) / 100;
-            const tierTag = info.priceTier === 'wholesale' ? ' (Wholesale)' : '';
+            const existingClientIce = groupMovs.map(m => m.clientIce).find(v => v && String(v).trim()) || '';
+            const existingClientAddress = groupMovs.map(m => m.clientAddress).find(v => v && String(v).trim()) || '';
 
-            const historyRowsHtml = (!isReturn && info.history.length > 0)
+            return {
+                primaryIndex: index,
+                groupIndices,
+                isReturn,
+                baseRef,
+                formattedDate,
+                dateOnly: mov.date || localDateString(),
+                dueDate: baseInfo.dueDate || '',
+                clientName: mov.partyName ? formatTitleCase(mov.partyName) : 'Walk-In Client',
+                clientPhone: baseInfo.clientPhone || '',
+                clientIce: String(existingClientIce).trim(),
+                clientAddress: String(existingClientAddress).trim(),
+                paymentMethodLabel: baseInfo.paymentMethodLabel,
+                status,
+                items,
+                totalUnits: Math.round(items.reduce((s, it) => s + it.qty, 0) * 100) / 100,
+                subtotal,
+                discount,
+                total,
+                amountPaid,
+                remainingDebt,
+                notes: [...notesSet].join(' · '),
+                history: history.sort((a, b) => String(a.recordedAt || a.date || '').localeCompare(String(b.recordedAt || b.date || '')))
+            };
+        }
+
+        function updateInvoiceDocTypeButtonsUI() {
+            const facBtn = document.getElementById('invoice-type-facture-btn');
+            const blBtn = document.getElementById('invoice-type-bl-btn');
+            const switchWrap = document.getElementById('invoice-doc-type-switch');
+            const blPricesWrap = document.getElementById('invoice-bl-prices-wrap');
+            const blCheckbox = document.getElementById('invoice-bl-show-prices');
+            const isReturn = Boolean(activeInvoiceContext?.isReturn);
+
+            if (switchWrap) switchWrap.classList.toggle('hidden', isReturn);
+            if (blPricesWrap) blPricesWrap.classList.toggle('hidden', isReturn || activeInvoiceDocType !== 'bl');
+            if (blCheckbox) blCheckbox.checked = activeInvoiceShowBlPrices;
+
+            const activeCls = 'h-8 px-3 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap bg-blue-600 text-white shadow-sm';
+            const idleCls = 'h-8 px-3 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap text-slate-600 dark:text-slate-400 hover:text-[#0f172a] dark:hover:text-white';
+            if (facBtn) facBtn.className = activeInvoiceDocType === 'facture' ? activeCls : idleCls;
+            if (blBtn) blBtn.className = activeInvoiceDocType === 'bl' ? activeCls : idleCls;
+        }
+
+        function setInvoiceDocType(docType) {
+            activeInvoiceDocType = docType === 'bl' ? 'bl' : 'facture';
+            updateInvoiceDocTypeButtonsUI();
+            renderInvoiceModalSheet();
+        }
+
+        function toggleInvoiceBlPrices() {
+            const cb = document.getElementById('invoice-bl-show-prices');
+            activeInvoiceShowBlPrices = Boolean(cb ? cb.checked : true);
+            renderInvoiceModalSheet();
+        }
+
+        function refreshInvoicePreviewFromInputs() {
+            if (!activeInvoiceContext) return;
+            const iceInput = document.getElementById('invoice-client-ice-input');
+            const addrInput = document.getElementById('invoice-client-address-input');
+            activeInvoiceContext.clientIce = iceInput ? iceInput.value.trim() : '';
+            activeInvoiceContext.clientAddress = addrInput ? addrInput.value.trim() : '';
+            renderInvoiceModalSheet();
+        }
+
+        async function saveInvoiceClientMeta() {
+            if (!activeInvoiceContext) return;
+            const iceInput = document.getElementById('invoice-client-ice-input');
+            const addrInput = document.getElementById('invoice-client-address-input');
+            const saveBtn = document.getElementById('invoice-save-meta-btn');
+            const clientIce = iceInput ? iceInput.value.trim() : '';
+            const clientAddress = addrInput ? addrInput.value.trim() : '';
+            activeInvoiceContext.clientIce = clientIce;
+            activeInvoiceContext.clientAddress = clientAddress;
+
+            if (saveBtn) saveBtn.disabled = true;
+            try {
+                for (const idx of activeInvoiceContext.groupIndices) {
+                    const existing = appData.movements[idx];
+                    if (!existing) continue;
+                    await updateRecord('movements', idx, {
+                        ...existing,
+                        clientIce,
+                        clientAddress
+                    });
+                }
+                renderInvoiceModalSheet();
+                showAppNotification('Client ICE and delivery address saved to order.', 'success');
+            } catch (error) {
+                console.error('Unable to save client invoice metadata:', error);
+                showAppNotification(formatDatabaseError(error, 'save client ICE / address'), 'error');
+            } finally {
+                if (saveBtn) saveBtn.disabled = false;
+            }
+        }
+
+        function getActiveInvoiceDocumentTitleAndRef(ctx) {
+            if (ctx.isReturn) {
+                return {
+                    badge: 'CREDIT NOTE / AVOIR',
+                    subtitle: 'A4 Customer Return & Refund Document',
+                    refLabel: 'Credit Note N°',
+                    docRef: ctx.baseRef.startsWith('AV') ? ctx.baseRef : `AV-${ctx.baseRef}`
+                };
+            }
+            if (activeInvoiceDocType === 'bl') {
+                return {
+                    badge: 'BON DE LIVRAISON (DELIVERY NOTE)',
+                    subtitle: 'A4 Dispatch & Warehouse Delivery Slip',
+                    refLabel: 'Delivery Note N°',
+                    docRef: ctx.baseRef.startsWith('BL') ? ctx.baseRef : `BL-${ctx.baseRef}`
+                };
+            }
+            return {
+                badge: 'FACTURE (COMMERCIAL INVOICE)',
+                subtitle: 'Official A4 Sales Invoice · Moroccan Dirham (DH)',
+                refLabel: 'Invoice N°',
+                docRef: ctx.baseRef.startsWith('FAC') ? ctx.baseRef : `FAC-${ctx.baseRef}`
+            };
+        }
+
+        function renderInvoiceModalSheet() {
+            const ctx = activeInvoiceContext;
+            const sheetEl = document.getElementById('invoice-print-sheet');
+            if (!ctx || !sheetEl) return;
+
+            const meta = getPdfCompanyMeta();
+            const isBL = !ctx.isReturn && activeInvoiceDocType === 'bl';
+            const showBlPrices = !isBL || activeInvoiceShowBlPrices;
+            const docLabels = getActiveInvoiceDocumentTitleAndRef(ctx);
+
+            const statusText = ctx.isReturn
+                ? 'RETURN / CREDIT NOTE'
+                : (ctx.status === 'paid' ? 'PAID IN FULL' : (ctx.status === 'partial' ? 'PARTIAL PAYMENT' : 'UNPAID / CREDIT'));
+            const statusPillClass = ctx.isReturn
+                ? 'bg-amber-50 text-amber-800 border-amber-200'
+                : (ctx.status === 'paid'
+                    ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                    : (ctx.status === 'partial' ? 'bg-amber-50 text-amber-700 border-amber-200' : 'bg-red-50 text-red-700 border-red-200'));
+
+            const companyFiscalChips = [
+                meta.companyIce ? `<span class="inline-flex items-center px-2 py-0.5 rounded bg-blue-50 text-blue-800 border border-blue-200 font-mono text-[11px] font-bold">ICE: ${escapeExpenseText(meta.companyIce)}</span>` : `<span class="inline-flex items-center px-2 py-0.5 rounded bg-slate-100 text-slate-500 border border-slate-200 text-[11px]">ICE: Not set (Configure in Settings)</span>`,
+                meta.companyRc ? `<span class="inline-flex items-center px-2 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200 font-mono text-[11px]">${escapeExpenseText(meta.companyRc)}</span>` : ''
+            ].filter(Boolean).join(' ');
+
+            const itemsRowsHtml = ctx.items.map((item, rowIdx) => `
+                <tr>
+                    <td class="px-3 py-2.5 text-center font-mono text-xs text-slate-500">${rowIdx + 1}</td>
+                    <td class="px-3 py-2.5 font-mono text-xs text-slate-500">${escapeExpenseText(item.sku || '—')}</td>
+                    <td class="px-3 py-2.5 font-semibold text-slate-900">${escapeExpenseText(item.productName)}${item.priceTier === 'wholesale' ? ' <span class="text-[11px] font-normal text-blue-700">(Wholesale)</span>' : ''}</td>
+                    <td class="px-3 py-2.5 text-right font-mono tabular-nums text-slate-800 font-semibold">${formatQtyValue(item.qty)} ${escapeExpenseText(item.unitType)}</td>
+                    ${showBlPrices ? `
+                        <td class="px-3 py-2.5 text-right font-mono tabular-nums text-slate-700">${formatDH(item.unitPrice)}</td>
+                        <td class="px-3 py-2.5 text-right font-mono tabular-nums font-bold text-slate-900">${formatDH(item.lineSubtotal)}</td>
+                    ` : `
+                        <td class="px-3 py-2.5 text-center font-mono text-xs text-slate-500">[ &nbsp; ] Verified</td>
+                    `}
+                </tr>
+            `).join('');
+
+            const historyRowsHtml = (!isBL && !ctx.isReturn && ctx.history.length > 0)
                 ? `
                     <div class="pt-4 border-t border-slate-200 space-y-2">
                         <h5 class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Payment History</h5>
@@ -9283,7 +9584,7 @@
                                     </tr>
                                 </thead>
                                 <tbody class="divide-y divide-slate-100">
-                                    ${info.history.map(entry => `
+                                    ${ctx.history.map(entry => `
                                         <tr>
                                             <td class="px-3 py-2 font-mono tabular-nums text-slate-700">${escapeExpenseText(entry.date || '')}</td>
                                             <td class="px-3 py-2 text-slate-700">${escapeExpenseText(formatPaymentMethodLabel(entry.method || 'cash'))}</td>
@@ -9298,84 +9599,162 @@
                   `
                 : '';
 
-            sheetEl.innerHTML = `
-                <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 border-b border-slate-200 pb-5">
-                    <div>
-                        <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-blue-700">${isReturn ? 'Customer Return / Credit Note' : 'Sales Invoice &amp; Receipt'}</p>
-                        <h4 class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900 mt-1">${escapeExpenseText(companyName)}</h4>
-                        <p class="text-xs text-slate-500 mt-1">Currency: Moroccan Dirham (DH) · ${escapeExpenseText(info.paymentMethodLabel)}</p>
+            const summaryFooterHtml = isBL
+                ? `
+                    <div class="space-y-5 pt-2">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-xl border border-slate-200 bg-slate-50 p-4 text-xs">
+                            <div class="space-y-1">
+                                <div class="font-bold text-slate-800 uppercase tracking-wider text-[10px]">Dispatch Summary</div>
+                                <div class="text-slate-600">${ctx.items.length} line item(s) · Total Quantity: <span class="font-mono font-bold text-slate-900">${formatQtyValue(ctx.totalUnits)}</span> unit(s)</div>
+                                ${ctx.notes ? `<div class="text-slate-600"><span class="font-semibold">Notes:</span> ${escapeExpenseText(ctx.notes)}</div>` : ''}
+                            </div>
+                            ${showBlPrices ? `
+                                <div class="sm:text-right">
+                                    <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Order Value (DH)</div>
+                                    <div class="text-lg font-mono font-extrabold tabular-nums text-slate-900">${formatDH(ctx.total)}</div>
+                                </div>
+                            ` : ''}
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                            <div class="rounded-xl border border-dashed border-slate-300 p-4 min-h-[96px] flex flex-col justify-between">
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Dispatcher / Warehouse Signature</span>
+                                <span class="text-[11px] text-slate-400">Name, Date &amp; Stamp</span>
+                            </div>
+                            <div class="rounded-xl border border-dashed border-slate-300 p-4 min-h-[96px] flex flex-col justify-between">
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Client Receipt Confirmation (Accusé de Réception)</span>
+                                <span class="text-[11px] text-slate-400">Received in good condition · Signature &amp; Stamp</span>
+                            </div>
+                        </div>
                     </div>
-                    <div class="sm:text-right space-y-1">
-                        <div class="text-xs text-slate-500 uppercase font-semibold">${isReturn ? 'Credit Note Reference' : 'Invoice Reference'}</div>
-                        <div class="text-base font-mono font-bold text-slate-900">${escapeExpenseText(invoiceRef)}</div>
-                        <div class="text-xs font-mono text-slate-500">${escapeExpenseText(formattedDate)}</div>
-                        ${info.dueDate && !isReturn ? `<div class="text-xs font-mono font-semibold text-red-600">Due Date: ${escapeExpenseText(info.dueDate)}</div>` : ''}
+                  `
+                : `
+                    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pt-2">
+                        <div class="text-xs text-slate-500 max-w-sm space-y-1.5">
+                            ${ctx.notes ? `<p><span class="font-semibold text-slate-700">Notes:</span> ${escapeExpenseText(ctx.notes)}</p>` : '<p>Thank you for your business.</p>'}
+                            <p class="text-[11px] text-slate-400">Payment Method: <span class="font-semibold text-slate-600">${escapeExpenseText(ctx.paymentMethodLabel)}</span></p>
+                        </div>
+                        <div class="w-full sm:w-80 rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-2 text-sm">
+                            ${ctx.items.length > 1 || ctx.discount > 0 ? `<div class="flex justify-between text-slate-600 text-xs"><span>Gross Subtotal</span><span class="font-mono font-semibold tabular-nums">${formatDH(ctx.subtotal)}</span></div>` : ''}
+                            ${ctx.discount > 0 ? `<div class="flex justify-between text-amber-700 text-xs"><span>Discount</span><span class="font-mono font-bold tabular-nums">-${formatDH(ctx.discount)}</span></div>` : ''}
+                            <div class="flex justify-between text-slate-800 font-bold">
+                                <span>${ctx.isReturn ? 'Refund Total' : 'Net Total (DH)'}</span>
+                                <span class="font-mono font-extrabold tabular-nums ${ctx.isReturn ? 'text-red-600' : 'text-slate-900'}">${ctx.isReturn ? '-' : ''}${formatDH(ctx.total)}</span>
+                            </div>
+                            ${ctx.isReturn ? '' : `
+                                <div class="flex justify-between text-emerald-700 text-xs">
+                                    <span>Amount Paid</span>
+                                    <span class="font-mono font-bold tabular-nums">${formatDH(ctx.amountPaid)}</span>
+                                </div>
+                                <div class="flex justify-between pt-2 border-t border-slate-200 text-base font-extrabold ${ctx.remainingDebt > 0.005 ? 'text-red-600' : 'text-slate-900'}">
+                                    <span>Remaining Balance</span>
+                                    <span class="font-mono tabular-nums">${formatDH(ctx.remainingDebt)}</span>
+                                </div>
+                            `}
+                        </div>
+                    </div>
+                  `;
+
+            sheetEl.innerHTML = `
+                <!-- A4 Top Accent Bar & Company Header -->
+                <div class="border-t-4 border-blue-600 pt-4 flex flex-col sm:flex-row sm:items-start justify-between gap-4 border-b border-slate-200 pb-5">
+                    <div class="space-y-1.5 min-w-0 flex-1">
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-[0.16em] ${isBL ? 'bg-sky-50 text-sky-800 border border-sky-200' : 'bg-blue-50 text-blue-800 border border-blue-200'}">${docLabels.badge}</span>
+                        <h4 class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900">${escapeExpenseText(meta.companyName)}</h4>
+                        <div class="flex flex-wrap items-center gap-1.5 pt-0.5">${companyFiscalChips}</div>
+                        ${(meta.companyAddress || meta.companyPhone) ? `<p class="text-xs text-slate-600 pt-0.5">${escapeExpenseText([meta.companyAddress, meta.companyPhone].filter(Boolean).join(' · '))}</p>` : ''}
+                    </div>
+                    <div class="sm:text-right space-y-1 shrink-0">
+                        <div class="text-[11px] text-slate-500 uppercase font-bold tracking-wider">${docLabels.refLabel}</div>
+                        <div class="text-base sm:text-lg font-mono font-extrabold text-slate-900">${escapeExpenseText(docLabels.docRef)}</div>
+                        <div class="text-xs font-mono text-slate-500">${escapeExpenseText(ctx.formattedDate)}</div>
+                        ${ctx.dueDate && !ctx.isReturn && !isBL ? `<div class="text-xs font-mono font-semibold text-red-600">Due Date: ${escapeExpenseText(ctx.dueDate)}</div>` : ''}
                         <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${statusPillClass}">${statusText}</span>
                     </div>
                 </div>
 
+                <!-- Two-Column Seller & Client Details -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-slate-50 rounded-xl border border-slate-200 p-4 text-xs">
-                    <div>
-                        <p class="uppercase font-bold tracking-wider text-slate-400 text-[10px]">${isReturn ? 'Returned By (Client)' : 'Billed To (Client)'}</p>
-                        <p class="text-sm font-bold text-slate-900 mt-1">${escapeExpenseText(clientName)}</p>
-                        <p class="font-mono text-slate-600 mt-0.5">${escapeExpenseText(info.clientPhone || 'Phone not provided')}</p>
+                    <div class="space-y-1">
+                        <p class="uppercase font-bold tracking-wider text-slate-400 text-[10px]">${ctx.isReturn ? 'Returned By (Client)' : (isBL ? 'Deliver To (Client)' : 'Billed To (Client)')}</p>
+                        <p class="text-sm font-bold text-slate-900">${escapeExpenseText(ctx.clientName)}</p>
+                        ${ctx.clientIce ? `<p class="font-mono font-semibold text-blue-800">Client ICE: ${escapeExpenseText(ctx.clientIce)}</p>` : ''}
+                        <p class="font-mono text-slate-600">${escapeExpenseText(ctx.clientPhone || 'Phone not provided')}</p>
+                        ${ctx.clientAddress ? `<p class="text-slate-600">${escapeExpenseText(ctx.clientAddress)}</p>` : ''}
                     </div>
-                    <div class="sm:text-right">
+                    <div class="sm:text-right space-y-1">
                         <p class="uppercase font-bold tracking-wider text-slate-400 text-[10px]">Issued By</p>
-                        <p class="text-sm font-semibold text-slate-900 mt-1">${escapeExpenseText(companyName)}</p>
-                        <p class="font-mono text-slate-500 mt-0.5 truncate">${escapeExpenseText(currentUser || 'Authorized Staff')}</p>
+                        <p class="text-sm font-bold text-slate-900">${escapeExpenseText(meta.companyName)}</p>
+                        ${meta.companyIce ? `<p class="font-mono text-slate-700">ICE: ${escapeExpenseText(meta.companyIce)}</p>` : ''}
+                        ${meta.companyRc ? `<p class="font-mono text-slate-500">${escapeExpenseText(meta.companyRc)}</p>` : ''}
+                        <p class="font-mono text-slate-500 truncate">${escapeExpenseText(currentUser || 'Authorized Staff')}</p>
                     </div>
                 </div>
 
+                <!-- Itemized A4 Product Table -->
                 <div class="overflow-x-auto rounded-xl border border-slate-200">
                     <table class="w-full text-left border-collapse text-sm">
                         <thead>
-                            <tr class="bg-slate-50 border-b border-slate-200 text-slate-600 text-xs uppercase tracking-wider font-semibold">
-                                <th class="px-4 py-3">Item / Product</th>
-                                <th class="px-4 py-3 text-right">Qty</th>
-                                <th class="px-4 py-3 text-right">Unit Price</th>
-                                <th class="px-4 py-3 text-right">Subtotal (DH)</th>
+                            <tr class="bg-slate-50 border-b border-slate-200 text-slate-600 text-[11px] uppercase tracking-wider font-bold">
+                                <th class="px-3 py-3 text-center w-10">#</th>
+                                <th class="px-3 py-3">SKU</th>
+                                <th class="px-3 py-3">Designation / Product</th>
+                                <th class="px-3 py-3 text-right">Quantity</th>
+                                ${showBlPrices ? `
+                                    <th class="px-3 py-3 text-right">Unit Price</th>
+                                    <th class="px-3 py-3 text-right">Subtotal (DH)</th>
+                                ` : `
+                                    <th class="px-3 py-3 text-center">Control</th>
+                                `}
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-slate-100">
-                            <tr>
-                                <td class="px-4 py-3.5 font-semibold text-slate-900">${escapeExpenseText(formatTitleCase(mov.productName))}${escapeExpenseText(tierTag)}</td>
-                                <td class="px-4 py-3.5 text-right font-mono tabular-nums text-slate-700">${formatQtyValue(qty)} ${escapeExpenseText(mov.unitType || '')}</td>
-                                <td class="px-4 py-3.5 text-right font-mono tabular-nums text-slate-700">${formatDH(unitPrice)}</td>
-                                <td class="px-4 py-3.5 text-right font-mono tabular-nums font-bold text-slate-900">${formatDH(subtotal)}</td>
-                            </tr>
+                            ${itemsRowsHtml}
                         </tbody>
                     </table>
                 </div>
 
-                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pt-2">
-                    <div class="text-xs text-slate-500 max-w-xs">
-                        ${mov.notes ? `<p><span class="font-semibold text-slate-700">Notes:</span> ${escapeExpenseText(mov.notes)}</p>` : '<p>Thank you for your business.</p>'}
-                    </div>
-                    <div class="w-full sm:w-72 rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-2 text-sm">
-                        ${info.discount > 0 ? `<div class="flex justify-between text-amber-700"><span>Discount</span><span class="font-mono font-bold tabular-nums">-${formatDH(info.discount)}</span></div>` : ''}
-                        <div class="flex justify-between text-slate-600">
-                            <span>${isReturn ? 'Refund Total' : 'Invoice Total'}</span>
-                            <span class="font-mono font-bold tabular-nums ${isReturn ? 'text-red-600' : 'text-slate-900'}">${isReturn ? '-' : ''}${formatDH(info.total)}</span>
-                        </div>
-                        ${isReturn ? '' : `
-                            <div class="flex justify-between text-emerald-700">
-                                <span>Amount Paid</span>
-                                <span class="font-mono font-bold tabular-nums">${formatDH(info.amountPaid)}</span>
-                            </div>
-                            <div class="flex justify-between pt-2 border-t border-slate-200 text-base font-extrabold ${info.remainingDebt > 0.005 ? 'text-red-600' : 'text-slate-900'}">
-                                <span>Remaining Balance</span>
-                                <span class="font-mono tabular-nums">${formatDH(info.remainingDebt)}</span>
-                            </div>
-                        `}
-                    </div>
-                </div>
-
+                ${summaryFooterHtml}
                 ${historyRowsHtml}
-            `;
 
+                <!-- Commercial Fiscal Footer -->
+                <div class="pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 text-[10px] text-slate-500">
+                    <span>${escapeExpenseText(meta.companyName)}${meta.companyIce ? ` · ICE: ${escapeExpenseText(meta.companyIce)}` : ''}${meta.companyRc ? ` · ${escapeExpenseText(meta.companyRc)}` : ''}</span>
+                    <span class="font-mono">${escapeExpenseText(docLabels.docRef)} · ${escapeExpenseText(ctx.dateOnly)}</span>
+                </div>
+            `;
+        }
+
+        function openInvoiceModal(index, defaultDocType = 'facture') {
+            const ctx = buildInvoiceContextFromIndex(index);
+            const modalEl = document.getElementById('invoice-modal');
+            if (!ctx || !modalEl) return;
+
+            activeInvoiceContext = ctx;
+            activeInvoiceDocType = ctx.isReturn ? 'facture' : (defaultDocType === 'bl' ? 'bl' : 'facture');
+
+            const iceInput = document.getElementById('invoice-client-ice-input');
+            const addrInput = document.getElementById('invoice-client-address-input');
+            if (iceInput) iceInput.value = ctx.clientIce || '';
+            if (addrInput) addrInput.value = ctx.clientAddress || '';
+
+            updateInvoiceDocTypeButtonsUI();
+            renderInvoiceModalSheet();
             openAnimatedModal(modalEl);
-            lucide.createIcons();
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function openOrderInvoiceModal(orderRef, defaultDocType = 'facture') {
+            const targetRef = String(orderRef || '').trim().toUpperCase();
+            if (!targetRef) return;
+            const idx = appData.movements.findIndex(m =>
+                (m.type === 'out' || m.type === 'return')
+                && String(m.invoiceRef || '').trim().toUpperCase() === targetRef
+            );
+            if (idx === -1) {
+                showAppNotification('Unable to locate this order for A4 printing.', 'error');
+                return;
+            }
+            openInvoiceModal(idx, defaultDocType);
         }
 
         function closeInvoiceModal() {
@@ -9394,6 +9773,172 @@
                 window.print();
                 setTimeout(cleanup, 1500);
             }, 60);
+        }
+
+        function exportInvoiceModalPdf() {
+            const ctx = activeInvoiceContext;
+            if (!ctx) return;
+            if (!window.jspdf || !window.jspdf.jsPDF) {
+                showAppNotification('PDF generator unavailable — using Print A4 instead.', 'info');
+                printInvoiceModal();
+                return;
+            }
+            try {
+                const { jsPDF } = window.jspdf;
+                const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+                const meta = getPdfCompanyMeta();
+                const isBL = !ctx.isReturn && activeInvoiceDocType === 'bl';
+                const showBlPrices = !isBL || activeInvoiceShowBlPrices;
+                const docLabels = getActiveInvoiceDocumentTitleAndRef(ctx);
+
+                // Top Brand Accent Bar
+                doc.setFillColor(37, 99, 235);
+                doc.rect(14, 12, 182, 2.2, 'F');
+
+                doc.setFont('helvetica', 'bold');
+                doc.setFontSize(8.5);
+                doc.setTextColor(37, 99, 235);
+                doc.text(pdfSafeText(docLabels.badge), 14, 20);
+
+                doc.setFontSize(16);
+                doc.setTextColor(15, 23, 42);
+                doc.text(pdfSafeText(meta.companyName), 14, 27);
+
+                doc.setFont('helvetica', 'normal');
+                doc.setFontSize(8.5);
+                doc.setTextColor(71, 85, 105);
+                let leftY = 32.5;
+                const fiscalParts = [
+                    meta.companyIce ? `ICE: ${meta.companyIce}` : 'ICE: Not configured',
+                    meta.companyRc || ''
+                ].filter(Boolean);
+                doc.text(pdfSafeText(fiscalParts.join('  |  ')), 14, leftY);
+                leftY += 4.5;
+                if (meta.companyAddress || meta.companyPhone) {
+                    doc.text(pdfSafeText([meta.companyAddress, meta.companyPhone].filter(Boolean).join('  |  ')), 14, leftY);
+                    leftY += 4.5;
+                }
+
+                // Right Document Number & Date
+                doc.setFont('helvetica', 'bold');
+                doc.setFontSize(12);
+                doc.setTextColor(15, 23, 42);
+                doc.text(pdfSafeText(docLabels.docRef), 196, 22, { align: 'right' });
+                doc.setFont('helvetica', 'normal');
+                doc.setFontSize(8.5);
+                doc.setTextColor(100, 116, 139);
+                doc.text(pdfSafeText(ctx.formattedDate), 196, 27.5, { align: 'right' });
+                if (ctx.dueDate && !ctx.isReturn && !isBL) {
+                    doc.setTextColor(220, 38, 38);
+                    doc.text(pdfSafeText(`Due: ${ctx.dueDate}`), 196, 32.5, { align: 'right' });
+                }
+
+                const boxY = Math.max(leftY + 3, 41);
+                doc.setFillColor(248, 250, 252);
+                doc.setDrawColor(226, 232, 240);
+                doc.roundedRect(14, boxY, 182, 24, 2, 2, 'FD');
+
+                doc.setFont('helvetica', 'bold');
+                doc.setFontSize(7.5);
+                doc.setTextColor(100, 116, 139);
+                doc.text(pdfSafeText(isBL ? 'DELIVER TO (CLIENT)' : 'BILLED TO (CLIENT)'), 18, boxY + 5.5);
+                doc.text('ISSUED BY', 192, boxY + 5.5, { align: 'right' });
+
+                doc.setFontSize(10);
+                doc.setTextColor(15, 23, 42);
+                doc.text(pdfSafeText(ctx.clientName), 18, boxY + 11);
+                doc.text(pdfSafeText(meta.companyName), 192, boxY + 11, { align: 'right' });
+
+                doc.setFont('helvetica', 'normal');
+                doc.setFontSize(8);
+                doc.setTextColor(71, 85, 105);
+                const clientMetaLine = [
+                    ctx.clientIce ? `ICE: ${ctx.clientIce}` : '',
+                    ctx.clientPhone || ''
+                ].filter(Boolean).join('  |  ') || 'No contact specified';
+                doc.text(pdfSafeText(clientMetaLine), 18, boxY + 16);
+                if (ctx.clientAddress) {
+                    doc.text(pdfSafeText(ctx.clientAddress), 18, boxY + 20.5);
+                }
+                doc.text(pdfSafeText(meta.companyIce ? `ICE: ${meta.companyIce}` : (currentUser || '')), 192, boxY + 16, { align: 'right' });
+
+                const headCols = showBlPrices
+                    ? [['#', 'SKU', 'Designation / Product', 'Quantity', 'Unit Price', 'Subtotal (DH)']]
+                    : [['#', 'SKU', 'Designation / Product', 'Quantity', 'Control']];
+                const bodyRows = ctx.items.map((it, idx) => showBlPrices
+                    ? [
+                        String(idx + 1),
+                        pdfSafeText(it.sku || '-'),
+                        pdfSafeText(it.productName),
+                        pdfSafeText(`${formatQtyValue(it.qty)} ${it.unitType}`),
+                        pdfSafeText(formatDH(it.unitPrice)),
+                        pdfSafeText(formatDH(it.lineSubtotal))
+                    ]
+                    : [
+                        String(idx + 1),
+                        pdfSafeText(it.sku || '-'),
+                        pdfSafeText(it.productName),
+                        pdfSafeText(`${formatQtyValue(it.qty)} ${it.unitType}`),
+                        '[  ] Verified'
+                    ]);
+
+                doc.autoTable({
+                    startY: boxY + 29,
+                    head: headCols,
+                    body: bodyRows,
+                    theme: 'grid',
+                    headStyles: { fillColor: [15, 23, 42], textColor: [255, 255, 255], fontSize: 8.5 },
+                    styles: { fontSize: 8.5, cellPadding: 2.8, textColor: [15, 23, 42] },
+                    columnStyles: showBlPrices
+                        ? { 0: { halign: 'center', cellWidth: 10 }, 3: { halign: 'right' }, 4: { halign: 'right' }, 5: { halign: 'right', fontStyle: 'bold' } }
+                        : { 0: { halign: 'center', cellWidth: 10 }, 3: { halign: 'right' }, 4: { halign: 'center' } }
+                });
+
+                let curY = (doc.lastAutoTable?.finalY || boxY + 60) + 8;
+                if (isBL) {
+                    doc.setFont('helvetica', 'bold');
+                    doc.setFontSize(9);
+                    doc.setTextColor(15, 23, 42);
+                    doc.text(pdfSafeText(`Dispatch Total: ${ctx.items.length} line(s) | ${formatQtyValue(ctx.totalUnits)} unit(s)${showBlPrices ? ` | Value: ${formatDH(ctx.total)}` : ''}`), 14, curY);
+                    curY += 8;
+                    doc.setDrawColor(148, 163, 184);
+                    doc.roundedRect(14, curY, 87, 24, 2, 2, 'S');
+                    doc.roundedRect(109, curY, 87, 24, 2, 2, 'S');
+                    doc.setFontSize(7.5);
+                    doc.setTextColor(100, 116, 139);
+                    doc.text('DISPATCHER / WAREHOUSE SIGNATURE', 18, curY + 5.5);
+                    doc.text('CLIENT RECEIPT & STAMP', 113, curY + 5.5);
+                } else {
+                    const summaryX = 122;
+                    doc.setFillColor(248, 250, 252);
+                    doc.setDrawColor(226, 232, 240);
+                    doc.roundedRect(summaryX, curY, 74, ctx.isReturn ? 18 : 29, 2, 2, 'FD');
+                    doc.setFont('helvetica', 'bold');
+                    doc.setFontSize(9.5);
+                    doc.setTextColor(15, 23, 42);
+                    doc.text(ctx.isReturn ? 'Refund Total' : 'Net Total (DH)', summaryX + 4, curY + 7);
+                    doc.text(pdfSafeText(`${ctx.isReturn ? '-' : ''}${formatDH(ctx.total)}`), 192, curY + 7, { align: 'right' });
+                    if (!ctx.isReturn) {
+                        doc.setFont('helvetica', 'normal');
+                        doc.setFontSize(8.5);
+                        doc.setTextColor(5, 150, 105);
+                        doc.text('Amount Paid', summaryX + 4, curY + 14.5);
+                        doc.text(pdfSafeText(formatDH(ctx.amountPaid)), 192, curY + 14.5, { align: 'right' });
+                        doc.setFont('helvetica', 'bold');
+                        doc.setTextColor(ctx.remainingDebt > 0.005 ? 220 : 15, ctx.remainingDebt > 0.005 ? 38 : 23, ctx.remainingDebt > 0.005 ? 38 : 42);
+                        doc.text('Remaining Balance', summaryX + 4, curY + 23);
+                        doc.text(pdfSafeText(formatDH(ctx.remainingDebt)), 192, curY + 23, { align: 'right' });
+                    }
+                }
+
+                drawPdfFooterAllPages(doc, meta, docLabels.docRef);
+                doc.save(`${docLabels.docRef}.pdf`);
+                showAppNotification(`${docLabels.docRef}.pdf downloaded.`, 'success');
+            } catch (err) {
+                console.error('A4 PDF export failed:', err);
+                showAppNotification('Unable to generate PDF directly — opening Print A4 dialog.', 'warning');
+                printInvoiceModal();
+            }
         }
 
         async function deleteMovement(index) {
@@ -10559,6 +11104,7 @@
             const meta = getPdfCompanyMeta();
             const lines = [
                 { align: 'center', bold: true, text: sanitizeEscPosText(meta.companyName) || 'ENTERPRISE-ERP' },
+                ...(meta.companyIce ? [{ align: 'center', bold: false, text: sanitizeEscPosText(`ICE: ${meta.companyIce}`) }] : []),
                 { align: 'center', bold: false, text: 'SALES RECEIPT' },
                 { align: 'left', bold: false, text: sep },
                 { align: 'left', bold: false, text: padEscPosLine('Order #:', receipt.orderRef, cols) },
@@ -10642,6 +11188,7 @@
                 <div class="font-mono ${textSize} leading-snug text-black space-y-2">
                     <div class="text-center border-b border-dashed border-black pb-2">
                         <div class="font-extrabold text-sm tracking-tight uppercase">${escapeExpenseText(meta.companyName)}</div>
+                        ${meta.companyIce ? `<div class="text-[10px] font-bold mt-0.5">ICE: ${escapeExpenseText(meta.companyIce)}</div>` : ''}
                         <div class="text-[10px] font-bold uppercase tracking-wider mt-0.5">Thermal Sales Receipt · ${thermalPaperWidth}</div>
                     </div>
                     <div class="space-y-0.5 text-[10px] border-b border-dashed border-slate-400 pb-2">
@@ -11228,8 +11775,12 @@
                                 </div>
                                 <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 truncate">${escapeExpenseText(order.clientName)} · ${order.items.length} line(s) · Profit ${formatSignedDH(order.profit)}</div>
                             </div>
-                            <div class="flex items-center gap-2.5 shrink-0">
+                            <div class="flex flex-wrap items-center gap-2 shrink-0">
                                 <span class="font-mono font-bold tabular-nums text-[#0f172a] dark:text-white whitespace-nowrap">${formatDH(order.total)}</span>
+                                <button type="button" onclick="openOrderInvoiceModal('${escapeExpenseText(order.orderRef)}', 'facture')" class="h-8 px-2.5 rounded-lg text-xs font-semibold inline-flex items-center gap-1 whitespace-nowrap shrink-0 bg-blue-600/10 hover:bg-blue-600/20 text-blue-700 dark:text-sky-300 border border-blue-500/25 transition-colors active:scale-95" title="Print A4 Facture or Delivery Note with ICE">
+                                    <i data-lucide="file-text" class="w-3.5 h-3.5 shrink-0"></i>
+                                    <span>A4 / BL</span>
+                                </button>
                                 <button type="button" onclick="reprintPosOrder('${escapeExpenseText(order.orderRef)}')" class="h-8 px-2.5 rounded-lg text-xs font-semibold inline-flex items-center gap-1 whitespace-nowrap shrink-0 bg-slate-100 hover:bg-slate-200/70 text-[#0f172a] border border-slate-200/80 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-white dark:border-slate-700/60 transition-colors active:scale-95">
                                     <i data-lucide="printer" class="w-3.5 h-3.5 shrink-0"></i>
                                     <span>Reprint</span>
@@ -12598,6 +13149,12 @@
             submitEmployeePayout,
             exportEmployeesCsv,
             openInvoiceModal,
+            openOrderInvoiceModal,
+            setInvoiceDocType,
+            toggleInvoiceBlPrices,
+            refreshInvoicePreviewFromInputs,
+            saveInvoiceClientMeta,
+            exportInvoiceModalPdf,
             closeInvoiceModal,
             printInvoiceModal,
             setAnalyticsPeriod,
