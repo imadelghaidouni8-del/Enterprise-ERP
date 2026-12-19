@@ -66,16 +66,33 @@ function getSupabaseConfig(env = {}) {
   return { resolvedUrl, resolvedKey, serviceRoleKey };
 }
 
-function getGeminiApiKey(env = {}) {
+async function resolveGeminiApiKey(env = {}) {
+  const procEnv = (typeof globalThis !== 'undefined' && globalThis.process && globalThis.process.env)
+    ? globalThis.process.env
+    : {};
   const candidates = [
     env.GEMINI_API_KEY,
     env.VITE_GEMINI_API_KEY,
     env.GOOGLE_API_KEY,
-    env.GOOGLE_GEMINI_API_KEY
+    env.GOOGLE_GEMINI_API_KEY,
+    env.GOOGLE_AI_API_KEY,
+    env.GEMINI_KEY,
+    procEnv.GEMINI_API_KEY,
+    procEnv.VITE_GEMINI_API_KEY,
+    procEnv.GOOGLE_API_KEY,
+    procEnv.GOOGLE_GEMINI_API_KEY
   ];
   for (const raw of candidates) {
-    if (typeof raw !== 'string') continue;
-    const cleaned = raw.trim().replace(/^["']|["']$/g, '').trim();
+    let value = raw;
+    if (value && typeof value === 'object' && typeof value.get === 'function') {
+      try {
+        value = await value.get();
+      } catch {
+        continue;
+      }
+    }
+    if (typeof value !== 'string') continue;
+    const cleaned = value.trim().replace(/^["']|["']$/g, '').trim();
     if (cleaned) return cleaned;
   }
   return '';
@@ -204,11 +221,11 @@ export async function handleAiAdvisor(request, env) {
     return jsonResponse({ error: 'Please sign in to your Enterprise-ERP account to use the AI Advisor.' }, 401);
   }
 
-  const geminiApiKey = getGeminiApiKey(env);
+  const geminiApiKey = await resolveGeminiApiKey(env);
   if (!geminiApiKey) {
     return jsonResponse({
       errorCode: 'GEMINI_NOT_CONFIGURED',
-      error: 'Add GEMINI_API_KEY as a Secret in Cloudflare Workers > Settings > Variables & Secrets, then redeploy.'
+      error: 'No GEMINI_API_KEY secret was found on this Cloudflare Worker. Open Cloudflare Dashboard > Workers & Pages > your Worker > Settings > Variables and Secrets (NOT Build variables), add Secret named GEMINI_API_KEY with your Google AI Studio key (AIza...), and click Deploy.'
     }, 503);
   }
 
