@@ -2,7 +2,7 @@
 <html lang="en" class="dark">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Enterprise Business Management System</title>
     <meta name="description" content="Enterprise-ERP Workspace for inventory, stock movements, client credits, and live DH profit analytics.">
     <meta name="theme-color" content="#0f172a">
@@ -69,6 +69,12 @@
         html {
             color-scheme: light;
         }
+        html, body {
+            overflow-x: hidden;
+            width: 100%;
+            max-width: 100vw;
+            position: relative;
+        }
         html.dark {
             color-scheme: dark;
         }
@@ -92,6 +98,12 @@
             @page {
                 size: auto;
                 margin: 10mm;
+            }
+            html, body {
+                overflow: visible !important;
+                width: auto !important;
+                max-width: none !important;
+                position: static !important;
             }
             body {
                 display: block !important;
@@ -586,15 +598,23 @@
         }
     </style>
 </head>
-<body class="text-[#0f172a] dark:text-white min-h-screen md:h-screen flex flex-col md:flex-row md:p-6 md:gap-5 md:overflow-hidden overflow-x-clip font-sans antialiased transition-colors duration-300">
+<body class="text-[#0f172a] dark:text-white min-h-screen md:h-screen w-full max-w-full flex flex-col md:flex-row md:p-6 md:gap-5 md:overflow-hidden overflow-x-hidden font-sans antialiased transition-colors duration-300">
 
     <!-- Luxury Branded Entrance Sequence (1.2s Curtain Reveal) -->
     <div id="erp-entrance-curtain" aria-hidden="true" class="erp-curtain no-print fixed inset-0 z-[100] flex flex-col items-center justify-center">
         <div class="erp-curtain-logo relative flex flex-col items-center">
-            <div class="relative overflow-hidden rounded-3xl p-2">
-                <div class="pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 erp-curtain-sweep z-10" style="background: linear-gradient(105deg, transparent 0%, rgba(56, 189, 248, 0.32) 48%, rgba(255, 255, 255, 0.4) 55%, transparent 100%);"></div>
-                <img src="/logo.png" alt="Enterprise-ERP logo" class="relative w-36 h-36 sm:w-44 sm:h-44 rounded-2xl object-cover border border-slate-700/60 shadow-[0_12px_32px_rgba(37,99,235,0.35)]" />
-            </div>
+            <svg class="relative w-32 h-32 sm:w-40 sm:h-40 overflow-visible" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Enterprise-ERP logo" style="filter: drop-shadow(0 0 22px rgba(56, 189, 248, 0.55)) drop-shadow(0 0 44px rgba(59, 130, 246, 0.35));">
+                <defs>
+                    <linearGradient id="erp-splash-tower-grad-app" x1="8" y1="6" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#38bdf8"/>
+                        <stop offset="100%" stop-color="#3b82f6"/>
+                    </linearGradient>
+                </defs>
+                <path d="M12.5 55V16.8L32 8V55" stroke="url(#erp-splash-tower-grad-app)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M32 22.2L51.5 29.4V55" stroke="url(#erp-splash-tower-grad-app)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M19.5 24H25.5M19.5 32H25.5M19.5 40H25.5M38.5 34.5H44.5M38.5 42.5H44.5" stroke="#38bdf8" stroke-width="3.2" stroke-linecap="round"/>
+                <path d="M8 55H56" stroke="url(#erp-splash-tower-grad-app)" stroke-width="3.4" stroke-linecap="round"/>
+            </svg>
         </div>
     </div>
     <script>
@@ -779,9 +799,9 @@
     </aside>
 
     <!-- Main Content Area (Harmonized Executive Frosted Glass Shell) -->
-    <main aria-label="Enterprise ERP workspace" class="relative flex-1 min-w-0 flex flex-col md:h-full md:overflow-hidden smoked-glass-card bg-white/95 dark:bg-slate-900/75 dark:backdrop-blur-2xl md:border md:border-slate-200/80 md:dark:border-slate-700/60 md:rounded-2xl shadow-sm dark:shadow-2xl transition-colors duration-300">
+    <main aria-label="Enterprise ERP workspace" class="relative flex-1 min-w-0 w-full max-w-full overflow-x-hidden flex flex-col md:h-full md:overflow-hidden smoked-glass-card bg-white/95 dark:bg-slate-900/75 dark:backdrop-blur-2xl md:border md:border-slate-200/80 md:dark:border-slate-700/60 md:rounded-2xl shadow-sm dark:shadow-2xl transition-colors duration-300">
         <!-- Top Header with Linear-Style Breadcrumb -->
-        <header class="shrink-0 sticky md:static top-0 z-30 bg-white dark:bg-slate-900/85 backdrop-blur-xl border-b border-slate-200/80 dark:border-slate-700/60 flex flex-wrap items-center justify-between gap-4 px-5 sm:px-6 py-3.5 no-print">
+        <header class="shrink-0 sticky top-0 z-30 bg-white dark:bg-slate-900/85 backdrop-blur-xl border-b border-slate-200/80 dark:border-slate-700/60 flex flex-wrap items-center justify-between gap-4 px-5 sm:px-6 py-3.5 no-print">
             <div class="flex items-center gap-3 flex-1 min-w-0">
                 <button id="mobile-menu-btn" type="button" onclick="toggleMobileSidebar(true)" class="md:hidden h-9 w-9 rounded-xl inline-flex items-center justify-center border border-slate-200/80 dark:border-slate-700/60 bg-slate-50 dark:bg-white/[0.06] text-[#0f172a] dark:text-white hover:bg-slate-100 dark:hover:bg-white/10 transition-colors shrink-0" aria-label="Open navigation menu" aria-expanded="false">
                     <i data-lucide="menu" class="w-5 h-5" aria-hidden="true"></i>
@@ -805,7 +825,7 @@
         </header>
 
         <!-- Views Container -->
-        <div class="relative z-10 p-5 sm:p-6 space-y-5 min-w-0 flex-1 md:min-h-0 md:overflow-y-auto" id="main-content-area">
+        <div class="relative z-10 p-5 sm:p-6 space-y-5 min-w-0 w-full max-w-full overflow-x-hidden flex-1 md:min-h-0 md:overflow-y-auto" id="main-content-area">
             <div id="app-loading-banner" class="hidden no-print rounded-2xl border border-blue-500/30 bg-blue-500/10 px-4 py-3 text-sm font-medium text-blue-700 dark:text-sky-300 flex items-center gap-3">
                 <i data-lucide="loader-2" class="w-4 h-4 animate-spin shrink-0"></i>
                 <span>Syncing saved records from Supabase...</span>
@@ -895,7 +915,7 @@
                             <span class="inline-flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500 dark:bg-emerald-400 inline-block"></span> Net Profit (DH)</span>
                         </div>
 
-                        <div id="profit-comparison-chart" class="flex min-h-60 flex-1 items-end gap-3 sm:gap-5 overflow-x-auto pb-1 pt-2"></div>
+                        <div id="profit-comparison-chart" class="flex min-h-60 w-full max-w-full min-w-0 flex-1 items-end gap-3 sm:gap-5 overflow-x-auto pb-1 pt-2"></div>
                     </section>
 
                     <section class="erp-enter erp-delay-5 smoked-glass-card bg-white border border-slate-200/80 border-t-2 border-t-amber-500/80 shadow-sm dark:bg-slate-900/75 dark:backdrop-blur-2xl dark:border-slate-700/60 dark:border-t-amber-500/80 dark:shadow-2xl p-5 sm:p-6 rounded-2xl flex flex-col justify-between gap-4">
@@ -1076,8 +1096,9 @@
                         </div>
                     </div>
 
-                    <div class="overflow-x-auto rounded-2xl border border-slate-200/80 dark:border-slate-700/60">
-                        <table class="w-full text-left border-collapse">
+                    <div class="w-full overflow-x-auto -mx-2 px-2">
+                        <div class="min-w-[600px] rounded-2xl border border-slate-200/80 dark:border-slate-700/60 overflow-hidden">
+                            <table class="w-full min-w-[600px] text-left border-collapse">
                             <thead>
                                 <tr class="bg-slate-50 dark:bg-slate-950/50 border-b border-slate-200/80 dark:border-slate-700/60 text-slate-500 dark:text-slate-400 text-xs uppercase tracking-wider font-semibold whitespace-nowrap">
                                     <th class="px-5 py-3.5">Product &amp; Alerts</th>
@@ -1090,7 +1111,8 @@
                                 </tr>
                             </thead>
                             <tbody id="inventory-table-body" class="divide-y divide-slate-200/70 dark:divide-slate-700/60 text-sm"></tbody>
-                        </table>
+                            </table>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -1159,8 +1181,9 @@
                         </div>
                     </div>
 
-                    <div class="overflow-x-auto rounded-2xl border border-slate-200/80 dark:border-slate-700/60">
-                        <table class="w-full text-left border-collapse">
+                    <div class="w-full overflow-x-auto -mx-2 px-2">
+                        <div class="min-w-[600px] rounded-2xl border border-slate-200/80 dark:border-slate-700/60 overflow-hidden">
+                            <table class="w-full min-w-[600px] text-left border-collapse">
                             <thead>
                                 <tr class="bg-slate-50 dark:bg-slate-950/50 border-b border-slate-200/80 dark:border-slate-700/60 text-slate-500 dark:text-slate-400 text-xs uppercase tracking-wider font-semibold whitespace-nowrap">
                                     <th class="px-5 py-3.5">Timestamp</th>
@@ -1177,7 +1200,8 @@
                                 </tr>
                             </thead>
                             <tbody id="movements-table-body" class="divide-y divide-slate-200/70 dark:divide-slate-700/60 text-sm"></tbody>
-                        </table>
+                            </table>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -1483,8 +1507,9 @@
                         </div>
                     </div>
 
-                    <div class="overflow-x-auto rounded-2xl border border-slate-200/80 dark:border-slate-700/60">
-                        <table class="w-full text-left border-collapse">
+                    <div class="w-full overflow-x-auto -mx-2 px-2">
+                        <div class="min-w-[600px] rounded-2xl border border-slate-200/80 dark:border-slate-700/60 overflow-hidden">
+                            <table class="w-full min-w-[600px] text-left border-collapse">
                             <thead>
                                 <tr class="bg-slate-50 dark:bg-slate-950/50 border-b border-slate-200/80 dark:border-slate-700/60 text-slate-500 dark:text-slate-400 text-xs uppercase tracking-wider font-semibold whitespace-nowrap">
                                     <th class="px-5 py-3.5">Client &amp; Phone</th>
@@ -1498,7 +1523,8 @@
                                 </tr>
                             </thead>
                             <tbody id="credits-table-body" class="divide-y divide-slate-200/70 dark:divide-slate-700/60 text-sm"></tbody>
-                        </table>
+                            </table>
+                        </div>
                     </div>
                 </div>
 
@@ -1576,8 +1602,9 @@
                         </div>
                     </div>
 
-                    <div class="overflow-x-auto rounded-2xl border border-slate-200/80 dark:border-slate-700/60">
-                        <table class="w-full text-left border-collapse">
+                    <div class="w-full overflow-x-auto -mx-2 px-2">
+                        <div class="min-w-[600px] rounded-2xl border border-slate-200/80 dark:border-slate-700/60 overflow-hidden">
+                            <table class="w-full min-w-[600px] text-left border-collapse">
                             <thead>
                                 <tr class="bg-slate-50 dark:bg-slate-950/50 border-b border-slate-200/80 dark:border-slate-700/60 text-slate-500 dark:text-slate-400 text-xs uppercase tracking-wider font-semibold whitespace-nowrap">
                                     <th class="px-5 py-3.5">Supplier &amp; Phone</th>
@@ -1591,7 +1618,8 @@
                                 </tr>
                             </thead>
                             <tbody id="suppliers-table-body" class="divide-y divide-slate-200/70 dark:divide-slate-700/60 text-sm"></tbody>
-                        </table>
+                            </table>
+                        </div>
                     </div>
                 </div>
 
@@ -1646,7 +1674,7 @@
                     </section>
                     <section class="erp-enter erp-delay-5 smoked-glass-card bg-white border border-slate-200/80 shadow-sm dark:bg-slate-900/75 dark:backdrop-blur-2xl dark:border-slate-700/60 dark:shadow-2xl p-5 sm:p-6 rounded-2xl flex flex-col justify-between gap-4">
                         <h4 class="font-bold text-[#0f172a] dark:text-white text-base leading-snug">Monthly Expenses</h4>
-                        <div id="expense-monthly-chart" class="flex min-h-48 flex-1 items-end gap-2 sm:gap-4 overflow-x-auto pb-1"></div>
+                        <div id="expense-monthly-chart" class="flex min-h-48 w-full max-w-full min-w-0 flex-1 items-end gap-2 sm:gap-4 overflow-x-auto pb-1"></div>
                     </section>
                 </div>
 
@@ -1687,8 +1715,9 @@
                             </div>
                         </div>
                     </div>
-                    <div class="overflow-x-auto rounded-2xl border border-slate-200/80 dark:border-slate-700/60">
-                        <table class="w-full text-left border-collapse">
+                    <div class="w-full overflow-x-auto -mx-2 px-2">
+                        <div class="min-w-[600px] rounded-2xl border border-slate-200/80 dark:border-slate-700/60 overflow-hidden">
+                            <table class="w-full min-w-[600px] text-left border-collapse">
                             <thead>
                                 <tr class="bg-slate-50 dark:bg-slate-950/50 border-b border-slate-200/80 dark:border-slate-700/60 text-slate-500 dark:text-slate-400 text-xs uppercase tracking-wider font-semibold whitespace-nowrap">
                                     <th class="px-5 py-3.5">Date</th>
@@ -1700,7 +1729,8 @@
                                 </tr>
                             </thead>
                             <tbody id="expenses-table-body" class="divide-y divide-slate-200/70 dark:divide-slate-700/60 text-sm"></tbody>
-                        </table>
+                            </table>
+                        </div>
                     </div>
                     <div id="expense-empty-state" class="hidden py-8 text-center">
                         <div class="max-w-sm mx-auto space-y-3">
@@ -1791,8 +1821,9 @@
                         </div>
                     </div>
 
-                    <div class="overflow-x-auto rounded-2xl border border-slate-200/80 dark:border-slate-700/60">
-                        <table class="w-full text-left border-collapse">
+                    <div class="w-full overflow-x-auto -mx-2 px-2">
+                        <div class="min-w-[600px] rounded-2xl border border-slate-200/80 dark:border-slate-700/60 overflow-hidden">
+                            <table class="w-full min-w-[600px] text-left border-collapse">
                             <thead>
                                 <tr class="bg-slate-50 dark:bg-slate-950/50 border-b border-slate-200/80 dark:border-slate-700/60 text-slate-500 dark:text-slate-400 text-xs uppercase tracking-wider font-semibold whitespace-nowrap">
                                     <th class="px-5 py-3.5">Employee</th>
@@ -1805,7 +1836,8 @@
                                 </tr>
                             </thead>
                             <tbody id="employees-table-body" class="divide-y divide-slate-200/70 dark:divide-slate-700/60 text-sm"></tbody>
-                        </table>
+                            </table>
+                        </div>
                     </div>
                 </section>
 
@@ -1872,8 +1904,9 @@
                                     <i data-lucide="plus" class="w-4 h-4 shrink-0"></i> Add Branch
                                 </button>
                             </div>
-                            <div class="overflow-x-auto rounded-2xl border border-slate-200/80 dark:border-slate-700/60">
-                                <table class="w-full text-left border-collapse">
+                            <div class="w-full overflow-x-auto -mx-2 px-2">
+                                <div class="min-w-[600px] rounded-2xl border border-slate-200/80 dark:border-slate-700/60 overflow-hidden">
+                                    <table class="w-full min-w-[600px] text-left border-collapse">
                                     <thead>
                                         <tr class="bg-slate-50 dark:bg-slate-950/50 border-b border-slate-200/80 dark:border-slate-700/60 text-slate-500 dark:text-slate-400 text-xs uppercase tracking-wider font-semibold whitespace-nowrap">
                                             <th class="px-5 py-3.5">Branch</th>
@@ -1883,7 +1916,8 @@
                                         </tr>
                                     </thead>
                                     <tbody id="branches-table-body" class="divide-y divide-slate-200/70 dark:divide-slate-700/60 text-sm"></tbody>
-                                </table>
+                                    </table>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -2084,8 +2118,9 @@
                         </div>
                     </div>
 
-                    <div class="overflow-x-auto rounded-2xl border border-slate-200/80 dark:border-slate-700/60">
-                        <table class="w-full text-left border-collapse">
+                    <div class="w-full overflow-x-auto -mx-2 px-2">
+                        <div class="min-w-[600px] rounded-2xl border border-slate-200/80 dark:border-slate-700/60 overflow-hidden">
+                            <table class="w-full min-w-[600px] text-left border-collapse">
                             <thead>
                                 <tr class="bg-slate-50 dark:bg-slate-950/50 border-b border-slate-200/80 dark:border-slate-700/60 text-slate-500 dark:text-slate-400 text-xs uppercase tracking-wider font-semibold whitespace-nowrap">
                                     <th class="px-5 py-3.5">Access Code</th>
@@ -2097,7 +2132,8 @@
                                 </tr>
                             </thead>
                             <tbody id="admin-codes-table-body" class="divide-y divide-slate-200/70 dark:divide-slate-700/60 text-sm"></tbody>
-                        </table>
+                            </table>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -2107,7 +2143,7 @@
 
     <!-- Professional Edit/Add Modal Overlay -->
     <div id="app-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" onclick="if (event.target === this) closeModal()" class="erp-modal-backdrop fixed inset-0 bg-slate-950/75 dark:bg-[#0f172a]/85 backdrop-blur-md hidden flex items-center justify-center z-50 p-4 overflow-y-auto">
-        <div class="erp-modal-dialog smoked-glass-card bg-white dark:bg-slate-900/95 rounded-2xl shadow-xl w-[95%] max-w-lg mx-auto p-6 max-h-[90vh] overflow-y-auto space-y-5 border border-slate-200/80 dark:border-slate-700/60">
+        <div class="erp-modal-dialog smoked-glass-card bg-white dark:bg-slate-900/95 rounded-2xl shadow-xl w-[92vw] max-w-lg mx-auto p-6 max-h-[90vh] overflow-y-auto space-y-5 border border-slate-200/80 dark:border-slate-700/60">
             <div class="flex justify-between items-center gap-3 border-b border-slate-200/80 dark:border-slate-700/60 pb-4">
                 <h3 id="modal-title" class="text-lg font-bold leading-snug text-[#0f172a] dark:text-white">Edit Entry</h3>
                 <button type="button" onclick="closeModal()" class="h-9 w-9 -mr-1.5 rounded-xl inline-flex items-center justify-center text-slate-500 hover:text-[#0f172a] hover:bg-slate-100 dark:text-slate-400 dark:hover:text-white dark:hover:bg-white/10 transition-colors active:scale-95" aria-label="Close modal"><i data-lucide="x" class="w-5 h-5" aria-hidden="true"></i></button>
@@ -2123,7 +2159,7 @@
 
     <!-- Stock-In / Stock-Out / Return Movement & Order Modal -->
     <div id="movement-modal" role="dialog" aria-modal="true" aria-labelledby="movement-modal-title" onclick="if (event.target === this) closeMovementModal()" class="erp-modal-backdrop fixed inset-0 bg-slate-950/75 dark:bg-[#0f172a]/85 backdrop-blur-md hidden flex items-center justify-center z-50 p-4 overflow-y-auto">
-        <div class="erp-modal-dialog smoked-glass-card bg-white dark:bg-slate-900/95 rounded-2xl shadow-xl w-[95%] max-w-lg mx-auto p-6 max-h-[90vh] overflow-y-auto space-y-5 border border-slate-200/80 dark:border-slate-700/60">
+        <div class="erp-modal-dialog smoked-glass-card bg-white dark:bg-slate-900/95 rounded-2xl shadow-xl w-[92vw] max-w-lg mx-auto p-6 max-h-[90vh] overflow-y-auto space-y-5 border border-slate-200/80 dark:border-slate-700/60">
             <div class="flex justify-between items-center gap-3 border-b border-slate-200/80 dark:border-slate-700/60 pb-4">
                 <h3 id="movement-modal-title" class="text-lg font-bold leading-snug text-[#0f172a] dark:text-white flex items-center gap-2">
                     <i id="movement-modal-icon" data-lucide="arrow-down-left" class="w-5 h-5 text-emerald-500"></i>
@@ -2244,7 +2280,7 @@
 
     <!-- Add / Edit Expense Modal -->
     <div id="expense-modal" role="dialog" aria-modal="true" aria-labelledby="expense-form-title" onclick="if (event.target === this) closeExpenseModal()" class="erp-modal-backdrop fixed inset-0 bg-slate-950/75 dark:bg-[#0f172a]/85 backdrop-blur-md hidden flex items-center justify-center z-50 p-4 overflow-y-auto">
-        <div class="erp-modal-dialog smoked-glass-card bg-white dark:bg-slate-900/95 rounded-2xl shadow-xl w-[95%] max-w-md mx-auto p-6 max-h-[90vh] overflow-y-auto space-y-5 border border-slate-200/80 dark:border-slate-700/60">
+        <div class="erp-modal-dialog smoked-glass-card bg-white dark:bg-slate-900/95 rounded-2xl shadow-xl w-[92vw] max-w-md mx-auto p-6 max-h-[90vh] overflow-y-auto space-y-5 border border-slate-200/80 dark:border-slate-700/60">
             <div class="flex justify-between items-center gap-3 border-b border-slate-200/80 dark:border-slate-700/60 pb-4">
                 <h3 id="expense-form-title" class="text-lg font-bold leading-snug text-[#0f172a] dark:text-white">Add Expense</h3>
                 <button type="button" onclick="closeExpenseModal()" class="h-9 w-9 -mr-1.5 rounded-xl inline-flex items-center justify-center text-slate-500 hover:text-[#0f172a] hover:bg-slate-100 dark:text-slate-400 dark:hover:text-white dark:hover:bg-white/10 transition-colors active:scale-95" aria-label="Close expense modal"><i data-lucide="x" class="w-5 h-5"></i></button>
@@ -2300,7 +2336,7 @@
 
     <!-- Record Credit Payment Modal -->
     <div id="credit-payment-modal" role="dialog" aria-modal="true" aria-labelledby="credit-payment-modal-title" onclick="if (event.target === this) closeCreditPaymentModal()" class="erp-modal-backdrop fixed inset-0 bg-slate-950/75 dark:bg-[#0f172a]/85 backdrop-blur-md hidden flex items-center justify-center z-50 p-4 overflow-y-auto no-print">
-        <div class="erp-modal-dialog smoked-glass-card bg-white dark:bg-slate-900/95 rounded-2xl shadow-xl w-[95%] max-w-md mx-auto p-6 max-h-[90vh] overflow-y-auto space-y-5 border border-slate-200/80 dark:border-slate-700/60">
+        <div class="erp-modal-dialog smoked-glass-card bg-white dark:bg-slate-900/95 rounded-2xl shadow-xl w-[92vw] max-w-md mx-auto p-6 max-h-[90vh] overflow-y-auto space-y-5 border border-slate-200/80 dark:border-slate-700/60">
             <div class="flex justify-between items-center gap-3 border-b border-slate-200/80 dark:border-slate-700/60 pb-4">
                 <h3 id="credit-payment-modal-title" class="text-lg font-bold leading-snug text-[#0f172a] dark:text-white flex items-center gap-2">
                     <i data-lucide="banknote" class="w-5 h-5 text-emerald-500" aria-hidden="true"></i>
@@ -2343,7 +2379,7 @@
 
     <!-- Record Supplier Payout Modal (Fournisseurs) -->
     <div id="supplier-payment-modal" role="dialog" aria-modal="true" aria-labelledby="supplier-payment-modal-title" onclick="if (event.target === this) closeSupplierPaymentModal()" class="erp-modal-backdrop fixed inset-0 bg-slate-950/75 dark:bg-[#0f172a]/85 backdrop-blur-md hidden flex items-center justify-center z-50 p-4 overflow-y-auto no-print">
-        <div class="erp-modal-dialog smoked-glass-card bg-white dark:bg-slate-900/95 rounded-2xl shadow-xl w-[95%] max-w-md mx-auto p-6 max-h-[90vh] overflow-y-auto space-y-5 border border-slate-200/80 dark:border-slate-700/60">
+        <div class="erp-modal-dialog smoked-glass-card bg-white dark:bg-slate-900/95 rounded-2xl shadow-xl w-[92vw] max-w-md mx-auto p-6 max-h-[90vh] overflow-y-auto space-y-5 border border-slate-200/80 dark:border-slate-700/60">
             <div class="flex justify-between items-center gap-3 border-b border-slate-200/80 dark:border-slate-700/60 pb-4">
                 <h3 id="supplier-payment-modal-title" class="text-lg font-bold leading-snug text-[#0f172a] dark:text-white flex items-center gap-2">
                     <i data-lucide="truck" class="w-5 h-5 text-amber-500" aria-hidden="true"></i>
@@ -2386,7 +2422,7 @@
 
     <!-- Add / Edit Employee Modal (إضافة عامل) -->
     <div id="employee-modal" role="dialog" aria-modal="true" aria-labelledby="employee-modal-title" onclick="if (event.target === this) closeEmployeeModal()" class="erp-modal-backdrop fixed inset-0 bg-slate-950/75 dark:bg-[#0f172a]/85 backdrop-blur-md hidden flex items-center justify-center z-50 p-4 overflow-y-auto no-print">
-        <div class="erp-modal-dialog smoked-glass-card bg-white dark:bg-slate-900/95 rounded-2xl shadow-xl w-[95%] max-w-lg mx-auto p-6 max-h-[90vh] overflow-y-auto space-y-5 border border-slate-200/80 dark:border-slate-700/60">
+        <div class="erp-modal-dialog smoked-glass-card bg-white dark:bg-slate-900/95 rounded-2xl shadow-xl w-[92vw] max-w-lg mx-auto p-6 max-h-[90vh] overflow-y-auto space-y-5 border border-slate-200/80 dark:border-slate-700/60">
             <div class="flex justify-between items-center gap-3 border-b border-slate-200/80 dark:border-slate-700/60 pb-4">
                 <h3 id="employee-modal-title" class="text-lg font-bold leading-snug text-[#0f172a] dark:text-white flex items-center gap-2">
                     <i data-lucide="user-plus" class="w-5 h-5 text-blue-500 dark:text-sky-400" aria-hidden="true"></i>
@@ -2466,7 +2502,7 @@
 
     <!-- Record Salary Advance Modal (تسبيق) -->
     <div id="employee-advance-modal" role="dialog" aria-modal="true" aria-labelledby="emp-adv-modal-title" onclick="if (event.target === this) closeEmployeeAdvanceModal()" class="erp-modal-backdrop fixed inset-0 bg-slate-950/75 dark:bg-[#0f172a]/85 backdrop-blur-md hidden flex items-center justify-center z-50 p-4 overflow-y-auto no-print">
-        <div class="erp-modal-dialog smoked-glass-card bg-white dark:bg-slate-900/95 rounded-2xl shadow-xl w-[95%] max-w-md mx-auto p-6 max-h-[90vh] overflow-y-auto space-y-5 border border-slate-200/80 dark:border-slate-700/60">
+        <div class="erp-modal-dialog smoked-glass-card bg-white dark:bg-slate-900/95 rounded-2xl shadow-xl w-[92vw] max-w-md mx-auto p-6 max-h-[90vh] overflow-y-auto space-y-5 border border-slate-200/80 dark:border-slate-700/60">
             <div class="flex justify-between items-center gap-3 border-b border-slate-200/80 dark:border-slate-700/60 pb-4">
                 <h3 id="emp-adv-modal-title" class="text-lg font-bold leading-snug text-[#0f172a] dark:text-white flex items-center gap-2">
                     <i data-lucide="hand-coins" class="w-5 h-5 text-amber-500" aria-hidden="true"></i>
@@ -2509,7 +2545,7 @@
 
     <!-- Pay Salary Modal -->
     <div id="employee-payout-modal" role="dialog" aria-modal="true" aria-labelledby="emp-pay-modal-title" onclick="if (event.target === this) closeEmployeePayoutModal()" class="erp-modal-backdrop fixed inset-0 bg-slate-950/75 dark:bg-[#0f172a]/85 backdrop-blur-md hidden flex items-center justify-center z-50 p-4 overflow-y-auto no-print">
-        <div class="erp-modal-dialog smoked-glass-card bg-white dark:bg-slate-900/95 rounded-2xl shadow-xl w-[95%] max-w-md mx-auto p-6 max-h-[90vh] overflow-y-auto space-y-5 border border-slate-200/80 dark:border-slate-700/60">
+        <div class="erp-modal-dialog smoked-glass-card bg-white dark:bg-slate-900/95 rounded-2xl shadow-xl w-[92vw] max-w-md mx-auto p-6 max-h-[90vh] overflow-y-auto space-y-5 border border-slate-200/80 dark:border-slate-700/60">
             <div class="flex justify-between items-center gap-3 border-b border-slate-200/80 dark:border-slate-700/60 pb-4">
                 <h3 id="emp-pay-modal-title" class="text-lg font-bold leading-snug text-[#0f172a] dark:text-white flex items-center gap-2">
                     <i data-lucide="banknote" class="w-5 h-5 text-emerald-500" aria-hidden="true"></i>
@@ -2557,7 +2593,7 @@
 
     <!-- Printable A4 Invoice (Facture) & Delivery Note (Bon de Livraison) Modal -->
     <div id="invoice-modal" role="dialog" aria-modal="true" aria-labelledby="invoice-modal-title" onclick="if (event.target === this) closeInvoiceModal()" class="erp-modal-backdrop fixed inset-0 bg-slate-950/75 dark:bg-[#0f172a]/85 backdrop-blur-md hidden flex items-center justify-center z-50 p-3 sm:p-4 overflow-y-auto">
-        <div id="invoice-modal-dialog" class="erp-modal-dialog smoked-glass-card bg-white dark:bg-slate-900/95 rounded-2xl shadow-xl w-[96%] max-w-4xl mx-auto p-4 sm:p-6 max-h-[94vh] overflow-y-auto space-y-4 border border-slate-200/80 dark:border-slate-700/60">
+        <div id="invoice-modal-dialog" class="erp-modal-dialog smoked-glass-card bg-white dark:bg-slate-900/95 rounded-2xl shadow-xl w-[92vw] max-w-4xl mx-auto p-4 sm:p-6 max-h-[94vh] overflow-y-auto space-y-4 border border-slate-200/80 dark:border-slate-700/60">
             <!-- Modal Header & Document Type Switcher -->
             <div class="flex flex-col md:flex-row md:flex-wrap md:items-center md:justify-between gap-3 border-b border-slate-200/80 dark:border-slate-700/60 pb-4 no-print">
                 <div class="flex flex-wrap items-center gap-3 min-w-0 flex-1">
@@ -2612,7 +2648,7 @@
 
     <!-- In-App Confirmation Modal -->
     <div id="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title" onclick="if (event.target === this) resolveConfirmModal(false)" class="erp-modal-backdrop fixed inset-0 bg-slate-950/75 dark:bg-[#0f172a]/85 backdrop-blur-md hidden flex items-center justify-center z-50 p-4 overflow-y-auto no-print">
-        <div class="erp-modal-dialog smoked-glass-card bg-white dark:bg-slate-900/95 rounded-2xl shadow-xl w-[95%] max-w-sm mx-auto p-6 max-h-[90vh] overflow-y-auto space-y-5 border border-slate-200/80 dark:border-slate-700/60">
+        <div class="erp-modal-dialog smoked-glass-card bg-white dark:bg-slate-900/95 rounded-2xl shadow-xl w-[92vw] max-w-sm mx-auto p-6 max-h-[90vh] overflow-y-auto space-y-5 border border-slate-200/80 dark:border-slate-700/60">
             <div class="flex items-start gap-3">
                 <div class="p-2 rounded-xl bg-red-500/10 text-red-600 dark:text-red-400 shrink-0">
                     <i data-lucide="alert-triangle" class="w-5 h-5" aria-hidden="true"></i>
@@ -2631,7 +2667,7 @@
 
     <!-- Permanent Account & Data Deletion Modal -->
     <div id="delete-account-modal" role="dialog" aria-modal="true" aria-labelledby="delete-account-modal-title" onclick="if (event.target === this) closeDeleteAccountModal()" class="erp-modal-backdrop fixed inset-0 bg-slate-950/75 dark:bg-[#0f172a]/85 backdrop-blur-md hidden flex items-center justify-center z-50 p-4 overflow-y-auto no-print">
-        <div class="erp-modal-dialog smoked-glass-card bg-white dark:bg-slate-900/95 rounded-2xl shadow-xl w-[95%] max-w-md mx-auto p-6 max-h-[90vh] overflow-y-auto space-y-5 border border-red-500/35">
+        <div class="erp-modal-dialog smoked-glass-card bg-white dark:bg-slate-900/95 rounded-2xl shadow-xl w-[92vw] max-w-md mx-auto p-6 max-h-[90vh] overflow-y-auto space-y-5 border border-red-500/35">
             <div class="flex items-start justify-between gap-3 border-b border-slate-200/80 dark:border-slate-700/60 pb-4">
                 <div class="flex items-center gap-2.5">
                     <div class="p-2 rounded-xl bg-red-500/10 text-red-600 dark:text-red-400 shrink-0">
@@ -2666,7 +2702,7 @@
 
     <!-- Executive PDF Report Preview & Export Modal -->
     <div id="pdf-report-modal" role="dialog" aria-modal="true" aria-labelledby="pdf-report-modal-title" onclick="if (event.target === this) closePdfReportModal()" class="erp-modal-backdrop fixed inset-0 bg-slate-950/75 dark:bg-[#0f172a]/85 backdrop-blur-md hidden flex items-center justify-center z-50 p-4 overflow-y-auto no-print">
-        <div class="erp-modal-dialog smoked-glass-card bg-white dark:bg-slate-900/95 rounded-2xl shadow-xl w-[96%] max-w-3xl mx-auto p-6 max-h-[92vh] overflow-y-auto space-y-5 border border-slate-200/80 dark:border-slate-700/60">
+        <div class="erp-modal-dialog smoked-glass-card bg-white dark:bg-slate-900/95 rounded-2xl shadow-xl w-[92vw] max-w-3xl mx-auto p-6 max-h-[92vh] overflow-y-auto space-y-5 border border-slate-200/80 dark:border-slate-700/60">
             <div class="flex items-start justify-between gap-3 border-b border-slate-200/80 dark:border-slate-700/60 pb-4">
                 <div class="flex items-center gap-3 min-w-0 flex-1">
                     <div class="w-10 h-10 rounded-xl bg-blue-500/15 text-blue-600 dark:text-sky-400 flex items-center justify-center shrink-0">
@@ -2732,7 +2768,7 @@
 
     <!-- Fast Camera Barcode & QR Code Scanner Modal -->
     <div id="barcode-scanner-modal" role="dialog" aria-modal="true" aria-labelledby="barcode-scanner-title" onclick="if (event.target === this) closeBarcodeScannerModal()" class="erp-modal-backdrop fixed inset-0 bg-slate-950/80 dark:bg-[#0f172a]/90 backdrop-blur-md hidden flex items-center justify-center z-[65] p-3 sm:p-4 overflow-y-auto no-print">
-        <div class="erp-modal-dialog smoked-glass-card bg-white/95 dark:bg-slate-900/95 rounded-2xl shadow-2xl w-full max-w-xl mx-auto p-4 sm:p-6 max-h-[94vh] overflow-y-auto space-y-4 border border-slate-200/80 dark:border-slate-700/60">
+        <div class="erp-modal-dialog smoked-glass-card bg-white/95 dark:bg-slate-900/95 rounded-2xl shadow-2xl w-[92vw] max-w-xl mx-auto p-4 sm:p-6 max-h-[94vh] overflow-y-auto space-y-4 border border-slate-200/80 dark:border-slate-700/60">
             <!-- Header -->
             <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/80 dark:border-slate-700/60 pb-3.5">
                 <div class="flex items-center gap-2.5 min-w-0 flex-1">
@@ -2829,7 +2865,7 @@
     </div>
 
     <!-- Floating AI Business & Financial Advisor Trigger -->
-    <button id="ai-advisor-fab" type="button" onclick="toggleAiAdvisorDrawer()" aria-label="Open AI Business and Financial Advisor" aria-controls="ai-advisor-drawer" aria-expanded="false" class="fixed bottom-5 right-5 z-40 no-print h-12 px-4 rounded-2xl bg-gradient-to-r from-blue-600 via-blue-600 to-sky-500 hover:from-blue-500 hover:to-sky-400 text-white border border-sky-300/40 shadow-[0_14px_34px_-6px_rgba(37,99,235,0.65)] backdrop-blur-xl inline-flex items-center gap-2.5 text-sm font-bold whitespace-nowrap shrink-0 transition-all duration-200 hover:-translate-y-0.5 active:scale-95">
+    <button id="ai-advisor-fab" type="button" onclick="toggleAiAdvisorDrawer()" aria-label="Open AI Business and Financial Advisor" aria-controls="ai-advisor-drawer" aria-expanded="false" class="fixed bottom-4 right-4 z-40 no-print h-12 px-4 rounded-2xl bg-gradient-to-r from-blue-600 via-blue-600 to-sky-500 hover:from-blue-500 hover:to-sky-400 text-white border border-sky-300/40 shadow-[0_14px_34px_-6px_rgba(37,99,235,0.65)] backdrop-blur-xl inline-flex items-center gap-2.5 text-sm font-bold whitespace-nowrap shrink-0 transition-all duration-200 hover:-translate-y-0.5 active:scale-95">
         <span class="w-7 h-7 rounded-xl bg-white/15 border border-white/25 flex items-center justify-center shrink-0">
             <i data-lucide="sparkles" class="w-4 h-4 text-sky-100" aria-hidden="true"></i>
         </span>
@@ -10753,7 +10789,7 @@
                             return;
                         }
                         if ((event === 'INITIAL_SESSION' || event === 'SIGNED_IN') && session?.user) {
-                            if (!session.user.email_confirmed_at || !isAllowedRealEmail(session.user.email)) {
+                            if (!isAllowedRealEmail(session.user.email)) {
                                 initializedUserId = null;
                                 window._supabase.auth.signOut().catch(() => {}).finally(() => {
                                     try { tabAuthStorage.removeItem('erp-tab-auth'); } catch {}
@@ -10798,7 +10834,7 @@
                     return;
                 }
 
-                if (!activeUser.email_confirmed_at || !isAllowedRealEmail(activeUser.email)) {
+                if (!isAllowedRealEmail(activeUser.email)) {
                     await window._supabase.auth.signOut().catch(() => {});
                     try { tabAuthStorage.removeItem('erp-tab-auth'); } catch {}
                     window.location.replace('index.html?unverified=1');
@@ -12386,21 +12422,22 @@
                 }
                 return `
                     <div class="flex justify-start">
-                        <div dir="auto" class="max-w-[92%] rounded-2xl rounded-bl-md border border-slate-200/80 dark:border-slate-700/60 bg-white dark:bg-slate-800/85 text-[#0f172a] dark:text-slate-100 px-3.5 py-2.5 text-xs sm:text-[13px] leading-relaxed shadow-xs space-y-1">
+                        <div dir="auto"${msg.isStreaming ? ' data-ai-streaming="1"' : ''} class="max-w-[92%] rounded-2xl rounded-bl-md border border-slate-200/80 dark:border-slate-700/60 bg-white dark:bg-slate-800/85 text-[#0f172a] dark:text-slate-100 px-3.5 py-2.5 text-xs sm:text-[13px] leading-relaxed shadow-xs space-y-1">
                             ${formatAiAdvisorMarkdown(msg.text)}
                         </div>
                     </div>
                 `;
             }).join('');
 
-            const typingHtml = aiAdvisorBusy
+            const hasStreamingBubble = aiAdvisorHistory.some(m => m.isStreaming);
+            const typingHtml = (aiAdvisorBusy && !hasStreamingBubble)
                 ? `
                     <div class="flex justify-start">
                         <div class="rounded-2xl rounded-bl-md border border-slate-200/80 dark:border-slate-700/60 bg-white dark:bg-slate-800/85 text-slate-500 dark:text-slate-300 px-3.5 py-2.5 text-xs inline-flex items-center gap-2">
                             <span class="w-2 h-2 rounded-full bg-blue-500 animate-bounce"></span>
                             <span class="w-2 h-2 rounded-full bg-sky-400 animate-bounce" style="animation-delay:0.15s"></span>
                             <span class="w-2 h-2 rounded-full bg-blue-500 animate-bounce" style="animation-delay:0.3s"></span>
-                            <span class="ml-1 font-medium">Analyzing live ERP numbers...</span>
+                            <span class="ml-1 font-medium">Thinking...</span>
                         </div>
                     </div>
                 `
@@ -12504,40 +12541,59 @@
                     throw new Error('Your session expired. Please sign in again to use the AI Advisor.');
                 }
 
-                           const erpContext = buildErpAdvisorContext();
-            const geminiKey = localStorage.getItem('gemini_api_key') || window.GEMINI_API_KEY || '';
-            if (!geminiKey) {
-                aiAdvisorHistory.push({
-                    role: 'assistant',
-                    isConfigNotice: true,
-                    text: 'Please set your Gemini API key first. Open Console (F12) and run: localStorage.setItem("gemini_api_key", "YOUR_API_KEY")'
-                });
-                renderAiAdvisorMessages();
-                return;
-            }
+                const erpContext = buildErpAdvisorContext();
+                const configuredAdvisorUrl = (window.__ERP_CONFIG__ && typeof window.__ERP_CONFIG__.AI_ADVISOR_URL === 'string')
+                    ? window.__ERP_CONFIG__.AI_ADVISOR_URL.trim()
+                    : '';
+                const advisorEndpoint = configuredAdvisorUrl || '/api/ai/advisor';
 
-            const geminiUrl = `https://googleapis.com{encodeURIComponent(geminiKey)}`;
-            const response = await fetch(geminiUrl, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    contents: [{
-                        parts: [{
-                            text: `You are an expert Moroccan Retail & Warehouse Financial Analyst for Enterprise-ERP (currency: DH). Answer clearly in the user's language (Arabic, French, or English).\n\nLive Store Context:\n${JSON.stringify(erpContext)}\n\nUser Question: ${cleanQuestion}`
-                        }]
-                    }]
-                })
-            });
+                const controller = new AbortController();
+                const timeoutId = setTimeout(() => controller.abort(), 25000);
+                let response;
+                try {
+                    response = await fetch(advisorEndpoint, {
+                        method: 'POST',
+                        signal: controller.signal,
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Accept': 'text/event-stream, application/json',
+                            'Authorization': `Bearer ${accessToken}`
+                        },
+                        body: JSON.stringify({
+                            question: cleanQuestion,
+                            history: priorConversationalHistory,
+                            erpContext,
+                            stream: true
+                        })
+                    });
+                } catch (networkErr) {
+                    clearTimeout(timeoutId);
+                    if (networkErr && networkErr.name === 'AbortError') {
+                        throw new Error('The AI Advisor took too long to respond. Please try again.');
+                    }
+                    aiAdvisorHistory.push({
+                        role: 'assistant',
+                        isConfigNotice: true,
+                        text: 'Could not reach the server-side AI Advisor endpoint (/api/ai/advisor). Check your connection, or deploy the /api/ai/advisor backend route (e.g., server.js or a Cloudflare Pages Function with GEMINI_API_KEY set as a server secret) instead of static-only files.'
+                    });
+                    return;
+                }
 
-            const geminiData = await response.json().catch(() => ({}));
-            const payload = {
-                reply: geminiData?.candidates?.[0]?.content?.parts?.[0]?.text || '',
-                answer: geminiData?.candidates?.[0]?.content?.parts?.[0]?.text || '',
-                text: geminiData?.candidates?.[0]?.content?.parts?.[0]?.text || '',
-                error: geminiData?.error?.message || `AI Advisor request failed (${response.status}).`
-            };
+                const contentType = String(response.headers.get('content-type') || '').toLowerCase();
+                const isStream = contentType.includes('text/event-stream');
+                const isJson = contentType.includes('application/json');
 
                 if (!response.ok) {
+                    clearTimeout(timeoutId);
+                    const payload = isJson ? await response.json().catch(() => ({})) : {};
+                    if (response.status === 404 || response.status === 405 || (!isJson && !isStream)) {
+                        aiAdvisorHistory.push({
+                            role: 'assistant',
+                            isConfigNotice: true,
+                            text: 'The server-side AI Advisor route (/api/ai/advisor) is not available on this host. Because API keys must stay server-side, deploy this app with server.js or a Cloudflare Pages Function/Worker configured with GEMINI_API_KEY.'
+                        });
+                        return;
+                    }
                     if (payload && payload.errorCode === 'GEMINI_NOT_CONFIGURED') {
                         aiAdvisorHistory.push({
                             role: 'assistant',
@@ -12549,6 +12605,86 @@
                     throw new Error(payload?.error || `AI Advisor request failed (${response.status}).`);
                 }
 
+                if (isStream && response.body && response.body.getReader) {
+                    const reader = response.body.getReader();
+                    const decoder = new TextDecoder();
+                    let buffer = '';
+                    let streamingMsg = null;
+                    let rafPending = false;
+                    let streamError = '';
+                    let streamErrorCode = '';
+
+                    const flushStreamBubble = () => {
+                        rafPending = false;
+                        if (!streamingMsg) return;
+                        const container = document.getElementById('ai-advisor-messages');
+                        const bubble = container ? container.querySelector('[data-ai-streaming="1"]') : null;
+                        if (bubble) {
+                            bubble.innerHTML = formatAiAdvisorMarkdown(streamingMsg.text);
+                            container.scrollTop = container.scrollHeight;
+                        } else {
+                            renderAiAdvisorMessages();
+                        }
+                    };
+
+                    try {
+                        while (true) {
+                            const { value, done } = await reader.read();
+                            if (done) break;
+                            buffer += decoder.decode(value, { stream: true });
+                            const parts = buffer.split('\n\n');
+                            buffer = parts.pop() || '';
+                            for (const part of parts) {
+                                const line = part.split('\n').find(l => l.startsWith('data:'));
+                                if (!line) continue;
+                                const raw = line.slice(5).trim();
+                                if (!raw) continue;
+                                let evt;
+                                try { evt = JSON.parse(raw); } catch { continue; }
+                                if (evt.error) {
+                                    streamError = evt.error;
+                                    streamErrorCode = evt.errorCode || '';
+                                } else if (typeof evt.delta === 'string' && evt.delta) {
+                                    if (!streamingMsg) {
+                                        streamingMsg = { role: 'assistant', text: evt.delta, isStreaming: true };
+                                        aiAdvisorHistory.push(streamingMsg);
+                                        renderAiAdvisorMessages();
+                                    } else {
+                                        streamingMsg.text += evt.delta;
+                                        if (!rafPending) {
+                                            rafPending = true;
+                                            requestAnimationFrame(flushStreamBubble);
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    } finally {
+                        clearTimeout(timeoutId);
+                        if (streamingMsg) {
+                            streamingMsg.isStreaming = false;
+                        }
+                    }
+
+                    if (streamError && (!streamingMsg || !streamingMsg.text.trim())) {
+                        if (streamingMsg) {
+                            const idx = aiAdvisorHistory.indexOf(streamingMsg);
+                            if (idx >= 0) aiAdvisorHistory.splice(idx, 1);
+                        }
+                        if (streamErrorCode === 'GEMINI_NOT_CONFIGURED') {
+                            aiAdvisorHistory.push({ role: 'assistant', isConfigNotice: true, text: streamError });
+                            return;
+                        }
+                        throw new Error(streamError);
+                    }
+                    if (!streamingMsg || !streamingMsg.text.trim()) {
+                        throw new Error('AI Advisor returned an empty response. Please try again.');
+                    }
+                    return;
+                }
+
+                clearTimeout(timeoutId);
+                const payload = isJson ? await response.json().catch(() => ({})) : {};
                 const reply = typeof payload?.reply === 'string' ? payload.reply.trim() : '';
                 if (!reply) {
                     throw new Error('AI Advisor returned an empty response. Please try again.');
@@ -12559,7 +12695,9 @@
                 aiAdvisorHistory.push({
                     role: 'assistant',
                     isError: true,
-                    text: error?.message || 'Unable to reach the AI Advisor right now.'
+                    text: error?.name === 'AbortError'
+                        ? 'The AI Advisor took too long to respond. Please try again.'
+                        : (error?.message || 'Unable to reach the AI Advisor right now.')
                 });
             } finally {
                 aiAdvisorBusy = false;

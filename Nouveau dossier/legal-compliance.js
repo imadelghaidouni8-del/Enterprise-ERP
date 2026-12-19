@@ -198,7 +198,7 @@
         });
 
         modal.innerHTML = `
-            <div class="erp-modal-dialog backdrop-blur-2xl bg-white dark:bg-slate-900/95 rounded-2xl shadow-2xl w-[95%] max-w-2xl mx-auto p-6 max-h-[88vh] flex flex-col border border-slate-200/80 dark:border-slate-700/60 text-slate-900 dark:text-slate-100">
+            <div class="erp-modal-dialog backdrop-blur-2xl bg-white dark:bg-slate-900/95 rounded-2xl shadow-2xl w-[92vw] max-w-2xl mx-auto p-6 max-h-[88vh] flex flex-col border border-slate-200/80 dark:border-slate-700/60 text-slate-900 dark:text-slate-100">
                 <div class="flex items-start justify-between gap-3 border-b border-slate-200/80 dark:border-slate-700/60 pb-4 shrink-0">
                     <div>
                         <h3 id="erp-legal-modal-title" class="text-lg font-bold leading-snug text-slate-900 dark:text-white">Legal &amp; Compliance</h3>

@@ -63,6 +63,20 @@ function getGeminiApiKey() {
 }
 
 const verifiedTokenCache = new Map();
+let cachedGeminiClient = null;
+let cachedGeminiKey = '';
+
+function getSharedGeminiClient(apiKey) {
+  if (!cachedGeminiClient || cachedGeminiKey !== apiKey) {
+    cachedGeminiClient = new GoogleGenAI({
+      apiKey,
+      httpOptions: { headers: { 'User-Agent': 'aistudio-build' } }
+    });
+    cachedGeminiKey = apiKey;
+  }
+  return cachedGeminiClient;
+}
+
 async function verifySupabaseBearerToken(authHeader) {
   const match = String(authHeader || '').match(/^Bearer\s+(.+)$/i);
   if (!match || !match[1]) return null;
@@ -74,8 +88,11 @@ async function verifySupabaseBearerToken(authHeader) {
   }
 
   const { resolvedUrl, resolvedKey } = getSupabaseServerConfig();
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 5000);
   try {
     const userRes = await fetch(`${resolvedUrl}/auth/v1/user`, {
+      signal: controller.signal,
       headers: {
         apikey: resolvedKey,
         Authorization: `Bearer ${accessToken}`
@@ -87,10 +104,12 @@ async function verifySupabaseBearerToken(authHeader) {
     if (verifiedTokenCache.size > 200) {
       verifiedTokenCache.clear();
     }
-    verifiedTokenCache.set(accessToken, { user: authUser, expiresAt: now + 60 * 1000 });
+    verifiedTokenCache.set(accessToken, { user: authUser, expiresAt: now + 5 * 60 * 1000 });
     return authUser;
   } catch {
     return null;
+  } finally {
+    clearTimeout(timer);
   }
 }
 
@@ -230,13 +249,10 @@ async function resolveDomainHasMx(domain) {
   return result;
 }
 
-app.post('/api/auth/verify-email', async (req, res) => {
-  const rawEmail = req.body && typeof req.body.email === 'string' ? req.body.email : '';
-  const email = rawEmail.trim().toLowerCase();
-
+function validateServerEmailAddress(rawEmail) {
+  const email = String(rawEmail || '').trim().toLowerCase();
   if (!email || email.length > 254 || email.includes('..') || !SERVER_EMAIL_REGEX.test(email)) {
-    res.status(400).json({ valid: false, message: 'Please enter a valid email address (for example, name@gmail.com).' });
-    return;
+    return { valid: false, message: 'Please enter a valid email address (for example, name@gmail.com).' };
   }
 
   const [localPart, domain] = email.split('@');
@@ -245,46 +261,230 @@ app.post('/api/auth/verify-email', async (req, res) => {
   const sld = labels[labels.length - 2] || '';
 
   if (SERVER_RESERVED_TLDS.has(tld) || /(.)\1{2,}/.test(tld)) {
-    res.status(400).json({ valid: false, message: `The domain "${domain}" is not a valid public email domain.` });
-    return;
+    return { valid: false, message: `The domain "${domain}" is not a valid public email domain.` };
   }
   if (SERVER_TYPO_DOMAINS[domain]) {
-    res.status(400).json({ valid: false, message: `Invalid email provider "${domain}". Did you mean "${SERVER_TYPO_DOMAINS[domain]}"?` });
-    return;
+    return { valid: false, message: `Invalid email provider "${domain}". Did you mean "${SERVER_TYPO_DOMAINS[domain]}"?` };
   }
   for (const blocked of SERVER_DISPOSABLE_DOMAINS) {
     if (domain === blocked || domain.endsWith(`.${blocked}`)) {
-      res.status(400).json({ valid: false, message: `Disposable or temporary email domains ("${domain}") are blocked. Please use a real email account.` });
-      return;
+      return { valid: false, message: `Disposable or temporary email domains ("${domain}") are blocked. Please use a real email account.` };
     }
   }
   if (!SERVER_KNOWN_PROVIDERS.has(domain)) {
     if (sld.length < 2 || /^\d+$/.test(sld) || FAKE_SLDS.has(sld) || /(tempmail|throwaway|disposable|fakemail|mailinator|yopmail)/i.test(domain)) {
-      res.status(400).json({ valid: false, message: `Please use a real email provider (such as Gmail, Outlook, Yahoo, iCloud) or a verified company domain.` });
-      return;
+      return { valid: false, message: 'Please use a real email provider (such as Gmail, Outlook, Yahoo, iCloud) or a verified company domain.' };
     }
   }
 
   const localError = validateLocalUsernameRules(localPart, domain);
   if (localError) {
-    res.status(400).json({ valid: false, message: localError });
+    return { valid: false, message: localError };
+  }
+
+  return { valid: true, email, domain };
+}
+
+const SERVER_ACCESS_CODE_REGEX = /^[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/;
+const SERVER_ACCESS_DENIED_MSG = 'Access Denied: A valid 16-character license code is required.';
+const ADMIN_EMAIL_LOWER = 'imadelghaidouni8@gmail.com';
+const registerRateMap = new Map();
+
+function isRegisterRateLimited(ip) {
+  const now = Date.now();
+  const windowMs = 10 * 60 * 1000;
+  const maxAttempts = 20;
+  const entry = registerRateMap.get(ip);
+  if (!entry || entry.resetAt <= now) {
+    if (registerRateMap.size > 500) registerRateMap.clear();
+    registerRateMap.set(ip, { count: 1, resetAt: now + windowMs });
+    return false;
+  }
+  entry.count += 1;
+  return entry.count > maxAttempts;
+}
+
+app.post('/api/auth/verify-email', async (req, res) => {
+  const rawEmail = req.body && typeof req.body.email === 'string' ? req.body.email : '';
+  const check = validateServerEmailAddress(rawEmail);
+  if (!check.valid) {
+    res.status(400).json(check);
     return;
   }
 
-  if (!SERVER_KNOWN_PROVIDERS.has(domain)) {
-    const mxResult = await resolveDomainHasMx(domain);
+  if (!SERVER_KNOWN_PROVIDERS.has(check.domain)) {
+    const mxResult = await resolveDomainHasMx(check.domain);
     if (!mxResult.exists) {
       res.status(400).json({
         valid: false,
         message: mxResult.transient
-          ? `Could not verify active mail servers for "${domain}". Please check your domain spelling or use a real Gmail/Outlook account.`
-          : `The email domain "${domain}" does not exist or has no active mail servers to receive real emails.`
+          ? `Could not verify active mail servers for "${check.domain}". Please check your domain spelling or use a real Gmail/Outlook account.`
+          : `The email domain "${check.domain}" does not exist or has no active mail servers to receive real emails.`
       });
       return;
     }
   }
 
-  res.json({ valid: true, email, domain });
+  res.json({ valid: true, email: check.email, domain: check.domain });
+});
+
+app.post('/api/auth/register-with-code', async (req, res) => {
+  const clientIp = String(req.headers['x-forwarded-for'] || req.socket?.remoteAddress || 'unknown').split(',')[0].trim();
+  if (isRegisterRateLimited(clientIp)) {
+    res.status(429).json({ ok: false, error: 'Too many registration attempts. Please wait a few minutes and try again.' });
+    return;
+  }
+
+  const rawEmail = req.body && typeof req.body.email === 'string' ? req.body.email : '';
+  const password = req.body && typeof req.body.password === 'string' ? req.body.password : '';
+  const rawCode = req.body && typeof req.body.accessCode === 'string' ? req.body.accessCode : '';
+  const termsAccepted = Boolean(req.body && req.body.termsAccepted === true);
+
+  if (!termsAccepted) {
+    res.status(400).json({ ok: false, error: 'You must agree to the Terms of Service and Privacy Policy and confirm you are 18 years or older.' });
+    return;
+  }
+  if (!password || password.length < 6) {
+    res.status(400).json({ ok: false, error: 'Password must be at least 6 characters long.' });
+    return;
+  }
+
+  const emailCheck = validateServerEmailAddress(rawEmail);
+  if (!emailCheck.valid) {
+    res.status(400).json({ ok: false, error: emailCheck.message });
+    return;
+  }
+  const email = emailCheck.email;
+
+  if (email === ADMIN_EMAIL_LOWER) {
+    res.status(200).json({ ok: false, fallbackClientSignup: true });
+    return;
+  }
+
+  const cleanedCode = rawCode.toUpperCase().replace(/[^A-Z0-9]/g, '');
+  const formattedCode = cleanedCode.length === 16 ? cleanedCode.match(/.{1,4}/g).join('-') : rawCode.trim().toUpperCase();
+  if (!SERVER_ACCESS_CODE_REGEX.test(formattedCode)) {
+    res.status(403).json({ ok: false, error: SERVER_ACCESS_DENIED_MSG });
+    return;
+  }
+
+  const { resolvedUrl, serviceRoleKey } = getSupabaseServerConfig();
+  if (!serviceRoleKey) {
+    res.status(200).json({ ok: false, fallbackClientSignup: true });
+    return;
+  }
+
+  try {
+    const codeLookupRes = await fetch(
+      `${resolvedUrl}/rest/v1/access_codes?select=id,code,status,assigned_email&code=eq.${encodeURIComponent(formattedCode)}&limit=1`,
+      {
+        headers: {
+          apikey: serviceRoleKey,
+          Authorization: `Bearer ${serviceRoleKey}`
+        }
+      }
+    );
+
+    if (!codeLookupRes.ok) {
+      res.status(502).json({ ok: false, error: 'Unable to verify the 16-character access code right now.' });
+      return;
+    }
+
+    const rows = await codeLookupRes.json().catch(() => []);
+    const row = Array.isArray(rows) ? rows[0] : null;
+    if (!row || String(row.status || '').toLowerCase() !== 'active') {
+      res.status(403).json({ ok: false, error: SERVER_ACCESS_DENIED_MSG });
+      return;
+    }
+
+    const boundEmail = String(row.assigned_email || '').trim().toLowerCase();
+    if (boundEmail && boundEmail !== email) {
+      res.status(403).json({ ok: false, error: SERVER_ACCESS_DENIED_MSG });
+      return;
+    }
+
+    // Create the authorized user already email-confirmed because the 16-character license code verifies them
+    const createRes = await fetch(`${resolvedUrl}/auth/v1/admin/users`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        apikey: serviceRoleKey,
+        Authorization: `Bearer ${serviceRoleKey}`
+      },
+      body: JSON.stringify({
+        email,
+        password,
+        email_confirm: true,
+        user_metadata: {
+          terms_accepted_at: new Date().toISOString(),
+          age_18_confirmed: true,
+          email_unsubscribed: false,
+          license_verified: true,
+          access_code_verified: true
+        }
+      })
+    });
+
+    const createdPayload = await createRes.json().catch(() => ({}));
+    if (!createRes.ok) {
+      const errMsg = String(createdPayload?.msg || createdPayload?.message || createdPayload?.error_description || createdPayload?.error || '');
+      if (createRes.status === 422 || /already\s*(been\s*)?(registered|exists)|duplicate/i.test(errMsg)) {
+        res.status(409).json({ ok: false, error: 'An account with this email already exists. Please sign in or reset your password.' });
+        return;
+      }
+      res.status(502).json({ ok: false, error: errMsg || 'Unable to create account with this license code.' });
+      return;
+    }
+
+    // Bind unassigned code atomically to the newly created client email
+    if (!boundEmail && row.id) {
+      const bindRes = await fetch(
+        `${resolvedUrl}/rest/v1/access_codes?id=eq.${encodeURIComponent(String(row.id))}&assigned_email=is.null`,
+        {
+          method: 'PATCH',
+          headers: {
+            'Content-Type': 'application/json',
+            apikey: serviceRoleKey,
+            Authorization: `Bearer ${serviceRoleKey}`,
+            Prefer: 'return=representation'
+          },
+          body: JSON.stringify({ assigned_email: email })
+        }
+      );
+      if (!bindRes.ok) {
+        if (createdPayload?.id) {
+          await fetch(`${resolvedUrl}/auth/v1/admin/users/${encodeURIComponent(String(createdPayload.id))}`, {
+            method: 'DELETE',
+            headers: {
+              apikey: serviceRoleKey,
+              Authorization: `Bearer ${serviceRoleKey}`
+            }
+          }).catch(() => {});
+        }
+        res.status(502).json({ ok: false, error: 'Unable to bind the license code to your account. Please try again.' });
+        return;
+      }
+      const boundRows = await bindRes.json().catch(() => []);
+      if (!Array.isArray(boundRows) || boundRows.length === 0) {
+        if (createdPayload?.id) {
+          await fetch(`${resolvedUrl}/auth/v1/admin/users/${encodeURIComponent(String(createdPayload.id))}`, {
+            method: 'DELETE',
+            headers: {
+              apikey: serviceRoleKey,
+              Authorization: `Bearer ${serviceRoleKey}`
+            }
+          }).catch(() => {});
+        }
+        res.status(409).json({ ok: false, error: SERVER_ACCESS_DENIED_MSG });
+        return;
+      }
+    }
+
+    res.status(201).json({ ok: true, email, autoConfirmed: true });
+  } catch (error) {
+    console.error('License-verified registration route error:', error);
+    res.status(500).json({ ok: false, error: 'Failed to complete license-verified registration.' });
+  }
 });
 
 app.get('/config.js', (_req, res) => {
@@ -374,6 +574,68 @@ app.post('/api/account/delete', async (req, res) => {
   }
 });
 
+function isSimpleGreeting(question) {
+  const normalized = String(question || '')
+    .trim()
+    .toLowerCase()
+    .replace(/[!.,?؟،:;]+/g, '')
+    .replace(/\s+/g, ' ');
+  if (!normalized || normalized.length > 36) return false;
+  return /^(hi|hello|hey|yo|bonjour|salut|bonsoir|coucou|salam|slm|salam alaykom|salam alaykoum|assalamu alaykum|marhaba|ahlan|مرحبا|مرحباً|أهلا|أهلاً|اهلا|سلام|السلام عليكم|صباح الخير|مساء الخير|شكرا|شكراً|merci|thanks|thank you|ok|okay|test)(\s+(there|ai|advisor|team|bro|friend))?$/i.test(normalized);
+}
+
+function buildCompactErpSummary(rawContext) {
+  const ctx = rawContext && typeof rawContext === 'object' ? rawContext : {};
+  const today = ctx.todayPerformance || {};
+  const inv = ctx.inventorySummary || {};
+  return JSON.stringify({
+    skuCount: Number(inv.totalSkuCount || 0),
+    lowStockAlerts: Number(inv.lowStockOrOutCount || 0),
+    todayNetProfitDH: Number(today.netProfitTodayDH || 0),
+    cashDrawerDH: Number(today.cashDrawerBalanceDH || 0),
+    pendingClientDebtDH: Number(ctx.clientCredits?.totalPendingReceivableDH || 0),
+    pendingSupplierDebtDH: Number(ctx.suppliersPayables?.totalPendingPayableDH || 0)
+  });
+}
+
+function formatAdvisorUpstreamError(error) {
+  const statusCode = Number(error?.status || error?.statusCode || 0);
+  const errMsg = String(error?.message || error || 'Gemini API error');
+
+  if (error?.name === 'AbortError' || /abort|timeout/i.test(errMsg)) {
+    return {
+      status: 504,
+      errorCode: 'TIMEOUT',
+      error: 'The AI Advisor took too long to respond. Please try again.'
+    };
+  }
+  if (statusCode === 400 && /API_KEY_INVALID|API key not valid/i.test(errMsg)) {
+    return {
+      status: 502,
+      errorCode: 'API_KEY_INVALID',
+      error: 'The configured Gemini API key appears invalid. Please verify GEMINI_API_KEY in Settings > Secrets.'
+    };
+  }
+  if (statusCode === 403 || /PERMISSION_DENIED/i.test(errMsg)) {
+    return {
+      status: 403,
+      errorCode: 'PERMISSION_DENIED',
+      error: 'Gemini API access was denied. Please check your API key permissions in Settings > Secrets.'
+    };
+  }
+  if (statusCode === 429 || /RESOURCE_EXHAUSTED|quota/i.test(errMsg)) {
+    return {
+      status: 429,
+      errorCode: 'RESOURCE_EXHAUSTED',
+      error: 'AI Advisor request quota reached temporarily. Please wait a moment and try again.'
+    };
+  }
+  return {
+    status: 502,
+    error: 'Unable to reach Gemini AI Advisor right now. Please try again in a moment.'
+  };
+}
+
 app.post('/api/ai/advisor', async (req, res) => {
   const authUser = await verifySupabaseBearerToken(req.headers.authorization);
   if (!authUser) {
@@ -396,121 +658,140 @@ app.post('/api/ai/advisor', async (req, res) => {
     return;
   }
   const question = rawQuestion.slice(0, 2000);
+  const greetingOnly = isSimpleGreeting(question);
+  const wantsStream = req.body?.stream === true || String(req.headers.accept || '').includes('text/event-stream');
 
   const rawHistory = Array.isArray(req.body?.history) ? req.body.history : [];
   const cleanHistory = rawHistory
-    .slice(-10)
+    .slice(-8)
     .filter((m) => m && typeof m.text === 'string' && m.text.trim())
     .map((m) => ({
       role: m.role === 'assistant' ? 'assistant' : 'user',
-      text: m.text.trim().slice(0, 3000)
+      text: m.text.trim().slice(0, 1500)
     }));
 
   let contextJson = '{}';
-  try {
-    const serialized = JSON.stringify(req.body?.erpContext ?? {});
-    contextJson = serialized.length > 60000 ? `${serialized.slice(0, 60000)}...` : serialized;
-  } catch {
-    contextJson = '{}';
+  if (greetingOnly) {
+    contextJson = buildCompactErpSummary(req.body?.erpContext);
+  } else {
+    try {
+      const serialized = JSON.stringify(req.body?.erpContext ?? {});
+      contextJson = serialized.length > 16000 ? `${serialized.slice(0, 16000)}...` : serialized;
+    } catch {
+      contextJson = '{}';
+    }
   }
 
-  const systemInstruction = [
-    'You are the Enterprise-ERP AI Business & Financial Advisor, an expert Moroccan Retail & Warehouse Financial Analyst.',
-    'Language rule: Always reply in the exact language of the user\'s latest question (Arabic / Moroccan Darija, French, or English).',
-    'Accuracy rule: Base every figure, product name, debt, profit, and recommendation strictly on the live ERP JSON snapshot provided in the prompt. Use DH (Moroccan Dirham) for all currency numbers (e.g., 1 250,00 DH or 1,250.00 DH). Never invent products, customers, or amounts that are absent from the snapshot. If a section is empty, clearly mention it.',
-    'Style rule: Be concise, practical, structured with short headings/bullet points, and action-oriented for busy shop and warehouse owners.'
-  ].join('\n');
+  const systemInstruction = greetingOnly
+    ? 'You are Enterprise-ERP AI Advisor for Moroccan shops. Reply warmly in 1-2 short sentences in the exact language of the user (Arabic, French, or English), briefly mentioning you are ready to analyze their live DH sales, stock, credits, and cash drawer.'
+    : 'You are Enterprise-ERP AI Advisor (Moroccan retail & warehouse analyst). Reply strictly in the user\'s latest language (Arabic/Darija, French, or English). Use only the provided live ERP JSON snapshot in DH—never invent numbers, products, or clients. Be concise, direct, and structured with short bullets.';
 
   const inputTurns = [];
   for (const msg of cleanHistory) {
-    if (msg.role === 'assistant') {
-      inputTurns.push({
-        type: 'model_output',
-        content: [{ type: 'text', text: msg.text }]
-      });
-    } else {
-      inputTurns.push({
-        type: 'user_input',
-        content: [{ type: 'text', text: msg.text }]
-      });
-    }
+    inputTurns.push({
+      type: msg.role === 'assistant' ? 'model_output' : 'user_input',
+      content: [{ type: 'text', text: msg.text }]
+    });
   }
 
   inputTurns.push({
     type: 'user_input',
     content: [{
       type: 'text',
-      text: `Live ERP Business Data Snapshot (DH):\n\`\`\`json\n${contextJson}\n\`\`\`\n\nOwner Question:\n${question}`
+      text: greetingOnly
+        ? `Quick KPIs: ${contextJson}\nUser: ${question}`
+        : `Live ERP JSON (DH): ${contextJson}\n\nQuestion: ${question}`
     }]
   });
 
-  const ai = new GoogleGenAI({
-    apiKey: geminiApiKey,
-    httpOptions: { headers: { 'User-Agent': 'aistudio-build' } }
-  });
+  const ai = getSharedGeminiClient(geminiApiKey);
+  const advisorModel = 'gemini-helium';
 
-  const maxAttempts = 2;
-  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+  const abortController = new AbortController();
+  const timeoutTimer = setTimeout(() => abortController.abort(), 22000);
+  const onClientClose = () => {
+    if (!res.writableEnded) abortController.abort();
+  };
+  req.on('close', onClientClose);
+
+  if (wantsStream) {
+    res.setHeader('Content-Type', 'text/event-stream; charset=utf-8');
+    res.setHeader('Cache-Control', 'no-cache, no-transform');
+    res.setHeader('Connection', 'keep-alive');
+    res.setHeader('X-Accel-Buffering', 'no');
+    if (typeof res.flushHeaders === 'function') res.flushHeaders();
+
+    const writeEvent = (obj) => {
+      if (!res.writableEnded) {
+        res.write(`data: ${JSON.stringify(obj)}\n\n`);
+      }
+    };
+
     try {
-      const interaction = await ai.interactions.create({
-        model: 'gemini-4-hydrogen',
+      const stream = await ai.interactions.create({
+        model: advisorModel,
         input: inputTurns,
         system_instruction: systemInstruction,
-        generation_config: { thinking_level: 'low' },
-        store: false
+        store: false,
+        stream: true
       });
 
-      const replyText = typeof interaction.output_text === 'string' ? interaction.output_text.trim() : '';
-      if (!replyText) {
-        res.status(502).json({ error: 'The AI Advisor returned an empty response. Please try asking again.' });
-        return;
+      let emittedAny = false;
+      for await (const event of stream) {
+        if (abortController.signal.aborted || res.writableEnded) break;
+        if (event.event_type === 'step.delta' && event.delta?.type === 'text' && event.delta.text) {
+          emittedAny = true;
+          writeEvent({ delta: event.delta.text });
+        }
       }
 
-      res.json({
-        reply: replyText,
-        model: 'gemini-4-hydrogen',
-        generatedAt: new Date().toISOString()
-      });
-      return;
+      if (!emittedAny && !res.writableEnded) {
+        writeEvent({ error: 'The AI Advisor returned an empty response. Please try again.' });
+      } else {
+        writeEvent({ done: true, model: advisorModel });
+      }
+      if (!res.writableEnded) res.end();
     } catch (error) {
-      const statusCode = Number(error?.status || error?.statusCode || 0);
-      const errMsg = String(error?.message || error || 'Gemini API error');
-      const isTransient = statusCode >= 500 || statusCode === 429 || /network|timeout|ECONNRESET/i.test(errMsg);
+      const formatted = formatAdvisorUpstreamError(error);
+      console.error('Gemini AI Advisor stream error:', formatted.status, error?.message || error);
+      writeEvent({ error: formatted.error, errorCode: formatted.errorCode });
+      if (!res.writableEnded) res.end();
+    } finally {
+      clearTimeout(timeoutTimer);
+      req.off('close', onClientClose);
+    }
+    return;
+  }
 
-      if (attempt < maxAttempts && isTransient) {
-        await new Promise((r) => setTimeout(r, 650));
-        continue;
-      }
+  try {
+    const interaction = await ai.interactions.create({
+      model: advisorModel,
+      input: inputTurns,
+      system_instruction: systemInstruction,
+      store: false
+    });
 
-      console.error('Gemini AI Advisor error:', statusCode || 500, errMsg);
-
-      if (statusCode === 400 && /API_KEY_INVALID|API key not valid/i.test(errMsg)) {
-        res.status(502).json({
-          errorCode: 'API_KEY_INVALID',
-          error: 'The configured Gemini API key appears invalid. Please verify GEMINI_API_KEY in Settings > Secrets.'
-        });
-        return;
-      }
-      if (statusCode === 403 || /PERMISSION_DENIED/i.test(errMsg)) {
-        res.status(403).json({
-          errorCode: 'PERMISSION_DENIED',
-          error: 'Gemini API access was denied. Please check your API key permissions in Settings > Secrets.'
-        });
-        return;
-      }
-      if (statusCode === 429 || /RESOURCE_EXHAUSTED|quota/i.test(errMsg)) {
-        res.status(429).json({
-          errorCode: 'RESOURCE_EXHAUSTED',
-          error: 'AI Advisor request quota reached temporarily. Please wait a moment and try again.'
-        });
-        return;
-      }
-
-      res.status(502).json({
-        error: 'Unable to reach Gemini AI Advisor right now. Please try again in a moment.'
-      });
+    const replyText = typeof interaction.output_text === 'string' ? interaction.output_text.trim() : '';
+    if (!replyText) {
+      res.status(502).json({ error: 'The AI Advisor returned an empty response. Please try asking again.' });
       return;
     }
+
+    res.json({
+      reply: replyText,
+      model: advisorModel,
+      generatedAt: new Date().toISOString()
+    });
+  } catch (error) {
+    const formatted = formatAdvisorUpstreamError(error);
+    console.error('Gemini AI Advisor error:', formatted.status, error?.message || error);
+    res.status(formatted.status).json({
+      ...(formatted.errorCode ? { errorCode: formatted.errorCode } : {}),
+      error: formatted.error
+    });
+  } finally {
+    clearTimeout(timeoutTimer);
+    req.off('close', onClientClose);
   }
 });
 

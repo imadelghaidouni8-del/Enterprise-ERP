@@ -2,7 +2,7 @@
 <html lang="en" class="dark">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Enterprise-ERP — Sign In</title>
     <meta name="description" content="Enterprise-ERP Workspace for inventory, stock movements, client credits, and live DH profit analytics.">
     <meta name="theme-color" content="#0f172a">
@@ -36,6 +36,10 @@
     <style>
         html, body {
             background-color: #0f172a;
+            overflow-x: hidden;
+            width: 100%;
+            max-width: 100vw;
+            position: relative;
         }
         .cosmic-glass-card {
             background: rgba(15, 23, 42, 0.75);
@@ -279,15 +283,23 @@
         }
     </style>
 </head>
-<body class="bg-[#0f172a] text-slate-100 min-h-screen font-sans antialiased overflow-x-hidden selection:bg-blue-500/30 selection:text-white">
+<body class="bg-[#0f172a] text-slate-100 min-h-screen w-full max-w-full font-sans antialiased overflow-x-hidden selection:bg-blue-500/30 selection:text-white">
 
     <!-- Luxury Branded Entrance Sequence (1.1s Deep Navy & Electric Blue Curtain Reveal) -->
     <div id="erp-entrance-curtain" aria-hidden="true" class="erp-curtain fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#0f172a]" style="background-image: radial-gradient(circle at 50% 42%, rgba(2, 132, 199, 0.36), transparent 58%), linear-gradient(160deg, #0f172a 0%, #1e293b 58%, #0f172a 100%);">
         <div class="erp-curtain-logo relative flex flex-col items-center">
-            <div class="relative overflow-hidden rounded-3xl p-2">
-                <div class="pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 erp-curtain-sweep z-10" style="background: linear-gradient(105deg, transparent 0%, rgba(56, 189, 248, 0.4) 48%, rgba(248, 250, 252, 0.3) 58%, transparent 100%);"></div>
-                <img src="/logo.png" alt="Enterprise-ERP logo" class="relative w-36 h-36 sm:w-44 sm:h-44 rounded-2xl object-cover border border-slate-700/60 shadow-[0_12px_32px_rgba(37,99,235,0.45)]" />
-            </div>
+            <svg class="relative w-32 h-32 sm:w-40 sm:h-40 overflow-visible" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Enterprise-ERP logo" style="filter: drop-shadow(0 0 22px rgba(56, 189, 248, 0.55)) drop-shadow(0 0 44px rgba(59, 130, 246, 0.35));">
+                <defs>
+                    <linearGradient id="erp-splash-tower-grad-login" x1="8" y1="6" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#38bdf8"/>
+                        <stop offset="100%" stop-color="#3b82f6"/>
+                    </linearGradient>
+                </defs>
+                <path d="M12.5 55V16.8L32 8V55" stroke="url(#erp-splash-tower-grad-login)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M32 22.2L51.5 29.4V55" stroke="url(#erp-splash-tower-grad-login)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M19.5 24H25.5M19.5 32H25.5M19.5 40H25.5M38.5 34.5H44.5M38.5 42.5H44.5" stroke="#38bdf8" stroke-width="3.2" stroke-linecap="round"/>
+                <path d="M8 55H56" stroke="url(#erp-splash-tower-grad-login)" stroke-width="3.4" stroke-linecap="round"/>
+            </svg>
         </div>
     </div>
     <script>
@@ -318,11 +330,17 @@
         <!-- Top Navigation Bar: Brand Mark -->
         <header class="erp-enter erp-delay-1 w-full max-w-6xl mx-auto flex items-center justify-between gap-4">
             <div class="flex items-center gap-3 min-w-0 flex-1">
-                <svg class="w-9 h-9 shrink-0 text-[#38bdf8]" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                    <path d="M7 31V9.5L18 4.5V31" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
-                    <path d="M18 12.5L29 16.5V31" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
-                    <path d="M11 13.5H14.5M11 18H14.5M11 22.5H14.5M21.5 19.5H25M21.5 24H25" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                    <path d="M4.5 31H31.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+                <svg class="w-9 h-9 shrink-0 overflow-visible" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.45));">
+                    <defs>
+                        <linearGradient id="erp-header-tower-grad-login" x1="4" y1="4" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#38bdf8"/>
+                            <stop offset="100%" stop-color="#3b82f6"/>
+                        </linearGradient>
+                    </defs>
+                    <path d="M7 31V9.5L18 4.5V31" stroke="url(#erp-header-tower-grad-login)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M18 12.5L29 16.5V31" stroke="url(#erp-header-tower-grad-login)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M11 13.5H14.5M11 18H14.5M11 22.5H14.5M21.5 19.5H25M21.5 24H25" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M4.5 31H31.5" stroke="url(#erp-header-tower-grad-login)" stroke-width="2.1" stroke-linecap="round"/>
                 </svg>
                 <div class="flex flex-col leading-none min-w-0">
                     <!-- Click this title 12 times quickly to reveal registration shortcut -->
@@ -339,7 +357,7 @@
         </header>
 
         <!-- Main Stage: Frosted-Slate Sign-In Card -->
-        <main aria-label="Enterprise ERP Sign In" class="w-full max-w-6xl mx-auto my-auto py-6 sm:py-8 flex items-center justify-center">
+        <main aria-label="Enterprise ERP Sign In" class="w-full max-w-6xl mx-auto my-auto py-6 sm:py-8 flex items-center justify-center overflow-x-hidden">
             <section class="cosmic-glass-card erp-enter erp-delay-2 w-full max-w-[400px] bg-slate-900/75 backdrop-blur-2xl border border-slate-700/60 rounded-2xl shadow-2xl p-7 sm:p-8">
                 <div class="mb-6 text-center">
                     <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight leading-tight">Sign In</h1>
@@ -464,7 +482,7 @@
 
     <!-- Forgot Password Recovery Modal -->
     <div id="forgot-password-modal" role="dialog" aria-modal="true" aria-labelledby="forgot-modal-title" onclick="if (event.target === this) closeForgotPasswordModal()" class="erp-modal-backdrop fixed inset-0 bg-slate-950/75 backdrop-blur-md hidden flex items-center justify-center z-50 p-4 overflow-y-auto">
-        <div class="erp-modal-dialog cosmic-modal-card bg-slate-900/95 backdrop-blur-2xl border border-slate-700/60 rounded-2xl shadow-2xl w-[95%] max-w-md mx-auto p-6 max-h-[90vh] overflow-y-auto space-y-5 text-slate-100">
+        <div class="erp-modal-dialog cosmic-modal-card bg-slate-900/95 backdrop-blur-2xl border border-slate-700/60 rounded-2xl shadow-2xl w-[92vw] max-w-md mx-auto p-6 max-h-[90vh] overflow-y-auto space-y-5 text-slate-100">
             <div class="flex justify-between items-center gap-3 border-b border-slate-700/60 pb-4">
                 <h3 id="forgot-modal-title" class="text-base font-bold leading-snug text-white flex items-center gap-2">
                     <i data-lucide="key-round" class="text-sky-400 w-5 h-5 shrink-0" aria-hidden="true"></i> Reset Password
@@ -524,7 +542,7 @@
 
     <!-- Create Account / Register Modal -->
     <div id="admin-modal" role="dialog" aria-modal="true" aria-labelledby="register-modal-title" onclick="if (event.target === this) closeAdminModal()" class="erp-modal-backdrop fixed inset-0 bg-slate-950/75 backdrop-blur-md hidden flex items-center justify-center z-50 p-4 overflow-y-auto">
-        <div class="erp-modal-dialog cosmic-modal-card bg-slate-900/95 backdrop-blur-2xl border border-slate-700/60 rounded-2xl shadow-2xl w-full max-w-md mx-auto p-5 sm:p-6 max-h-[90vh] overflow-y-auto space-y-5 text-slate-100">
+        <div class="erp-modal-dialog cosmic-modal-card bg-slate-900/95 backdrop-blur-2xl border border-slate-700/60 rounded-2xl shadow-2xl w-[92vw] max-w-md mx-auto p-5 sm:p-6 max-h-[90vh] overflow-y-auto space-y-5 text-slate-100">
             <div class="flex justify-between items-center gap-3 border-b border-slate-700/60 pb-4">
                 <h3 id="register-modal-title" class="text-base font-bold leading-snug text-white flex items-center gap-2">
                     <i data-lucide="user-plus" class="text-sky-400 w-5 h-5 shrink-0" aria-hidden="true"></i> Create Workspace Account
@@ -566,7 +584,7 @@
 
     <!-- Glassmorphic Email Verification Screen Modal -->
     <div id="verification-modal" role="dialog" aria-modal="true" aria-labelledby="verification-modal-title" onclick="if (event.target === this) closeVerificationModal()" class="erp-modal-backdrop fixed inset-0 bg-slate-950/80 backdrop-blur-md hidden flex items-center justify-center z-50 p-4 overflow-y-auto">
-        <div class="erp-modal-dialog cosmic-modal-card bg-slate-900/95 backdrop-blur-2xl border border-slate-700/60 rounded-2xl shadow-2xl w-[95%] max-w-md mx-auto p-6 sm:p-8 max-h-[90vh] overflow-y-auto space-y-5 text-slate-100 text-center relative">
+        <div class="erp-modal-dialog cosmic-modal-card bg-slate-900/95 backdrop-blur-2xl border border-slate-700/60 rounded-2xl shadow-2xl w-[92vw] max-w-md mx-auto p-6 sm:p-8 max-h-[90vh] overflow-y-auto space-y-5 text-slate-100 text-center relative">
             <button type="button" onclick="closeVerificationModal()" class="h-9 w-9 rounded-xl inline-flex items-center justify-center absolute top-4 right-4 text-slate-400 hover:text-white hover:bg-white/10 transition-all duration-200 active:scale-95" aria-label="Close verification dialog">
                 <i data-lucide="x" class="w-5 h-5" aria-hidden="true"></i>
             </button>
@@ -2168,7 +2186,7 @@
                     if (isUnconfirmed) {
                         renderStatusBanner(
                             'login-status',
-                            `Your email (${email}) is not verified yet. Please check your real inbox for the confirmation link or resend it below.`,
+                            `Supabase is still waiting for email confirmation for ${email}. Disable "Confirm email" in your Supabase Auth settings (or configure SUPABASE_SERVICE_ROLE_KEY in Secrets for instant license signup), or resend the link below.`,
                             'error'
                         );
                         setLoginResendVisible(true, email);
@@ -2177,7 +2195,7 @@
                     if (/invalid\s*login\s*credentials/i.test(msg)) {
                         renderStatusBanner(
                             'login-status',
-                            `No verified account exists for "${email}" or the password is incorrect. Only real, inbox-verified accounts can sign in.`,
+                            `No account exists for "${email}" or the password is incorrect.`,
                             'error'
                         );
                         return;
@@ -2187,15 +2205,14 @@
                 }
 
                 const signedInUser = data && data.user;
-                if (!signedInUser || !signedInUser.email_confirmed_at || !validateRealEmail(signedInUser.email).valid) {
+                if (!signedInUser || !validateRealEmail(signedInUser.email).valid) {
                     await window._supabase.auth.signOut().catch(() => {});
                     try { tabAuthStorage.removeItem('erp-tab-auth'); } catch {}
                     renderStatusBanner(
                         'login-status',
-                        `Access blocked: ${email} has not been verified as a real inbox yet. Please confirm the link sent to your email before signing in.`,
+                        `Access blocked: ${email} is not a valid email address.`,
                         'error'
                     );
-                    setLoginResendVisible(true, email);
                     return;
                 }
 
@@ -2349,6 +2366,68 @@
             }
 
             try {
+                // 1) For licensed clients, attempt server-side auto-confirmed registration via /api/auth/register-with-code
+                if (!adminReg && formattedRegCode) {
+                    let serverHandled = false;
+                    try {
+                        const regRes = await fetch('/api/auth/register-with-code', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({
+                                email,
+                                password: pass,
+                                accessCode: formattedRegCode,
+                                termsAccepted: true
+                            })
+                        });
+                        const regPayload = await regRes.json().catch(() => ({}));
+                        if (regRes.ok && regPayload?.ok === true) {
+                            serverHandled = true;
+                            document.getElementById('new-client-email').value = '';
+                            document.getElementById('new-client-pass').value = '';
+                            if (regAccessCodeInput) regAccessCodeInput.value = '';
+                            consentEl.checked = false;
+
+                            const loginEmailEl = document.getElementById('login-email');
+                            if (loginEmailEl) {
+                                loginEmailEl.value = email;
+                                syncEmailFieldValidation(false);
+                            }
+                            if (loginAccessCodeInput) {
+                                loginAccessCodeInput.value = formattedRegCode;
+                                syncAccessCodeFieldValidation(false);
+                            }
+
+                            if (submitBtn) submitBtn.textContent = 'Signing in...';
+                            if (window._supabase) {
+                                const { error: signInErr } = await window._supabase.auth.signInWithPassword({ email, password: pass });
+                                if (!signInErr) {
+                                    const accessResult = await verifyAndClaimClientAccessCode(email, formattedRegCode);
+                                    if (accessResult.ok) {
+                                        window.location.href = 'app.html';
+                                        return;
+                                    }
+                                    await window._supabase.auth.signOut().catch(() => {});
+                                }
+                            }
+
+                            closeAnimatedModal(document.getElementById('admin-modal'), () => {
+                                renderStatusBanner('admin-status', '');
+                                renderStatusBanner('login-status', `Account created and license verified for ${email}. Click Sign In to open your workspace.`, 'success');
+                            });
+                            return;
+                        }
+                        if (!regRes.ok || !regPayload?.fallbackClientSignup) {
+                            serverHandled = true;
+                            renderStatusBanner('admin-status', regPayload?.error || 'Unable to create account with this license code.', 'error');
+                            return;
+                        }
+                    } catch {
+                        if (serverHandled) return;
+                    }
+                }
+
+                // 2) Fallback to client-side Supabase signUp (works immediately when Supabase "Confirm email" is disabled)
                 const emailRedirectTo = window.location.href.split('#')[0].split('?')[0];
                 const { data, error } = await signupClient.auth.signUp({
                     email,
@@ -2358,7 +2437,9 @@
                         data: {
                             terms_accepted_at: new Date().toISOString(),
                             age_18_confirmed: true,
-                            email_unsubscribed: false
+                            email_unsubscribed: false,
+                            license_verified: !adminReg && Boolean(formattedRegCode),
+                            access_code_verified: !adminReg && Boolean(formattedRegCode)
                         }
                     }
                 });
@@ -2387,15 +2468,44 @@
                     syncAccessCodeFieldValidation(false);
                 }
 
-                if (data?.user && (!data?.session || !data.user.email_confirmed_at)) {
+                // If Supabase issued a session immediately (no inbox confirmation required), sign straight in
+                if (data?.session && window._supabase) {
+                    if (submitBtn) submitBtn.textContent = 'Signing in...';
+                    const { error: sessionErr } = await window._supabase.auth.setSession({
+                        access_token: data.session.access_token,
+                        refresh_token: data.session.refresh_token
+                    });
+                    if (!sessionErr) {
+                        if (!adminReg && formattedRegCode) {
+                            const accessResult = await verifyAndClaimClientAccessCode(email, formattedRegCode);
+                            if (!accessResult.ok) {
+                                await window._supabase.auth.signOut().catch(() => {});
+                                renderStatusBanner('admin-status', accessResult.message || ACCESS_DENIED_CODE_MSG, 'error');
+                                return;
+                            }
+                        }
+                        window.location.href = 'app.html';
+                        return;
+                    }
+                }
+
+                if (data?.user && !data?.session) {
                     closeAnimatedModal(document.getElementById('admin-modal'), () => {
                         renderStatusBanner('admin-status', '');
-                        openVerificationModal(email);
+                        renderStatusBanner(
+                            'login-status',
+                            `Account created for ${email} with your valid license code. To skip inbox confirmation automatically, disable "Confirm email" in Supabase Auth settings (or set SUPABASE_SERVICE_ROLE_KEY in Secrets), or confirm via the email link.`,
+                            'info'
+                        );
+                        setLoginResendVisible(true, email);
                     });
                     return;
                 }
 
-                renderStatusBanner('admin-status', `Verification link sent to ${email}. Please confirm your real inbox before signing in.`, 'success');
+                closeAnimatedModal(document.getElementById('admin-modal'), () => {
+                    renderStatusBanner('admin-status', '');
+                    renderStatusBanner('login-status', `Account created for ${email}. You can sign in immediately with your password and access code.`, 'success');
+                });
             } catch (err) {
                 renderStatusBanner('admin-status', formatSupabaseError(err, 'Unable to create account'), 'error');
             } finally {
