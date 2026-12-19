@@ -125,8 +125,8 @@
                 background: white !important;
                 backdrop-filter: none !important;
             }
-            body:not(.printing-invoice):not(.printing-thermal) main,
-            body:not(.printing-invoice):not(.printing-thermal) #main-content-area {
+            body:not(.printing-invoice):not(.printing-thermal):not(.printing-statement) main,
+            body:not(.printing-invoice):not(.printing-thermal):not(.printing-statement) #main-content-area {
                 display: block !important;
                 width: 100% !important;
                 height: auto !important;
@@ -136,10 +136,10 @@
                 overflow: visible !important;
                 background: white !important;
             }
-            body:not(.printing-invoice):not(.printing-thermal) .view-section {
+            body:not(.printing-invoice):not(.printing-thermal):not(.printing-statement) .view-section {
                 display: none !important;
             }
-            body:not(.printing-invoice):not(.printing-thermal) #view-reports {
+            body:not(.printing-invoice):not(.printing-thermal):not(.printing-statement) #view-reports {
                 display: block !important;
                 width: 72mm !important;
                 max-width: 100% !important;
@@ -149,27 +149,27 @@
                 font-size: 9pt !important;
                 line-height: 1.25 !important;
             }
-            body:not(.printing-invoice):not(.printing-thermal) #print-report-header {
+            body:not(.printing-invoice):not(.printing-thermal):not(.printing-statement) #print-report-header {
                 display: block !important;
                 margin: 0 0 3mm !important;
                 padding: 0 0 2mm !important;
                 border-bottom: 1px dashed #000 !important;
                 text-align: center !important;
             }
-            body:not(.printing-invoice):not(.printing-thermal) #print-report-header h1 {
+            body:not(.printing-invoice):not(.printing-thermal):not(.printing-statement) #print-report-header h1 {
                 font-size: 12pt !important;
                 color: #000 !important;
             }
-            body:not(.printing-invoice):not(.printing-thermal) #print-report-header p {
+            body:not(.printing-invoice):not(.printing-thermal):not(.printing-statement) #print-report-header p {
                 margin: 1mm 0 0 !important;
                 font-size: 8pt !important;
                 color: #333 !important;
             }
-            body:not(.printing-invoice):not(.printing-thermal) #view-reports > .kpi-print-grid {
+            body:not(.printing-invoice):not(.printing-thermal):not(.printing-statement) #view-reports > .kpi-print-grid {
                 display: block !important;
                 margin: 0 !important;
             }
-            body:not(.printing-invoice):not(.printing-thermal) #view-reports > .kpi-print-grid > div {
+            body:not(.printing-invoice):not(.printing-thermal):not(.printing-statement) #view-reports > .kpi-print-grid > div {
                 display: flex !important;
                 align-items: center !important;
                 justify-content: space-between !important;
@@ -182,18 +182,18 @@
                 background: white !important;
                 box-shadow: none !important;
             }
-            body:not(.printing-invoice):not(.printing-thermal) #view-reports > .kpi-print-grid > div span {
+            body:not(.printing-invoice):not(.printing-thermal):not(.printing-statement) #view-reports > .kpi-print-grid > div span {
                 color: #333 !important;
                 font-size: 8pt !important;
             }
-            body:not(.printing-invoice):not(.printing-thermal) #view-reports > .kpi-print-grid > div h4 {
+            body:not(.printing-invoice):not(.printing-thermal):not(.printing-statement) #view-reports > .kpi-print-grid > div h4 {
                 color: #000 !important;
                 font-size: 10pt !important;
                 white-space: nowrap !important;
             }
-            body:not(.printing-invoice):not(.printing-thermal) #view-reports > .kpi-print-grid,
-            body:not(.printing-invoice):not(.printing-thermal) #view-reports > .kpi-print-grid > div,
-            body:not(.printing-invoice):not(.printing-thermal) #print-report-header {
+            body:not(.printing-invoice):not(.printing-thermal):not(.printing-statement) #view-reports > .kpi-print-grid,
+            body:not(.printing-invoice):not(.printing-thermal):not(.printing-statement) #view-reports > .kpi-print-grid > div,
+            body:not(.printing-invoice):not(.printing-thermal):not(.printing-statement) #print-report-header {
                 break-inside: avoid !important;
                 page-break-inside: avoid !important;
             }
@@ -287,8 +287,51 @@
                 width: 76mm !important;
                 font-size: 9pt !important;
             }
+            body.printing-statement > *:not(#statement-print-sheet),
+            body.printing-statement main,
+            body.printing-statement #mobile-sidebar-backdrop,
+            body.printing-statement #app-modal,
+            body.printing-statement #movement-modal,
+            body.printing-statement #expense-modal,
+            body.printing-statement #credit-payment-modal,
+            body.printing-statement #supplier-payment-modal,
+            body.printing-statement #employee-modal,
+            body.printing-statement #employee-advance-modal,
+            body.printing-statement #employee-payout-modal,
+            body.printing-statement #invoice-modal,
+            body.printing-statement #confirm-modal,
+            body.printing-statement #delete-account-modal,
+            body.printing-statement #pdf-report-modal,
+            body.printing-statement #barcode-scanner-modal,
+            body.printing-statement #ai-advisor-fab,
+            body.printing-statement #ai-advisor-backdrop,
+            body.printing-statement #ai-advisor-drawer {
+                display: none !important;
+            }
+            body.printing-statement #statement-print-sheet {
+                display: block !important;
+                width: 100% !important;
+                max-width: 190mm !important;
+                margin: 0 auto !important;
+                padding: 4mm 2mm !important;
+                background: #ffffff !important;
+                color: #0f172a !important;
+                font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            body.printing-statement #statement-print-sheet table {
+                break-inside: auto !important;
+                page-break-inside: auto !important;
+            }
+            body.printing-statement #statement-print-sheet tr,
+            body.printing-statement #statement-print-sheet .statement-print-keep {
+                break-inside: avoid !important;
+                page-break-inside: avoid !important;
+            }
         }
-        #print-report-header {
+        #print-report-header,
+        #statement-print-sheet {
             display: none;
         }
         .smoked-glass-card {
@@ -742,6 +785,12 @@
                         <span class="sidebar-hide-collapsed">Employees</span>
                     </span>
                     <span id="nav-employees-badge" class="sidebar-hide-collapsed hidden px-2 py-0.5 rounded-full text-[11px] font-mono font-bold bg-amber-500 text-slate-950 tabular-nums shrink-0">0</span>
+                </button>
+                <button type="button" onclick="switchView('statements')" id="nav-statements" title="Reports &amp; Statements" class="erp-nav-item w-full min-h-[38px] flex items-center justify-between gap-2 px-3 py-2 rounded-xl border border-transparent text-slate-600 hover:text-[#0f172a] hover:bg-slate-100/80 dark:text-slate-400 dark:hover:text-white dark:hover:bg-white/[0.06] font-medium text-[13px] leading-snug whitespace-nowrap">
+                    <span class="flex items-center gap-2.5">
+                        <i data-lucide="file-spreadsheet" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+                        <span class="sidebar-hide-collapsed">Reports</span>
+                    </span>
                 </button>
                 <button type="button" onclick="openAiAdvisorDrawer()" id="nav-ai-advisor" title="AI Advisor" class="erp-nav-item w-full min-h-[38px] flex items-center justify-between gap-2 px-3 py-2 rounded-xl border border-transparent text-slate-600 hover:text-[#0f172a] hover:bg-slate-100/80 dark:text-slate-400 dark:hover:text-white dark:hover:bg-white/[0.06] font-medium text-[13px] leading-snug whitespace-nowrap">
                     <span class="flex items-center gap-2.5">
@@ -2138,8 +2187,161 @@
                 </div>
             </div>
 
+            <!-- 8. Reports & Statements (التقارير المالية) View -->
+            <div id="view-statements" class="view-section hidden space-y-5">
+                <!-- Header & Period Filter Bar -->
+                <div class="erp-enter erp-delay-1 smoked-glass-card bg-white border border-slate-200/80 shadow-sm dark:bg-slate-900/75 dark:backdrop-blur-2xl dark:border-slate-700/60 dark:shadow-2xl p-5 sm:p-6 rounded-2xl space-y-4">
+                    <div class="flex flex-col md:flex-row md:flex-wrap md:items-center md:justify-between gap-4">
+                        <div class="min-w-0 md:min-w-[240px] flex-1">
+                            <h3 class="text-lg font-bold tracking-tight text-[#0f172a] dark:text-white flex items-center gap-2">
+                                <i data-lucide="file-spreadsheet" class="w-5 h-5 text-blue-600 dark:text-sky-400 shrink-0" aria-hidden="true"></i>
+                                <span>Reports &amp; Financial Statements</span>
+                            </h3>
+                            <p id="stmt-period-subtitle" class="text-xs text-slate-500 dark:text-slate-400 mt-1">Profit &amp; Loss Statement, top-performing SKUs, and expense breakdown in DH.</p>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+                            <button type="button" onclick="printFinancialStatement()" class="ios-liquid-btn ios-liquid-primary h-10 px-4 rounded-xl text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 transition-colors active:scale-95">
+                                <i data-lucide="printer" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+                                <span>Print Official Report (A4)</span>
+                            </button>
+                            <button type="button" onclick="exportFinancialStatementCsv()" class="ios-liquid-btn ios-liquid-emerald h-10 px-4 rounded-xl text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 transition-colors active:scale-95">
+                                <i data-lucide="download" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+                                <span>Export CSV / Excel</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Period Quick Pills & Custom Date Range Picker -->
+                    <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 pt-3 border-t border-slate-200/70 dark:border-slate-700/60">
+                        <div class="space-y-1.5">
+                            <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Reporting Period</span>
+                            <div class="inline-flex flex-wrap items-center gap-1.5 p-1 rounded-xl bg-slate-100 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-700/60" role="group" aria-label="Reporting period selector">
+                                <button id="stmt-period-today" type="button" onclick="setStatementPeriod('today')" class="h-8 px-3.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap">Today</button>
+                                <button id="stmt-period-week" type="button" onclick="setStatementPeriod('week')" class="h-8 px-3.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap">This Week</button>
+                                <button id="stmt-period-month" type="button" onclick="setStatementPeriod('month')" class="h-8 px-3.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap">This Month</button>
+                                <button id="stmt-period-year" type="button" onclick="setStatementPeriod('year')" class="h-8 px-3.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap">This Year</button>
+                                <button id="stmt-period-custom" type="button" onclick="setStatementPeriod('custom')" class="h-8 px-3.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap">Custom</button>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full lg:w-auto">
+                            <div>
+                                <label for="stmt-date-from" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">From Date</label>
+                                <input id="stmt-date-from" type="date" onchange="onStatementDateInputChange()" class="erp-input w-full min-w-0 h-10 bg-slate-50 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-700/60 rounded-xl px-3 py-2 text-xs sm:text-sm text-[#0f172a] dark:text-white font-mono tabular-nums">
+                            </div>
+                            <div>
+                                <label for="stmt-date-to" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">To Date</label>
+                                <input id="stmt-date-to" type="date" onchange="onStatementDateInputChange()" class="erp-input w-full min-w-0 h-10 bg-slate-50 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-700/60 rounded-xl px-3 py-2 text-xs sm:text-sm text-[#0f172a] dark:text-white font-mono tabular-nums">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5 Executive Statement KPI Cards -->
+                <div class="erp-enter erp-delay-2 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-4">
+                    <div class="smoked-glass-card bg-white border border-slate-200/80 border-t-2 border-t-blue-500 shadow-sm dark:bg-slate-900/75 dark:backdrop-blur-2xl dark:border-slate-700/60 dark:border-t-sky-400 p-4 sm:p-5 rounded-2xl flex flex-col justify-between gap-2">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Gross Sales Revenue</span>
+                        <h4 id="stmt-kpi-revenue" class="text-xl sm:text-2xl font-extrabold font-mono tabular-nums text-[#0f172a] dark:text-white">0,00 DH</h4>
+                        <span id="stmt-kpi-revenue-sub" class="text-[11px] font-medium text-slate-500 dark:text-slate-400">0 sales · 0 units</span>
+                    </div>
+                    <div class="smoked-glass-card bg-white border border-slate-200/80 border-t-2 border-t-slate-400 shadow-sm dark:bg-slate-900/75 dark:backdrop-blur-2xl dark:border-slate-700/60 dark:border-t-slate-400 p-4 sm:p-5 rounded-2xl flex flex-col justify-between gap-2">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Cost of Goods (COGS)</span>
+                        <h4 id="stmt-kpi-cogs" class="text-xl sm:text-2xl font-extrabold font-mono tabular-nums text-[#0f172a] dark:text-white">0,00 DH</h4>
+                        <span id="stmt-kpi-cogs-sub" class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Net of customer returns</span>
+                    </div>
+                    <div class="smoked-glass-card bg-white border border-slate-200/80 border-t-2 border-t-sky-500 shadow-sm dark:bg-slate-900/75 dark:backdrop-blur-2xl dark:border-slate-700/60 dark:border-t-sky-500 p-4 sm:p-5 rounded-2xl flex flex-col justify-between gap-2">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Gross Profit</span>
+                        <h4 id="stmt-kpi-gross" class="text-xl sm:text-2xl font-extrabold font-mono tabular-nums text-sky-600 dark:text-sky-400">0,00 DH</h4>
+                        <span id="stmt-kpi-gross-sub" class="text-[11px] font-semibold font-mono text-slate-500 dark:text-slate-400">0.0% gross margin</span>
+                    </div>
+                    <div class="smoked-glass-card bg-white border border-slate-200/80 border-t-2 border-t-amber-500 shadow-sm dark:bg-slate-900/75 dark:backdrop-blur-2xl dark:border-slate-700/60 dark:border-t-amber-400 p-4 sm:p-5 rounded-2xl flex flex-col justify-between gap-2">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Expenses &amp; Payroll</span>
+                        <h4 id="stmt-kpi-expenses" class="text-xl sm:text-2xl font-extrabold font-mono tabular-nums text-amber-600 dark:text-amber-400">0,00 DH</h4>
+                        <span id="stmt-kpi-expenses-sub" class="text-[11px] font-medium text-slate-500 dark:text-slate-400">0 records</span>
+                    </div>
+                    <div class="smoked-glass-card bg-white border border-slate-200/80 border-t-2 border-t-emerald-500 shadow-sm dark:bg-slate-900/75 dark:backdrop-blur-2xl dark:border-slate-700/60 dark:border-t-emerald-400 p-4 sm:p-5 rounded-2xl flex flex-col justify-between gap-2">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">True Net Profit</span>
+                        <h4 id="stmt-kpi-net" class="text-xl sm:text-2xl font-extrabold font-mono tabular-nums text-emerald-600 dark:text-emerald-400">0,00 DH</h4>
+                        <span id="stmt-kpi-net-badge" class="inline-flex w-fit items-center px-2 py-0.5 rounded-full text-[11px] font-mono font-bold bg-emerald-500/10 text-emerald-700 border border-emerald-500/25 dark:text-emerald-400 tabular-nums">0.0% margin</span>
+                    </div>
+                </div>
+
+                <!-- Structured Executive Profit & Loss Statement Card -->
+                <section class="erp-enter erp-delay-3 smoked-glass-card bg-white border border-slate-200/80 shadow-sm dark:bg-slate-900/75 dark:backdrop-blur-2xl dark:border-slate-700/60 dark:shadow-2xl p-5 sm:p-6 rounded-2xl space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <div class="min-w-0 flex-1">
+                            <h4 class="font-bold text-[#0f172a] dark:text-white text-base leading-snug">Executive Profit &amp; Loss Statement</h4>
+                            <p id="stmt-pnl-caption" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Structured Moroccan Dirham (DH) income statement calculated live from posted sales, returns, expenses, and payroll.</p>
+                        </div>
+                        <span id="stmt-range-badge" class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-mono font-semibold bg-blue-600/10 text-blue-700 border border-blue-500/25 dark:bg-sky-500/15 dark:text-sky-300 dark:border-sky-400/30 whitespace-nowrap shrink-0">—</span>
+                    </div>
+
+                    <div class="w-full overflow-x-auto -mx-2 px-2">
+                        <div class="min-w-[600px] rounded-2xl border border-slate-200/80 dark:border-slate-700/60 overflow-hidden">
+                            <table class="w-full min-w-[600px] text-left border-collapse text-sm">
+                                <thead>
+                                    <tr class="bg-slate-50 dark:bg-slate-950/50 border-b border-slate-200/80 dark:border-slate-700/60 text-slate-500 dark:text-slate-400 text-xs uppercase tracking-wider font-semibold whitespace-nowrap">
+                                        <th class="px-5 py-3.5">Statement Line Item</th>
+                                        <th class="px-5 py-3.5">Details / Basis</th>
+                                        <th class="px-5 py-3.5 text-right">Amount (DH)</th>
+                                        <th class="px-5 py-3.5 text-right">% of Net Sales</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="stmt-pnl-table-body" class="divide-y divide-slate-200/70 dark:divide-slate-700/60"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div id="stmt-memo-strip" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-1"></div>
+                </section>
+
+                <!-- Top Performing Products & Expense Category Breakdown -->
+                <div class="grid grid-cols-1 xl:grid-cols-12 gap-5">
+                    <section class="erp-enter erp-delay-4 xl:col-span-7 smoked-glass-card bg-white border border-slate-200/80 shadow-sm dark:bg-slate-900/75 dark:backdrop-blur-2xl dark:border-slate-700/60 dark:shadow-2xl p-5 sm:p-6 rounded-2xl space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="min-w-0 flex-1">
+                                <h4 class="font-bold text-[#0f172a] dark:text-white text-base leading-snug">Top Performing Products</h4>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Ranked by net gross profit generated during the selected period.</p>
+                            </div>
+                            <span id="stmt-products-count-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-slate-100 text-slate-600 border border-slate-200/80 dark:bg-white/[0.06] dark:text-slate-300 dark:border-slate-700/60 whitespace-nowrap shrink-0">0 SKUs</span>
+                        </div>
+                        <div class="w-full overflow-x-auto -mx-2 px-2">
+                            <div class="min-w-[600px] rounded-2xl border border-slate-200/80 dark:border-slate-700/60 overflow-hidden">
+                                <table class="w-full min-w-[600px] text-left border-collapse text-sm">
+                                    <thead>
+                                        <tr class="bg-slate-50 dark:bg-slate-950/50 border-b border-slate-200/80 dark:border-slate-700/60 text-slate-500 dark:text-slate-400 text-xs uppercase tracking-wider font-semibold whitespace-nowrap">
+                                            <th class="px-4 py-3">Product / SKU</th>
+                                            <th class="px-4 py-3 text-right">Net Units</th>
+                                            <th class="px-4 py-3 text-right">Revenue</th>
+                                            <th class="px-4 py-3 text-right">COGS</th>
+                                            <th class="px-4 py-3 text-right">Profit</th>
+                                            <th class="px-4 py-3 text-right">Margin</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="stmt-top-products-body" class="divide-y divide-slate-200/70 dark:divide-slate-700/60"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="erp-enter erp-delay-5 xl:col-span-5 smoked-glass-card bg-white border border-slate-200/80 shadow-sm dark:bg-slate-900/75 dark:backdrop-blur-2xl dark:border-slate-700/60 dark:shadow-2xl p-5 sm:p-6 rounded-2xl space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="min-w-0 flex-1">
+                                <h4 class="font-bold text-[#0f172a] dark:text-white text-base leading-snug">Expense Category Breakdown</h4>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Share of operating expenses &amp; staff payroll for the period.</p>
+                            </div>
+                            <span id="stmt-categories-count-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-slate-100 text-slate-600 border border-slate-200/80 dark:bg-white/[0.06] dark:text-slate-300 dark:border-slate-700/60 whitespace-nowrap shrink-0">0 categories</span>
+                        </div>
+                        <div id="stmt-categories-body" class="space-y-3"></div>
+                    </section>
+                </div>
+            </div>
+
         </div>
     </main>
+
+    <!-- Formal White A4 Printable Official Statement Sheet (Hidden on screen, shown only during printing-statement) -->
+    <section id="statement-print-sheet" aria-hidden="true"></section>
 
     <!-- Professional Edit/Add Modal Overlay -->
     <div id="app-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" onclick="if (event.target === this) closeModal()" class="erp-modal-backdrop fixed inset-0 bg-slate-950/75 dark:bg-[#0f172a]/85 backdrop-blur-md hidden flex items-center justify-center z-50 p-4 overflow-y-auto">
@@ -4097,6 +4299,11 @@
                     title: 'Employees',
                     subtitle: 'Manage staff directory, monthly salaries & daily wages, advances, and payroll payouts in DH.'
                 },
+                statements: {
+                    group: 'Finance & System',
+                    title: 'Reports & Statements',
+                    subtitle: 'Executive Profit & Loss Statement, top-performing products, A4 official printouts, and CSV export in DH.'
+                },
                 settings: {
                     group: 'Finance & System',
                     title: 'Settings & Branches',
@@ -5527,6 +5734,7 @@
             renderEmployeesTable();
             renderAnalyticsSection();
             renderExpenses();
+            renderFinancialStatements();
             if (window.lucide) lucide.createIcons();
         }
 
@@ -13364,8 +13572,653 @@
             quickMovementFromScan,
             quickFilterInventoryFromScan,
             quickAddProductWithScannedSku,
-            quickEditFromScan
+            quickEditFromScan,
+            setStatementPeriod,
+            onStatementDateInputChange,
+            printFinancialStatement,
+            exportFinancialStatementCsv
         });
+
+        // =========================================================================
+        // REPORTS & FINANCIAL STATEMENTS MODULE (PROFIT & LOSS + A4 PRINT + CSV)
+        // =========================================================================
+        let statementPeriod = 'month'; // 'today' | 'week' | 'month' | 'year' | 'custom'
+        let statementCustomFrom = '';
+        let statementCustomTo = '';
+
+        function getStatementDateBounds(period = statementPeriod) {
+            const today = new Date();
+            today.setHours(12, 0, 0, 0);
+            const fmt = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+            const todayStr = fmt(today);
+
+            if (period === 'today') {
+                return { period: 'today', label: 'Today', from: todayStr, to: todayStr };
+            }
+            if (period === 'week') {
+                const start = new Date(today);
+                const day = (start.getDay() + 6) % 7; // Monday start
+                start.setDate(start.getDate() - day);
+                return { period: 'week', label: 'This Week', from: fmt(start), to: todayStr };
+            }
+            if (period === 'year') {
+                return { period: 'year', label: `This Year (${today.getFullYear()})`, from: `${today.getFullYear()}-01-01`, to: `${today.getFullYear()}-12-31` };
+            }
+            if (period === 'custom') {
+                const fromInput = document.getElementById('stmt-date-from')?.value || statementCustomFrom || todayStr;
+                const toInput = document.getElementById('stmt-date-to')?.value || statementCustomTo || todayStr;
+                const from = fromInput <= toInput ? fromInput : toInput;
+                const to = fromInput <= toInput ? toInput : fromInput;
+                return { period: 'custom', label: 'Custom Range', from, to };
+            }
+            const firstOfMonth = new Date(today.getFullYear(), today.getMonth(), 1, 12);
+            const lastOfMonth = new Date(today.getFullYear(), today.getMonth() + 1, 0, 12);
+            return { period: 'month', label: 'This Month', from: fmt(firstOfMonth), to: fmt(lastOfMonth) };
+        }
+
+        function computeFinancialStatementData(bounds = getStatementDateBounds()) {
+            const inRange = (rawDate) => {
+                const d = String(rawDate || '').slice(0, 10);
+                if (!d) return false;
+                if (bounds.from && d < bounds.from) return false;
+                if (bounds.to && d > bounds.to) return false;
+                return true;
+            };
+
+            const periodMovements = appData.movements.filter(m => inRange(m.date));
+            const periodExpenses = appData.expenses.filter(e => inRange(e.date));
+
+            let grossSalesRevenue = 0;
+            let returnsRevenue = 0;
+            let netSalesRevenue = 0;
+            let netCOGS = 0;
+            let grossProfit = 0;
+            let unitsSold = 0;
+            let unitsReturned = 0;
+            let salesCount = 0;
+            let stockInSpend = 0;
+            let stockInUnits = 0;
+
+            const productMap = new Map();
+            const skuLookup = new Map();
+            appData.inventory.forEach(item => {
+                const p = getNormalizedProduct(item);
+                if (p.name) skuLookup.set(p.name.trim().toLowerCase(), p.sku || '');
+            });
+
+            periodMovements.forEach(m => {
+                if (m.type === 'in') {
+                    stockInSpend += parseNumericValue(m.totalCost, 0);
+                    stockInUnits += parseNumericValue(m.quantity, 0);
+                    return;
+                }
+                if (m.type !== 'out' && m.type !== 'return') return;
+
+                const d = getMovementFinancialDelta(m);
+                const qty = Math.max(0, parseNumericValue(m.quantity, 0));
+                if (m.type === 'out') {
+                    grossSalesRevenue += d.revenueDelta;
+                    unitsSold += qty;
+                    salesCount++;
+                } else {
+                    returnsRevenue += Math.abs(d.revenueDelta);
+                    unitsReturned += qty;
+                }
+                netSalesRevenue += d.revenueDelta;
+                netCOGS += d.cogsDelta;
+                grossProfit += d.profitDelta;
+
+                const pName = String(m.productName || 'Unnamed Product').trim() || 'Unnamed Product';
+                const pKey = pName.toLowerCase();
+                if (!productMap.has(pKey)) {
+                    productMap.set(pKey, {
+                        name: pName,
+                        sku: m.sku || skuLookup.get(pKey) || '',
+                        netUnits: 0,
+                        revenue: 0,
+                        cogs: 0,
+                        profit: 0
+                    });
+                }
+                const entry = productMap.get(pKey);
+                entry.netUnits += d.unitsDelta;
+                entry.revenue += d.revenueDelta;
+                entry.cogs += d.cogsDelta;
+                entry.profit += d.profitDelta;
+            });
+
+            const round2 = (n) => Math.round((Number(n) || 0) * 100) / 100;
+            grossSalesRevenue = round2(grossSalesRevenue);
+            returnsRevenue = round2(returnsRevenue);
+            netSalesRevenue = round2(netSalesRevenue);
+            netCOGS = round2(netCOGS);
+            grossProfit = round2(grossProfit);
+
+            let operatingExclPayroll = 0;
+            let staffPayroll = 0;
+            const categoryMap = new Map();
+
+            periodExpenses.forEach(exp => {
+                const amt = Math.max(0, parseNumericValue(exp.amount, 0));
+                const cat = String(exp.category || 'other').trim().toLowerCase() || 'other';
+                if (cat === 'salaries') {
+                    staffPayroll += amt;
+                } else {
+                    operatingExclPayroll += amt;
+                }
+                if (!categoryMap.has(cat)) {
+                    categoryMap.set(cat, { category: cat, count: 0, total: 0 });
+                }
+                const c = categoryMap.get(cat);
+                c.count++;
+                c.total += amt;
+            });
+
+            operatingExclPayroll = round2(operatingExclPayroll);
+            staffPayroll = round2(staffPayroll);
+            const totalExpensesAndPayroll = round2(operatingExclPayroll + staffPayroll);
+            const netProfit = round2(grossProfit - totalExpensesAndPayroll);
+            const grossMarginPct = netSalesRevenue > 0 ? (grossProfit / netSalesRevenue) * 100 : 0;
+            const netMarginPct = netSalesRevenue > 0 ? (netProfit / netSalesRevenue) * 100 : 0;
+
+            let openAdvancesInPeriod = 0;
+            appData.employees.forEach(emp => {
+                const advs = Array.isArray(emp?.advances) ? emp.advances : [];
+                advs.forEach(adv => {
+                    if (inRange(adv?.date)) {
+                        openAdvancesInPeriod += Math.max(0, parseNumericValue(adv.amount, 0));
+                    }
+                });
+            });
+            openAdvancesInPeriod = round2(openAdvancesInPeriod);
+
+            let totalClientDebt = 0;
+            let totalSupplierDebt = 0;
+            appData.movements.forEach(m => {
+                const info = getMovementPaymentInfo(m);
+                if (m.type === 'out' && info.remainingDebt > 0.005) totalClientDebt += info.remainingDebt;
+                if (m.type === 'in' && info.remainingDebt > 0.005) totalSupplierDebt += info.remainingDebt;
+            });
+            totalClientDebt = round2(totalClientDebt);
+            totalSupplierDebt = round2(totalSupplierDebt);
+
+            const topProducts = Array.from(productMap.values())
+                .map(p => ({
+                    ...p,
+                    netUnits: round2(p.netUnits),
+                    revenue: round2(p.revenue),
+                    cogs: round2(p.cogs),
+                    profit: round2(p.profit),
+                    marginPct: p.revenue > 0 ? (p.profit / p.revenue) * 100 : 0
+                }))
+                .sort((a, b) => (b.profit - a.profit) || (b.revenue - a.revenue));
+
+            const categoryBreakdown = Array.from(categoryMap.values())
+                .map(c => ({
+                    ...c,
+                    total: round2(c.total),
+                    sharePct: totalExpensesAndPayroll > 0 ? (c.total / totalExpensesAndPayroll) * 100 : 0
+                }))
+                .sort((a, b) => b.total - a.total);
+
+            return {
+                bounds,
+                salesCount,
+                unitsSold: round2(unitsSold),
+                unitsReturned: round2(unitsReturned),
+                grossSalesRevenue,
+                returnsRevenue,
+                netSalesRevenue,
+                netCOGS,
+                grossProfit,
+                grossMarginPct,
+                operatingExclPayroll,
+                staffPayroll,
+                totalExpensesAndPayroll,
+                netProfit,
+                netMarginPct,
+                stockInSpend: round2(stockInSpend),
+                stockInUnits: round2(stockInUnits),
+                openAdvancesInPeriod,
+                totalClientDebt,
+                totalSupplierDebt,
+                expensesCount: periodExpenses.length,
+                topProducts,
+                categoryBreakdown,
+                periodMovements,
+                periodExpenses
+            };
+        }
+
+        function setStatementPeriod(period) {
+            statementPeriod = ['today', 'week', 'month', 'year', 'custom'].includes(period) ? period : 'month';
+            const bounds = getStatementDateBounds(statementPeriod);
+            const fromEl = document.getElementById('stmt-date-from');
+            const toEl = document.getElementById('stmt-date-to');
+            if (statementPeriod !== 'custom') {
+                if (fromEl) fromEl.value = bounds.from;
+                if (toEl) toEl.value = bounds.to;
+            } else {
+                if (fromEl && !fromEl.value) fromEl.value = bounds.from;
+                if (toEl && !toEl.value) toEl.value = bounds.to;
+                statementCustomFrom = fromEl ? fromEl.value : bounds.from;
+                statementCustomTo = toEl ? toEl.value : bounds.to;
+            }
+            renderFinancialStatements();
+        }
+
+        function onStatementDateInputChange() {
+            const fromEl = document.getElementById('stmt-date-from');
+            const toEl = document.getElementById('stmt-date-to');
+            statementCustomFrom = fromEl ? fromEl.value : '';
+            statementCustomTo = toEl ? toEl.value : '';
+            statementPeriod = 'custom';
+            renderFinancialStatements();
+        }
+
+        function renderFinancialStatements() {
+            const viewEl = document.getElementById('view-statements');
+            if (!viewEl) return;
+
+            const bounds = getStatementDateBounds(statementPeriod);
+            const fromEl = document.getElementById('stmt-date-from');
+            const toEl = document.getElementById('stmt-date-to');
+            if (fromEl && !fromEl.value) fromEl.value = bounds.from;
+            if (toEl && !toEl.value) toEl.value = bounds.to;
+
+            const activeBtnCls = 'h-8 px-3.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap bg-blue-600 text-white shadow-sm';
+            const idleBtnCls = 'h-8 px-3.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap text-slate-600 dark:text-slate-400 hover:bg-white/70 dark:hover:bg-white/10';
+            ['today', 'week', 'month', 'year', 'custom'].forEach(key => {
+                const btn = document.getElementById(`stmt-period-${key}`);
+                if (btn) btn.className = key === statementPeriod ? activeBtnCls : idleBtnCls;
+            });
+
+            const data = computeFinancialStatementData(bounds);
+            const rangeText = bounds.from === bounds.to ? bounds.from : `${bounds.from} → ${bounds.to}`;
+
+            const rangeBadge = document.getElementById('stmt-range-badge');
+            if (rangeBadge) rangeBadge.textContent = `${bounds.label} · ${rangeText}`;
+            const subEl = document.getElementById('stmt-period-subtitle');
+            if (subEl) subEl.textContent = `Profit & Loss Statement (${bounds.label}: ${rangeText}) — Live figures in Moroccan Dirham (DH).`;
+
+            const revEl = document.getElementById('stmt-kpi-revenue');
+            const revSubEl = document.getElementById('stmt-kpi-revenue-sub');
+            const cogsEl = document.getElementById('stmt-kpi-cogs');
+            const grossEl = document.getElementById('stmt-kpi-gross');
+            const grossSubEl = document.getElementById('stmt-kpi-gross-sub');
+            const expEl = document.getElementById('stmt-kpi-expenses');
+            const expSubEl = document.getElementById('stmt-kpi-expenses-sub');
+            const netEl = document.getElementById('stmt-kpi-net');
+            const netBadgeEl = document.getElementById('stmt-kpi-net-badge');
+
+            if (revEl) revEl.textContent = formatDH(data.grossSalesRevenue);
+            if (revSubEl) revSubEl.textContent = `${data.salesCount} sale${data.salesCount === 1 ? '' : 's'} · ${formatQtyValue(data.unitsSold)} units${data.unitsReturned > 0 ? ` · ${formatQtyValue(data.unitsReturned)} ret.` : ''}`;
+            if (cogsEl) cogsEl.textContent = formatDH(data.netCOGS);
+            if (grossEl) {
+                grossEl.textContent = formatSignedDH(data.grossProfit);
+                grossEl.className = `text-xl sm:text-2xl font-extrabold font-mono tabular-nums ${data.grossProfit >= 0 ? 'text-sky-600 dark:text-sky-400' : 'text-red-600 dark:text-red-400'}`;
+            }
+            if (grossSubEl) grossSubEl.textContent = `${data.grossMarginPct.toFixed(1)}% gross margin`;
+            if (expEl) expEl.textContent = formatDH(data.totalExpensesAndPayroll);
+            if (expSubEl) expSubEl.textContent = `Ops: ${formatDH(data.operatingExclPayroll)} · Payroll: ${formatDH(data.staffPayroll)}`;
+            if (netEl) {
+                netEl.textContent = formatSignedDH(data.netProfit);
+                netEl.className = `text-xl sm:text-2xl font-extrabold font-mono tabular-nums ${data.netProfit >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-red-600 dark:text-red-400'}`;
+            }
+            if (netBadgeEl) {
+                netBadgeEl.textContent = `${data.netMarginPct.toFixed(1)}% net margin`;
+                netBadgeEl.className = `inline-flex w-fit items-center px-2 py-0.5 rounded-full text-[11px] font-mono font-bold border tabular-nums ${data.netProfit >= 0 ? 'bg-emerald-500/10 text-emerald-700 border-emerald-500/25 dark:text-emerald-400' : 'bg-red-500/10 text-red-700 border-red-500/25 dark:text-red-400'}`;
+            }
+
+            const pctOfSales = (val) => data.netSalesRevenue > 0 ? `${((val / data.netSalesRevenue) * 100).toFixed(1)}%` : '—';
+            const pnlBody = document.getElementById('stmt-pnl-table-body');
+            if (pnlBody) {
+                pnlBody.innerHTML = `
+                    <tr class="hover:bg-slate-50/70 dark:hover:bg-white/[0.03]">
+                        <td class="px-5 py-3.5 font-semibold text-[#0f172a] dark:text-white">Gross Sales Revenue</td>
+                        <td class="px-5 py-3.5 text-xs text-slate-500 dark:text-slate-400">${data.salesCount} sale invoice(s) · ${formatQtyValue(data.unitsSold)} units sold</td>
+                        <td class="px-5 py-3.5 text-right font-mono font-semibold tabular-nums text-[#0f172a] dark:text-white">${formatDH(data.grossSalesRevenue)}</td>
+                        <td class="px-5 py-3.5 text-right font-mono tabular-nums text-slate-500 dark:text-slate-400">${pctOfSales(data.grossSalesRevenue)}</td>
+                    </tr>
+                    <tr class="hover:bg-slate-50/70 dark:hover:bg-white/[0.03]">
+                        <td class="px-5 py-3.5 text-amber-700 dark:text-amber-400 pl-8">Less: Customer Returns</td>
+                        <td class="px-5 py-3.5 text-xs text-slate-500 dark:text-slate-400">${formatQtyValue(data.unitsReturned)} unit(s) refunded</td>
+                        <td class="px-5 py-3.5 text-right font-mono font-semibold tabular-nums text-amber-700 dark:text-amber-400">${data.returnsRevenue > 0 ? `-${formatDH(data.returnsRevenue)}` : formatDH(0)}</td>
+                        <td class="px-5 py-3.5 text-right font-mono tabular-nums text-slate-500 dark:text-slate-400">${pctOfSales(-data.returnsRevenue)}</td>
+                    </tr>
+                    <tr class="bg-slate-50/60 dark:bg-white/[0.02]">
+                        <td class="px-5 py-3.5 font-bold text-[#0f172a] dark:text-white">Net Sales Revenue</td>
+                        <td class="px-5 py-3.5 text-xs text-slate-500 dark:text-slate-400">Gross sales minus customer returns</td>
+                        <td class="px-5 py-3.5 text-right font-mono font-bold tabular-nums text-[#0f172a] dark:text-white">${formatDH(data.netSalesRevenue)}</td>
+                        <td class="px-5 py-3.5 text-right font-mono font-bold tabular-nums text-slate-600 dark:text-slate-300">${data.netSalesRevenue > 0 ? '100.0%' : '—'}</td>
+                    </tr>
+                    <tr class="hover:bg-slate-50/70 dark:hover:bg-white/[0.03]">
+                        <td class="px-5 py-3.5 text-slate-700 dark:text-slate-300 pl-8">Less: Cost of Goods Sold (COGS)</td>
+                        <td class="px-5 py-3.5 text-xs text-slate-500 dark:text-slate-400">Unit cost basis of net units sold</td>
+                        <td class="px-5 py-3.5 text-right font-mono font-semibold tabular-nums text-slate-700 dark:text-slate-300">${data.netCOGS > 0 ? `-${formatDH(data.netCOGS)}` : formatDH(0)}</td>
+                        <td class="px-5 py-3.5 text-right font-mono tabular-nums text-slate-500 dark:text-slate-400">${pctOfSales(-data.netCOGS)}</td>
+                    </tr>
+                    <tr class="bg-blue-500/[0.07] dark:bg-sky-500/[0.10]">
+                        <td class="px-5 py-3.5 font-extrabold text-blue-800 dark:text-sky-300">= Gross Profit</td>
+                        <td class="px-5 py-3.5 text-xs text-blue-700/80 dark:text-sky-300/80">Net sales minus COGS</td>
+                        <td class="px-5 py-3.5 text-right font-mono font-extrabold tabular-nums text-blue-800 dark:text-sky-300">${formatSignedDH(data.grossProfit)}</td>
+                        <td class="px-5 py-3.5 text-right font-mono font-bold tabular-nums text-blue-800 dark:text-sky-300">${data.grossMarginPct.toFixed(1)}%</td>
+                    </tr>
+                    <tr class="hover:bg-slate-50/70 dark:hover:bg-white/[0.03]">
+                        <td class="px-5 py-3.5 text-slate-700 dark:text-slate-300 pl-8">Less: Operating Expenses (excl. Payroll)</td>
+                        <td class="px-5 py-3.5 text-xs text-slate-500 dark:text-slate-400">Rent, utilities, transport, supplies, maintenance</td>
+                        <td class="px-5 py-3.5 text-right font-mono font-semibold tabular-nums text-amber-700 dark:text-amber-400">${data.operatingExclPayroll > 0 ? `-${formatDH(data.operatingExclPayroll)}` : formatDH(0)}</td>
+                        <td class="px-5 py-3.5 text-right font-mono tabular-nums text-slate-500 dark:text-slate-400">${pctOfSales(-data.operatingExclPayroll)}</td>
+                    </tr>
+                    <tr class="hover:bg-slate-50/70 dark:hover:bg-white/[0.03]">
+                        <td class="px-5 py-3.5 text-slate-700 dark:text-slate-300 pl-8">Less: Staff Payroll &amp; Salaries</td>
+                        <td class="px-5 py-3.5 text-xs text-slate-500 dark:text-slate-400">Salary payouts posted in expenses ledger</td>
+                        <td class="px-5 py-3.5 text-right font-mono font-semibold tabular-nums text-amber-700 dark:text-amber-400">${data.staffPayroll > 0 ? `-${formatDH(data.staffPayroll)}` : formatDH(0)}</td>
+                        <td class="px-5 py-3.5 text-right font-mono tabular-nums text-slate-500 dark:text-slate-400">${pctOfSales(-data.staffPayroll)}</td>
+                    </tr>
+                    <tr class="bg-slate-50/60 dark:bg-white/[0.02]">
+                        <td class="px-5 py-3.5 font-bold text-[#0f172a] dark:text-white">Total Operating Expenses &amp; Payroll</td>
+                        <td class="px-5 py-3.5 text-xs text-slate-500 dark:text-slate-400">${data.expensesCount} posted expense record(s)</td>
+                        <td class="px-5 py-3.5 text-right font-mono font-bold tabular-nums text-amber-700 dark:text-amber-400">${data.totalExpensesAndPayroll > 0 ? `-${formatDH(data.totalExpensesAndPayroll)}` : formatDH(0)}</td>
+                        <td class="px-5 py-3.5 text-right font-mono font-bold tabular-nums text-slate-600 dark:text-slate-300">${pctOfSales(-data.totalExpensesAndPayroll)}</td>
+                    </tr>
+                    <tr class="${data.netProfit >= 0 ? 'bg-emerald-500/[0.10] dark:bg-emerald-500/[0.14]' : 'bg-red-500/[0.10] dark:bg-red-500/[0.14]'}">
+                        <td class="px-5 py-4 font-extrabold text-base ${data.netProfit >= 0 ? 'text-emerald-800 dark:text-emerald-300' : 'text-red-800 dark:text-red-300'}">= True Net Profit</td>
+                        <td class="px-5 py-4 text-xs font-medium ${data.netProfit >= 0 ? 'text-emerald-700/80 dark:text-emerald-300/80' : 'text-red-700/80 dark:text-red-300/80'}">Gross Profit minus Total Expenses &amp; Payroll</td>
+                        <td class="px-5 py-4 text-right font-mono font-extrabold text-base tabular-nums ${data.netProfit >= 0 ? 'text-emerald-800 dark:text-emerald-300' : 'text-red-800 dark:text-red-300'}">${formatSignedDH(data.netProfit)}</td>
+                        <td class="px-5 py-4 text-right font-mono font-extrabold tabular-nums ${data.netProfit >= 0 ? 'text-emerald-800 dark:text-emerald-300' : 'text-red-800 dark:text-red-300'}">${data.netMarginPct.toFixed(1)}%</td>
+                    </tr>
+                `;
+            }
+
+            const memoEl = document.getElementById('stmt-memo-strip');
+            if (memoEl) {
+                memoEl.innerHTML = `
+                    <div class="rounded-xl border border-slate-200/80 dark:border-slate-700/60 bg-slate-50/70 dark:bg-slate-950/45 px-4 py-3">
+                        <span class="block text-[10.5px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Stock-In Purchases (Period)</span>
+                        <span class="block font-mono font-bold tabular-nums text-sm text-[#0f172a] dark:text-white mt-0.5">${formatDH(data.stockInSpend)}</span>
+                        <span class="text-[11px] text-slate-500 dark:text-slate-400">${formatQtyValue(data.stockInUnits)} units received</span>
+                    </div>
+                    <div class="rounded-xl border border-slate-200/80 dark:border-slate-700/60 bg-slate-50/70 dark:bg-slate-950/45 px-4 py-3">
+                        <span class="block text-[10.5px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Open Staff Advances (Memo)</span>
+                        <span class="block font-mono font-bold tabular-nums text-sm text-amber-600 dark:text-amber-400 mt-0.5">${formatDH(data.openAdvancesInPeriod)}</span>
+                        <span class="text-[11px] text-slate-500 dark:text-slate-400">Deducted upon salary settlement</span>
+                    </div>
+                    <div class="rounded-xl border border-slate-200/80 dark:border-slate-700/60 bg-slate-50/70 dark:bg-slate-950/45 px-4 py-3">
+                        <span class="block text-[10.5px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Total Client Credits</span>
+                        <span class="block font-mono font-bold tabular-nums text-sm text-blue-600 dark:text-sky-400 mt-0.5">${formatDH(data.totalClientDebt)}</span>
+                        <span class="text-[11px] text-slate-500 dark:text-slate-400">Current receivable balance</span>
+                    </div>
+                    <div class="rounded-xl border border-slate-200/80 dark:border-slate-700/60 bg-slate-50/70 dark:bg-slate-950/45 px-4 py-3">
+                        <span class="block text-[10.5px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Total Supplier Payables</span>
+                        <span class="block font-mono font-bold tabular-nums text-sm text-rose-600 dark:text-rose-400 mt-0.5">${formatDH(data.totalSupplierDebt)}</span>
+                        <span class="text-[11px] text-slate-500 dark:text-slate-400">Current payable balance</span>
+                    </div>
+                `;
+            }
+
+            const productsBadge = document.getElementById('stmt-products-count-badge');
+            if (productsBadge) productsBadge.textContent = `${data.topProducts.length} SKU${data.topProducts.length === 1 ? '' : 's'}`;
+            const productsBody = document.getElementById('stmt-top-products-body');
+            if (productsBody) {
+                if (data.topProducts.length === 0) {
+                    productsBody.innerHTML = `<tr><td colspan="6" class="px-5 py-8 text-center text-xs text-slate-500 dark:text-slate-400">No product sales recorded during this period.</td></tr>`;
+                } else {
+                    productsBody.innerHTML = data.topProducts.slice(0, 15).map(p => `
+                        <tr class="hover:bg-slate-50/70 dark:hover:bg-white/[0.03] whitespace-nowrap">
+                            <td class="px-4 py-3">
+                                <div class="font-semibold text-[#0f172a] dark:text-white">${escapeExpenseText(formatTitleCase(p.name))}</div>
+                                ${p.sku ? `<div class="text-[11px] font-mono text-slate-500 dark:text-sky-300/80">SKU: ${escapeExpenseText(p.sku)}</div>` : ''}
+                            </td>
+                            <td class="px-4 py-3 text-right font-mono tabular-nums text-[#0f172a] dark:text-white">${formatQtyValue(p.netUnits)}</td>
+                            <td class="px-4 py-3 text-right font-mono tabular-nums text-[#0f172a] dark:text-white">${formatDH(p.revenue)}</td>
+                            <td class="px-4 py-3 text-right font-mono tabular-nums text-slate-600 dark:text-slate-400">${formatDH(p.cogs)}</td>
+                            <td class="px-4 py-3 text-right font-mono font-bold tabular-nums ${p.profit >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-red-600 dark:text-red-400'}">${formatSignedDH(p.profit)}</td>
+                            <td class="px-4 py-3 text-right font-mono text-xs tabular-nums text-slate-600 dark:text-slate-300">${p.marginPct.toFixed(1)}%</td>
+                        </tr>
+                    `).join('');
+                }
+            }
+
+            const catBadge = document.getElementById('stmt-categories-count-badge');
+            if (catBadge) catBadge.textContent = `${data.categoryBreakdown.length} categor${data.categoryBreakdown.length === 1 ? 'y' : 'ies'}`;
+            const catBody = document.getElementById('stmt-categories-body');
+            if (catBody) {
+                if (data.categoryBreakdown.length === 0) {
+                    catBody.innerHTML = `<div class="py-8 text-center text-xs text-slate-500 dark:text-slate-400 rounded-2xl border border-dashed border-slate-200 dark:border-slate-700/60">No expenses or payroll recorded during this period.</div>`;
+                } else {
+                    catBody.innerHTML = data.categoryBreakdown.map(c => `
+                        <div class="rounded-xl border border-slate-200/70 dark:border-slate-700/60 bg-slate-50/70 dark:bg-slate-950/40 p-3.5 space-y-2">
+                            <div class="flex items-center justify-between gap-2 text-xs">
+                                <span class="font-bold text-[#0f172a] dark:text-white truncate">${escapeExpenseText(formatTitleCase(c.category))} <span class="font-normal text-slate-500 dark:text-slate-400">(${c.count})</span></span>
+                                <span class="font-mono font-bold tabular-nums text-[#0f172a] dark:text-white whitespace-nowrap">${formatDH(c.total)}</span>
+                            </div>
+                            <div class="flex items-center gap-2.5">
+                                <div class="flex-1 h-2 rounded-full bg-slate-200/80 dark:bg-slate-800 overflow-hidden">
+                                    <div class="h-full rounded-full ${c.category === 'salaries' ? 'bg-amber-500' : 'bg-gradient-to-r from-blue-600 to-sky-400'}" style="width: ${Math.max(2, Math.min(100, c.sharePct)).toFixed(1)}%"></div>
+                                </div>
+                                <span class="text-[11px] font-mono font-semibold tabular-nums text-slate-500 dark:text-slate-400 w-12 text-right">${c.sharePct.toFixed(1)}%</span>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+            }
+
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function buildStatementPrintHtml(data) {
+            const meta = getPdfCompanyMeta();
+            const rangeText = data.bounds.from === data.bounds.to ? data.bounds.from : `${data.bounds.from} to ${data.bounds.to}`;
+            const pctOfSales = (val) => data.netSalesRevenue > 0 ? `${((val / data.netSalesRevenue) * 100).toFixed(1)}%` : '—';
+
+            const productRows = data.topProducts.length
+                ? data.topProducts.slice(0, 20).map((p, i) => `
+                    <tr>
+                        <td style="padding:6px 8px;border-bottom:1px solid #e2e8f0;">${i + 1}</td>
+                        <td style="padding:6px 8px;border-bottom:1px solid #e2e8f0;font-weight:600;">${escapeExpenseText(formatTitleCase(p.name))}${p.sku ? ` <span style="color:#64748b;font-weight:400;font-size:8pt;">(${escapeExpenseText(p.sku)})</span>` : ''}</td>
+                        <td style="padding:6px 8px;border-bottom:1px solid #e2e8f0;text-align:right;font-family:monospace;">${formatQtyValue(p.netUnits)}</td>
+                        <td style="padding:6px 8px;border-bottom:1px solid #e2e8f0;text-align:right;font-family:monospace;">${formatDH(p.revenue)}</td>
+                        <td style="padding:6px 8px;border-bottom:1px solid #e2e8f0;text-align:right;font-family:monospace;">${formatDH(p.cogs)}</td>
+                        <td style="padding:6px 8px;border-bottom:1px solid #e2e8f0;text-align:right;font-family:monospace;font-weight:700;">${formatSignedDH(p.profit)}</td>
+                        <td style="padding:6px 8px;border-bottom:1px solid #e2e8f0;text-align:right;font-family:monospace;">${p.marginPct.toFixed(1)}%</td>
+                    </tr>
+                `).join('')
+                : `<tr><td colspan="7" style="padding:12px;text-align:center;color:#64748b;">No product sales recorded in this period.</td></tr>`;
+
+            const categoryRows = data.categoryBreakdown.length
+                ? data.categoryBreakdown.map(c => `
+                    <tr>
+                        <td style="padding:6px 8px;border-bottom:1px solid #e2e8f0;font-weight:600;">${escapeExpenseText(formatTitleCase(c.category))}</td>
+                        <td style="padding:6px 8px;border-bottom:1px solid #e2e8f0;text-align:right;font-family:monospace;">${c.count}</td>
+                        <td style="padding:6px 8px;border-bottom:1px solid #e2e8f0;text-align:right;font-family:monospace;font-weight:600;">${formatDH(c.total)}</td>
+                        <td style="padding:6px 8px;border-bottom:1px solid #e2e8f0;text-align:right;font-family:monospace;">${c.sharePct.toFixed(1)}%</td>
+                    </tr>
+                `).join('')
+                : `<tr><td colspan="4" style="padding:12px;text-align:center;color:#64748b;">No expenses or payroll recorded in this period.</td></tr>`;
+
+            return `
+                <div style="border-bottom:2px solid #0f172a;padding-bottom:12px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;">
+                    <div>
+                        <div style="font-size:9pt;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#1d4ed8;">Official Financial Statement · A4</div>
+                        <h1 style="margin:4px 0 2px;font-size:18pt;font-weight:800;color:#0f172a;">${escapeExpenseText(meta.companyName)}</h1>
+                        <div style="font-size:8.5pt;color:#475569;">
+                            ${meta.companyAddress ? `${escapeExpenseText(meta.companyAddress)} · ` : ''}
+                            ${meta.companyPhone ? `Tel: ${escapeExpenseText(meta.companyPhone)}` : ''}
+                        </div>
+                        <div style="font-size:8.5pt;color:#475569;font-family:monospace;margin-top:2px;">
+                            ${meta.companyIce ? `ICE: ${escapeExpenseText(meta.companyIce)}` : ''}${meta.companyIce && meta.companyRc ? ' · ' : ''}${meta.companyRc ? `RC: ${escapeExpenseText(meta.companyRc)}` : ''}
+                        </div>
+                    </div>
+                    <div style="text-align:right;font-size:9pt;color:#334155;">
+                        <div style="font-weight:800;font-size:11pt;color:#0f172a;">PROFIT &amp; LOSS STATEMENT</div>
+                        <div style="margin-top:3px;"><strong>Period:</strong> ${escapeExpenseText(data.bounds.label)}</div>
+                        <div style="font-family:monospace;">${escapeExpenseText(rangeText)}</div>
+                        <div style="margin-top:2px;font-size:8pt;color:#64748b;">Generated: ${escapeExpenseText(meta.generatedAt)}</div>
+                        <div style="font-size:8pt;color:#64748b;">Prepared by: ${escapeExpenseText(meta.generatedBy)}</div>
+                    </div>
+                </div>
+
+                <h2 style="font-size:10pt;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;color:#0f172a;margin:0 0 6px;">1. Financial Summary (DH)</h2>
+                <table style="width:100%;border-collapse:collapse;font-size:9.5pt;margin-bottom:18px;border:1px solid #cbd5e1;">
+                    <thead>
+                        <tr style="background:#0f172a;color:#ffffff;font-size:8.5pt;text-transform:uppercase;">
+                            <th style="padding:8px 10px;text-align:left;">Line Item</th>
+                            <th style="padding:8px 10px;text-align:right;">Amount (DH)</th>
+                            <th style="padding:8px 10px;text-align:right;">% Net Sales</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td style="padding:7px 10px;border-bottom:1px solid #e2e8f0;font-weight:600;">Gross Sales Revenue (${data.salesCount} sales · ${formatQtyValue(data.unitsSold)} units)</td><td style="padding:7px 10px;border-bottom:1px solid #e2e8f0;text-align:right;font-family:monospace;font-weight:600;">${formatDH(data.grossSalesRevenue)}</td><td style="padding:7px 10px;border-bottom:1px solid #e2e8f0;text-align:right;font-family:monospace;">${pctOfSales(data.grossSalesRevenue)}</td></tr>
+                        <tr><td style="padding:7px 10px 7px 22px;border-bottom:1px solid #e2e8f0;color:#b45309;">Less: Customer Returns (${formatQtyValue(data.unitsReturned)} units)</td><td style="padding:7px 10px;border-bottom:1px solid #e2e8f0;text-align:right;font-family:monospace;color:#b45309;">${data.returnsRevenue > 0 ? `-${formatDH(data.returnsRevenue)}` : formatDH(0)}</td><td style="padding:7px 10px;border-bottom:1px solid #e2e8f0;text-align:right;font-family:monospace;">${pctOfSales(-data.returnsRevenue)}</td></tr>
+                        <tr style="background:#f8fafc;"><td style="padding:7px 10px;border-bottom:1px solid #cbd5e1;font-weight:700;">Net Sales Revenue</td><td style="padding:7px 10px;border-bottom:1px solid #cbd5e1;text-align:right;font-family:monospace;font-weight:700;">${formatDH(data.netSalesRevenue)}</td><td style="padding:7px 10px;border-bottom:1px solid #cbd5e1;text-align:right;font-family:monospace;font-weight:700;">${data.netSalesRevenue > 0 ? '100.0%' : '—'}</td></tr>
+                        <tr><td style="padding:7px 10px 7px 22px;border-bottom:1px solid #e2e8f0;">Less: Cost of Goods Sold (COGS)</td><td style="padding:7px 10px;border-bottom:1px solid #e2e8f0;text-align:right;font-family:monospace;">${data.netCOGS > 0 ? `-${formatDH(data.netCOGS)}` : formatDH(0)}</td><td style="padding:7px 10px;border-bottom:1px solid #e2e8f0;text-align:right;font-family:monospace;">${pctOfSales(-data.netCOGS)}</td></tr>
+                        <tr style="background:#eff6ff;"><td style="padding:8px 10px;border-bottom:1px solid #cbd5e1;font-weight:800;color:#1e3a8a;">= Gross Profit</td><td style="padding:8px 10px;border-bottom:1px solid #cbd5e1;text-align:right;font-family:monospace;font-weight:800;color:#1e3a8a;">${formatSignedDH(data.grossProfit)}</td><td style="padding:8px 10px;border-bottom:1px solid #cbd5e1;text-align:right;font-family:monospace;font-weight:800;color:#1e3a8a;">${data.grossMarginPct.toFixed(1)}%</td></tr>
+                        <tr><td style="padding:7px 10px 7px 22px;border-bottom:1px solid #e2e8f0;">Less: Operating Expenses (excl. Payroll)</td><td style="padding:7px 10px;border-bottom:1px solid #e2e8f0;text-align:right;font-family:monospace;">${data.operatingExclPayroll > 0 ? `-${formatDH(data.operatingExclPayroll)}` : formatDH(0)}</td><td style="padding:7px 10px;border-bottom:1px solid #e2e8f0;text-align:right;font-family:monospace;">${pctOfSales(-data.operatingExclPayroll)}</td></tr>
+                        <tr><td style="padding:7px 10px 7px 22px;border-bottom:1px solid #e2e8f0;">Less: Staff Payroll &amp; Salaries</td><td style="padding:7px 10px;border-bottom:1px solid #e2e8f0;text-align:right;font-family:monospace;">${data.staffPayroll > 0 ? `-${formatDH(data.staffPayroll)}` : formatDH(0)}</td><td style="padding:7px 10px;border-bottom:1px solid #e2e8f0;text-align:right;font-family:monospace;">${pctOfSales(-data.staffPayroll)}</td></tr>
+                        <tr style="background:${data.netProfit >= 0 ? '#ecfdf5' : '#fef2f2'};"><td style="padding:9px 10px;font-weight:800;font-size:10.5pt;color:${data.netProfit >= 0 ? '#065f46' : '#991b1b'};">= True Net Profit</td><td style="padding:9px 10px;text-align:right;font-family:monospace;font-weight:800;font-size:10.5pt;color:${data.netProfit >= 0 ? '#065f46' : '#991b1b'};">${formatSignedDH(data.netProfit)}</td><td style="padding:9px 10px;text-align:right;font-family:monospace;font-weight:800;font-size:10.5pt;color:${data.netProfit >= 0 ? '#065f46' : '#991b1b'};">${data.netMarginPct.toFixed(1)}%</td></tr>
+                    </tbody>
+                </table>
+
+                <h2 style="font-size:10pt;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;color:#0f172a;margin:0 0 6px;">2. Top Performing Products</h2>
+                <table style="width:100%;border-collapse:collapse;font-size:8.5pt;margin-bottom:18px;border:1px solid #cbd5e1;">
+                    <thead>
+                        <tr style="background:#f1f5f9;color:#334155;text-transform:uppercase;font-size:7.5pt;">
+                            <th style="padding:6px 8px;text-align:left;border-bottom:1px solid #cbd5e1;">#</th>
+                            <th style="padding:6px 8px;text-align:left;border-bottom:1px solid #cbd5e1;">Product / SKU</th>
+                            <th style="padding:6px 8px;text-align:right;border-bottom:1px solid #cbd5e1;">Units</th>
+                            <th style="padding:6px 8px;text-align:right;border-bottom:1px solid #cbd5e1;">Revenue</th>
+                            <th style="padding:6px 8px;text-align:right;border-bottom:1px solid #cbd5e1;">COGS</th>
+                            <th style="padding:6px 8px;text-align:right;border-bottom:1px solid #cbd5e1;">Profit</th>
+                            <th style="padding:6px 8px;text-align:right;border-bottom:1px solid #cbd5e1;">Margin</th>
+                        </tr>
+                    </thead>
+                    <tbody>${productRows}</tbody>
+                </table>
+
+                <h2 style="font-size:10pt;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;color:#0f172a;margin:0 0 6px;">3. Expense &amp; Payroll Category Breakdown</h2>
+                <table style="width:100%;border-collapse:collapse;font-size:8.5pt;margin-bottom:20px;border:1px solid #cbd5e1;">
+                    <thead>
+                        <tr style="background:#f1f5f9;color:#334155;text-transform:uppercase;font-size:7.5pt;">
+                            <th style="padding:6px 8px;text-align:left;border-bottom:1px solid #cbd5e1;">Category</th>
+                            <th style="padding:6px 8px;text-align:right;border-bottom:1px solid #cbd5e1;">Entries</th>
+                            <th style="padding:6px 8px;text-align:right;border-bottom:1px solid #cbd5e1;">Amount (DH)</th>
+                            <th style="padding:6px 8px;text-align:right;border-bottom:1px solid #cbd5e1;">Share</th>
+                        </tr>
+                    </thead>
+                    <tbody>${categoryRows}</tbody>
+                </table>
+
+                <div class="statement-print-keep" style="display:flex;justify-content:space-between;gap:24px;margin-top:26px;padding-top:10px;font-size:8.5pt;color:#334155;">
+                    <div style="flex:1;border:1px solid #cbd5e1;border-radius:6px;padding:10px 12px;min-height:66px;">
+                        <div style="font-weight:700;text-transform:uppercase;font-size:7.5pt;color:#64748b;">Prepared By / Manager Signature</div>
+                        <div style="margin-top:34px;border-top:1px dashed #94a3b8;padding-top:4px;font-size:7.5pt;color:#64748b;">Date &amp; Signature</div>
+                    </div>
+                    <div style="flex:1;border:1px solid #cbd5e1;border-radius:6px;padding:10px 12px;min-height:66px;">
+                        <div style="font-weight:700;text-transform:uppercase;font-size:7.5pt;color:#64748b;">Accountant Verification &amp; Company Stamp</div>
+                        <div style="margin-top:34px;border-top:1px dashed #94a3b8;padding-top:4px;font-size:7.5pt;color:#64748b;">Cachet &amp; Signature</div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function printFinancialStatement() {
+            const sheet = document.getElementById('statement-print-sheet');
+            if (!sheet) return;
+            const data = computeFinancialStatementData(getStatementDateBounds(statementPeriod));
+            sheet.innerHTML = buildStatementPrintHtml(data);
+            document.body.classList.remove('printing-invoice', 'printing-thermal', 'printing-thermal-58', 'printing-thermal-80');
+            document.body.classList.add('printing-statement');
+
+            const cleanup = () => {
+                document.body.classList.remove('printing-statement');
+                window.removeEventListener('afterprint', cleanup);
+            };
+            window.addEventListener('afterprint', cleanup);
+            setTimeout(() => {
+                window.print();
+                setTimeout(cleanup, 1200);
+            }, 60);
+        }
+
+        function exportFinancialStatementCsv() {
+            const meta = getPdfCompanyMeta();
+            const data = computeFinancialStatementData(getStatementDateBounds(statementPeriod));
+            const rangeText = data.bounds.from === data.bounds.to ? data.bounds.from : `${data.bounds.from}_to_${data.bounds.to}`;
+
+            const rows = [
+                ['ENTERPRISE-ERP OFFICIAL FINANCIAL REPORT (DH)'],
+                ['Company', meta.companyName],
+                ['ICE', meta.companyIce || 'N/A'],
+                ['RC / IF', meta.companyRc || 'N/A'],
+                ['Period', `${data.bounds.label} (${data.bounds.from} to ${data.bounds.to})`],
+                ['Generated At', meta.generatedAt],
+                [''],
+                ['PROFIT & LOSS SUMMARY', 'Amount (DH)', '% of Net Sales'],
+                ['Gross Sales Revenue', data.grossSalesRevenue.toFixed(2), data.netSalesRevenue > 0 ? ((data.grossSalesRevenue / data.netSalesRevenue) * 100).toFixed(1) + '%' : '0.0%'],
+                ['Less: Customer Returns', (-data.returnsRevenue).toFixed(2), data.netSalesRevenue > 0 ? ((-data.returnsRevenue / data.netSalesRevenue) * 100).toFixed(1) + '%' : '0.0%'],
+                ['Net Sales Revenue', data.netSalesRevenue.toFixed(2), data.netSalesRevenue > 0 ? '100.0%' : '0.0%'],
+                ['Less: Cost of Goods Sold (COGS)', (-data.netCOGS).toFixed(2), data.netSalesRevenue > 0 ? ((-data.netCOGS / data.netSalesRevenue) * 100).toFixed(1) + '%' : '0.0%'],
+                ['Gross Profit', data.grossProfit.toFixed(2), data.grossMarginPct.toFixed(1) + '%'],
+                ['Less: Operating Expenses (excl. Payroll)', (-data.operatingExclPayroll).toFixed(2), data.netSalesRevenue > 0 ? ((-data.operatingExclPayroll / data.netSalesRevenue) * 100).toFixed(1) + '%' : '0.0%'],
+                ['Less: Staff Payroll & Salaries', (-data.staffPayroll).toFixed(2), data.netSalesRevenue > 0 ? ((-data.staffPayroll / data.netSalesRevenue) * 100).toFixed(1) + '%' : '0.0%'],
+                ['Total Operating Expenses & Payroll', (-data.totalExpensesAndPayroll).toFixed(2), data.netSalesRevenue > 0 ? ((-data.totalExpensesAndPayroll / data.netSalesRevenue) * 100).toFixed(1) + '%' : '0.0%'],
+                ['True Net Profit', data.netProfit.toFixed(2), data.netMarginPct.toFixed(1) + '%'],
+                [''],
+                ['TOP PERFORMING PRODUCTS', 'SKU', 'Net Units', 'Revenue (DH)', 'COGS (DH)', 'Gross Profit (DH)', 'Margin %']
+            ];
+
+            data.topProducts.forEach(p => {
+                rows.push([
+                    p.name,
+                    p.sku || '',
+                    p.netUnits,
+                    p.revenue.toFixed(2),
+                    p.cogs.toFixed(2),
+                    p.profit.toFixed(2),
+                    p.marginPct.toFixed(1) + '%'
+                ]);
+            });
+
+            rows.push(['']);
+            rows.push(['EXPENSE & PAYROLL BREAKDOWN', 'Entries', 'Amount (DH)', 'Share %']);
+            data.categoryBreakdown.forEach(c => {
+                rows.push([formatTitleCase(c.category), c.count, c.total.toFixed(2), c.sharePct.toFixed(1) + '%']);
+            });
+
+            rows.push(['']);
+            rows.push(['MOVEMENTS LEDGER', 'Type', 'Ref / Invoice', 'Product', 'Party', 'Qty', 'Total (DH)', 'Payment Status']);
+            data.periodMovements.forEach(m => {
+                const totalAmt = m.type === 'in'
+                    ? parseNumericValue(m.totalCost, 0)
+                    : parseNumericValue(m.totalSale ?? m.totalCost, 0);
+                rows.push([
+                    m.date || '',
+                    String(m.type || '').toUpperCase(),
+                    m.invoiceRef || '',
+                    m.productName || '',
+                    m.partyName || '',
+                    parseNumericValue(m.quantity, 0),
+                    totalAmt.toFixed(2),
+                    getMovementPaymentInfo(m).status || ''
+                ]);
+            });
+
+            rows.push(['']);
+            rows.push(['EXPENSES LEDGER', 'Category', 'Description', 'Payment Method', 'Amount (DH)']);
+            data.periodExpenses.forEach(e => {
+                rows.push([
+                    e.date || '',
+                    formatTitleCase(e.category || 'other'),
+                    e.description || '',
+                    e.paymentMethod || '',
+                    parseNumericValue(e.amount, 0).toFixed(2)
+                ]);
+            });
+
+            downloadCsvFile(`ERP_Financial_Statement_${rangeText}.csv`, rows);
+            showAppNotification(`Exported financial statement (${data.bounds.label}) to CSV / Excel.`, 'success');
+        }
 
         syncQuickSearchShortcutHint();
 
