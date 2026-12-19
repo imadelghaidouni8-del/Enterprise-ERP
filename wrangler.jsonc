@@ -1,0 +1,11 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "enterprise-erp",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./Nouveau dossier",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*", "/config.js"]
+  }
+}
