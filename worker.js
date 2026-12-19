@@ -67,8 +67,18 @@ function getSupabaseConfig(env = {}) {
 }
 
 function getGeminiApiKey(env = {}) {
-  const raw = env.GEMINI_API_KEY || env.VITE_GEMINI_API_KEY || '';
-  return typeof raw === 'string' ? raw.trim() : '';
+  const candidates = [
+    env.GEMINI_API_KEY,
+    env.VITE_GEMINI_API_KEY,
+    env.GOOGLE_API_KEY,
+    env.GOOGLE_GEMINI_API_KEY
+  ];
+  for (const raw of candidates) {
+    if (typeof raw !== 'string') continue;
+    const cleaned = raw.trim().replace(/^["']|["']$/g, '').trim();
+    if (cleaned) return cleaned;
+  }
+  return '';
 }
 
 function validateEmailAddress(rawEmail) {
